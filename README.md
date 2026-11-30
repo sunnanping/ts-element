@@ -2,13 +2,14 @@
 
 > 一款 **TypeScript 优先**、**依赖收敛**、**零运行时第三方库**的 Vue 3 企业级组件库。
 >
-> 兼容 Element Plus API，75+ 组件，gzip **73 KB**（EP ~800 KB）。
+> 兼容 Element Plus API，**81 组件 100% 覆盖**，gzip **73 KB**（EP ~800 KB）。
 
 ![Vue 3](https://img.shields.io/badge/Vue-3.4%2B-brightgreen)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.4%2B-blue)
 ![Vite](https://img.shields.io/badge/Vite-5.1%2B-yellow)
-![Coverage](https://img.shields.io/badge/EP_Compatibility-93%25-orange)
+![Coverage](https://img.shields.io/badge/EP_Compatibility-100%25-success)
 ![Gzip](https://img.shields.io/badge/Gzip-73KB-red)
+![Docs](https://img.shields.io/badge/Docs-VitePress-42b883)
 
 ---
 
@@ -19,7 +20,7 @@
 | **TypeScript 原生** | 100% TS 实现，完整类型推导，零 any |
 | **依赖收敛** | 仅依赖 `vue@^3.4`。自研替代 EP 的 7 个第三方运行时包 |
 | **轻量** | gzip 73 KB，相比 EP (~800 KB) 轻 11 倍 |
-| **API 兼容** | 93% Element Plus 组件覆盖，绝大多数 Props/Events 一致 |
+| **API 兼容** | **100% Element Plus 组件覆盖**，绝大多数 Props/Events 一致 |
 | **暗黑模式** | CSS 变量驱动，一行代码切换 `<html class="dark">` |
 | **国际化** | 内置 zh-CN / en，可扩展任意语言包 |
 | **函数式 API** | `$message` / `$notify` / `MessageBox` / `Tour` 开箱即用 |
@@ -30,12 +31,13 @@
 
 | 指标 | Element Plus | TSElement | 优势 |
 |------|-------------|-----------|------|
-| 组件数量 | 81 | 75 | 覆盖 93% |
+| 组件数量 | 81 | **81** | ✅ 100% 覆盖 |
 | 运行时依赖 | 15+ npm 包 | **仅 Vue 3** | ✅ 零额外依赖 |
 | 自研模块 | 0 | **6 个** | 见下文 |
 | gzip 体积 | ~800 KB | **73 KB** | **11x 更小** |
 | TypeScript | 混合实现 | **100% TS** | ✅ 原生类型 |
 | 暗黑模式 | ✅ | ✅ | — |
+| 文档站 | 独立 | **VitePress 内置** | ✅ 一键构建 |
 
 ---
 
