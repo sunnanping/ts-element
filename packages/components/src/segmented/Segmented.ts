@@ -173,12 +173,12 @@ export const Segmented = defineComponent({
         const isThisActive = isActive(option.value)
 
         // 用函数 ref 动态捕获激活元素
-        const itemRef = isThisActive ? setActiveRef : undefined
+        const itemRef = isThisActive ? (setActiveRef as unknown as any) : undefined
 
         return h(
           'div',
           {
-            ref: itemRef,
+            ref: itemRef as any,
             class: getOptionClass(option),
             role: 'tab',
             'aria-selected': isThisActive,

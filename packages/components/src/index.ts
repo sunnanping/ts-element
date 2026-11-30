@@ -308,6 +308,61 @@ import { Segmented, installSegmented } from './segmented'
 export { Segmented, installSegmented } from './segmented'
 export type { SegmentedProps, SegmentedEmits, SegmentedSize, SegmentedOption } from './segmented'
 
+// 日期时间选择器
+import { DateTimePicker, installDateTimePicker } from './date-time-picker'
+export { DateTimePicker, installDateTimePicker } from './date-time-picker'
+export type { DateTimePickerProps, DateTimePickerEmits } from './date-time-picker'
+
+// 时间选择器（范围生成）
+import { TimeSelect, installTimeSelect } from './time-select'
+export { TimeSelect, installTimeSelect } from './time-select'
+export type { TimeSelectProps, TimeSelectEmits } from './time-select'
+
+// 统计组件
+import { Statistic, installStatistic } from './statistic'
+export { Statistic, installStatistic } from './statistic'
+export type { StatisticProps } from './statistic'
+
+// 页头
+import { PageHeader, installPageHeader } from './page-header'
+export { PageHeader, installPageHeader } from './page-header'
+export type { PageHeaderProps, PageHeaderEmits, PageHeaderTag, PageHeaderBreadcrumbItem } from './page-header'
+
+// 虚拟化选择器
+import { SelectV2 } from './select-v2'
+export { SelectV2 } from './select-v2'
+export type { SelectV2Props, SelectV2Emits } from './select-v2'
+
+// 虚拟化树
+import { TreeV2 } from './tree-v2'
+export { TreeV2 } from './tree-v2'
+export type { TreeV2Props, TreeV2Emits, TreeV2NodeRow } from './tree-v2'
+
+// 虚拟化表格
+import { TableV2 } from './table-v2'
+export { TableV2 } from './table-v2'
+export type { TableV2Props } from './table-v2'
+
+// 标签输入框
+import { InputTag } from './input-tag'
+export { InputTag } from './input-tag'
+export type { InputTagProps, InputTagEmits } from './input-tag'
+
+// 漫游引导
+import { Tour, installTour } from './tour'
+export { Tour, installTour } from './tour'
+export type { TourProps, TourEmits, TourStep, TourPlacement, TourOptions, TourHandler } from './tour'
+
+// 分隔面板
+import { Splitter, SplitterPane, SplitterBar, installSplitter } from './splitter'
+export { Splitter, SplitterPane, SplitterBar, installSplitter } from './splitter'
+export type { SplitterProps, SplitterPaneProps, SplitterLayout, SplitterSizePattern, SplitterContext, SplitterPaneContext } from './splitter'
+
+// 排版
+import { Typography, Text, Title, Paragraph, TypographyLink, installTypography } from './typography'
+export { Typography, Text, Title, Paragraph, TypographyLink, installTypography } from './typography'
+export type { TypographyProps, TextProps, TitleProps, ParagraphProps, TypographyLinkProps, TypographyType, TypographySize, TitleLevel, TextTag } from './typography'
+
 // ============ 全量 install ============
 
 /**
@@ -481,6 +536,27 @@ export function install(app: App) {
 
   // 分段控制器
   installSegmented(app)
+
+  // 日期时间选择器
+  app.component('TsDateTimePicker', DateTimePicker)
+
+  // 时间选择器
+  app.component('TsTimeSelect', TimeSelect)
+
+  // 统计组件
+  app.component('TsStatistic', Statistic)
+
+  // 页头
+  app.component('TsPageHeader', PageHeader)
+
+  // 漫游引导
+  installTour(app)
+
+  // 分隔面板
+  installSplitter(app)
+
+  // 排版
+  installTypography(app)
 
   // 函数式 API
   app.config.globalProperties.$message = message
