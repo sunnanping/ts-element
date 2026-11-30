@@ -363,6 +363,38 @@ import { Typography, Text, Title, Paragraph, TypographyLink, installTypography }
 export { Typography, Text, Title, Paragraph, TypographyLink, installTypography } from './typography'
 export type { TypographyProps, TextProps, TitleProps, ParagraphProps, TypographyLinkProps, TypographyType, TypographySize, TitleLevel, TextTag } from './typography'
 
+// ============ 边缘组件 / Others ============
+
+// 边框
+import { Border, installBorder } from './border'
+export { Border, installBorder } from './border'
+export type { BorderProps, BorderDirection, BorderLineStyle, BorderEmits } from './border'
+
+// 色块
+import { Color, installColor } from './color'
+export { Color, installColor } from './color'
+export type { ColorProps, ColorEmits } from './color'
+
+// 颜色选择面板
+import { ColorPickerPanel, PANEL_PRESET_COLORS, installColorPickerPanel } from './color-picker-panel'
+export { ColorPickerPanel, PANEL_PRESET_COLORS, installColorPickerPanel } from './color-picker-panel'
+export type { ColorPickerPanelProps, ColorPickerPanelEmits } from './color-picker-panel'
+
+// 日期选择面板
+import { DatePickerPanel, installDatePickerPanel } from './date-picker-panel'
+export { DatePickerPanel, installDatePickerPanel } from './date-picker-panel'
+export type { DatePickerPanelProps, DatePickerPanelMode, DatePickerPanelEmits } from './date-picker-panel'
+
+// 无限滚动（组件版）
+import { InfiniteScroll, installInfiniteScroll } from './infinite-scroll'
+export { InfiniteScroll, installInfiniteScroll } from './infinite-scroll'
+export type { InfiniteScrollProps } from './infinite-scroll'
+
+// ResizeObserver 组件
+import { ResizeObserver, installResizeObserver } from './resize-observer'
+export { ResizeObserver, installResizeObserver } from './resize-observer'
+export type { ResizeObserverProps } from './resize-observer'
+
 // ============ 全量 install ============
 
 /**
@@ -557,6 +589,14 @@ export function install(app: App) {
 
   // 排版
   installTypography(app)
+
+  // 边缘组件 / Others
+  installBorder(app)
+  installColor(app)
+  installColorPickerPanel(app)
+  installDatePickerPanel(app)
+  installInfiniteScroll(app)
+  installResizeObserver(app)
 
   // 函数式 API
   app.config.globalProperties.$message = message

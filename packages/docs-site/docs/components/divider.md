@@ -1,0 +1,77 @@
+---
+page: TsDivider
+title: 分割线
+prev: /guide/quick-start
+---
+
+# 分割线 · TsDivider
+
+> TypeScript-first implementation of Element Plus `TsDivider`.
+
+## Features
+
+- ✅ Full TypeScript support
+- ✅ Zero runtime dependencies (except Vue 3)
+- ✅ API compatible with Element Plus
+- ✅ Dark mode ready
+
+## Installation
+
+```ts
+import { TsDivider } from 'ts-element'
+```
+
+Or register globally:
+
+```ts
+import TSElement from 'ts-element'
+app.use(TSElement)
+```
+
+## Basic Usage
+
+:::demo
+```vue
+<template>
+  <TsDivider></TsDivider>
+</template>
+
+<script setup>
+import { TsDivider } from 'ts-element'
+
+// 分割线 — replace with real props for your use case
+</script>
+```
+:::
+
+## Props
+
+| Name | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `direction` | `PropType<DividerDirection>` | 'horizontal' | — |  |
+| `contentPosition` | `PropType<DividerContentPosition>` | 'center' | — |  |
+| `dashed` | `Boolean` | false | — |  |
+| `borderStyle` | `String` | 'solid' | — |  |
+
+## Emits
+
+*No emits available.*
+
+## Slots
+
+| Name | Description |
+|------|-------------|
+| `default` | Default content slot |
+
+## Style Customization
+
+All components use CSS variables for theming. Override via:
+
+```css
+:root { --ts-color-primary: #3b82f6; }
+html.dark { --ts-color-primary: #60a5fa; }
+```
+
+## API Compatibility
+
+This component implements the Element Plus `TsDivider` API. See the [Element Plus docs](https://element-plus.org/en-US/component/divider.html) for upstream reference.

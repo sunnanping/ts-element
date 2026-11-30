@@ -1,0 +1,5949 @@
+{
+  "affix": {
+    "dir": "affix",
+    "vueName": "TsAffix",
+    "cnName": "固钉",
+    "file": "Affix.ts",
+    "props": [
+      {
+        "name": "offsetTop",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "0",
+        "required": false
+      },
+      {
+        "name": "offsetBottom",
+        "comment": "",
+        "type": "Number as PropType<number | undefined>",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "target",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "zIndex",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "100",
+        "required": false
+      },
+      {
+        "name": "boundsShape",
+        "comment": "",
+        "type": "[Object",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "hideAnimation",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "showAnimation",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "class",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "style",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "change",
+        "comment": ""
+      },
+      {
+        "name": "scroll",
+        "comment": ""
+      }
+    ]
+  },
+  "alert": {
+    "dir": "alert",
+    "vueName": "TsAlert",
+    "cnName": "警告",
+    "file": "Alert.ts",
+    "props": [
+      {
+        "name": "title",
+        "comment": "标题 */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "type",
+        "comment": "类型 */",
+        "type": "PropType<AlertType>",
+        "defaultVal": "'info'",
+        "required": false
+      },
+      {
+        "name": "closable",
+        "comment": "是否可关闭 */",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "closeText",
+        "comment": "关闭按钮自定义文本 */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "showIcon",
+        "comment": "是否显示图标 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "center",
+        "comment": "文字是否居中 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "description",
+        "comment": "描述（显示在标题下方） */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "banner",
+        "comment": "是否作为页面顶部横幅 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "class",
+        "comment": "自定义类名 */",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "close",
+        "comment": ""
+      }
+    ]
+  },
+  "anchor": {
+    "dir": "anchor",
+    "vueName": "TsAnchor",
+    "cnName": "锚点",
+    "file": "Anchor.ts",
+    "props": [
+      {
+        "name": "container",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "0",
+        "required": false
+      },
+      {
+        "name": "boundsShape",
+        "comment": "",
+        "type": "[Object",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "showAnimation",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "hashNavigation",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "scrollContainer",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "class",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "style",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "change",
+        "comment": ""
+      },
+      {
+        "name": "click",
+        "comment": ""
+      }
+    ]
+  },
+  "autocomplete": {
+    "dir": "autocomplete",
+    "vueName": "TsAutocomplete",
+    "cnName": "自动补全",
+    "file": "Autocomplete.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "绑定值 */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "suggestions",
+        "comment": "静态建议列表 */",
+        "type": "Array as PropType<AutocompleteSuggestionItem[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "placeholder",
+        "comment": "占位符 */",
+        "type": "String",
+        "defaultVal": "'请输入'",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "是否禁用 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "clearable",
+        "comment": "是否可清空 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "fetchSuggestions",
+        "comment": "异步获取建议函数 */",
+        "type": "Function as PropType<(queryString: string",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "highlightFirstItem",
+        "comment": "是否高亮第一项 */",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "popperClass",
+        "comment": "弹出层自定义类名 */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "triggerOnFocus",
+        "comment": "是否聚焦时触发 */",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "selectWhenUnmatched",
+        "comment": "是否自动选中 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "loading",
+        "comment": "是否加载中 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "class",
+        "comment": "自定义类名 */",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "style",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "input",
+        "comment": ""
+      },
+      {
+        "name": "select",
+        "comment": ""
+      },
+      {
+        "name": "change",
+        "comment": ""
+      },
+      {
+        "name": "focus",
+        "comment": ""
+      },
+      {
+        "name": "blur",
+        "comment": ""
+      }
+    ]
+  },
+  "avatar": {
+    "dir": "avatar",
+    "vueName": "TsAvatar",
+    "cnName": "头像",
+    "file": "Avatar.ts",
+    "props": [
+      {
+        "name": "src",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "size",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "'default'",
+        "required": false
+      },
+      {
+        "name": "shape",
+        "comment": "",
+        "type": "PropType<AvatarShape>",
+        "defaultVal": "'circle'",
+        "required": false
+      },
+      {
+        "name": "icon",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "alt",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "fit",
+        "comment": "",
+        "type": "PropType<'fill' | 'contain' | 'cover' | 'none' | 'scale-down'>",
+        "defaultVal": "'cover'",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "backtop": {
+    "dir": "backtop",
+    "vueName": "TsBacktop",
+    "cnName": "回到顶部",
+    "file": "Backtop.ts",
+    "props": [
+      {
+        "name": "visibilityHeight",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "200",
+        "required": false
+      },
+      {
+        "name": "right",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'40px'",
+        "required": false
+      },
+      {
+        "name": "bottom",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'40px'",
+        "required": false
+      },
+      {
+        "name": "zIndex",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "2000",
+        "required": false
+      },
+      {
+        "name": "icon",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'ts-icon-top'",
+        "required": false
+      },
+      {
+        "name": "target",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "click",
+        "comment": ""
+      }
+    ]
+  },
+  "badge": {
+    "dir": "badge",
+    "vueName": "TsBadge",
+    "cnName": "徽标",
+    "file": "Badge.ts",
+    "props": [
+      {
+        "name": "value",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "max",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "99",
+        "required": false
+      },
+      {
+        "name": "isDot",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "hidden",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "type",
+        "comment": "",
+        "type": "PropType<BadgeType>",
+        "defaultVal": "'danger'",
+        "required": false
+      },
+      {
+        "name": "showZero",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "border": {
+    "dir": "border",
+    "vueName": "TsBorder",
+    "cnName": "边框",
+    "file": "Border.ts",
+    "props": [
+      {
+        "name": "direction",
+        "comment": "边框方向 */",
+        "type": "PropType<BorderDirection>",
+        "defaultVal": "'all'",
+        "required": false
+      },
+      {
+        "name": "lineStyle",
+        "comment": "线条风格 */",
+        "type": "PropType<BorderLineStyle>",
+        "defaultVal": "'solid'",
+        "required": false
+      },
+      {
+        "name": "width",
+        "comment": "线条宽度 px */",
+        "type": "Number",
+        "defaultVal": "1",
+        "required": false
+      },
+      {
+        "name": "color",
+        "comment": "线条颜色 */",
+        "type": "String",
+        "defaultVal": "'#e4e7ed'",
+        "required": false
+      },
+      {
+        "name": "show",
+        "comment": "控制显隐（v-model:show） */",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "breadcrumb": {
+    "dir": "breadcrumb",
+    "vueName": "TsBreadcrumbItem",
+    "cnName": "面包屑",
+    "file": "Breadcrumb.ts",
+    "props": [],
+    "emits": []
+  },
+  "button": {
+    "dir": "button",
+    "vueName": "TsButton",
+    "cnName": "按钮",
+    "file": "Button.ts",
+    "props": [
+      {
+        "name": "type",
+        "comment": "按钮类型 */",
+        "type": "PropType<ButtonType>",
+        "defaultVal": "'default'",
+        "required": false
+      },
+      {
+        "name": "size",
+        "comment": "按钮尺寸 */",
+        "type": "PropType<ButtonSize>",
+        "defaultVal": "'default'",
+        "required": false
+      },
+      {
+        "name": "plain",
+        "comment": "是否朴素按钮 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "round",
+        "comment": "是否圆角按钮 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "circle",
+        "comment": "是否圆形按钮 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "是否禁用 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "loading",
+        "comment": "是否加载中 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "icon",
+        "comment": "图标（SVG 组件名或字符串） */",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "class",
+        "comment": "自定义类名 */",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "style",
+        "comment": "自定义样式 */",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "nativeType",
+        "comment": "原生 type 属性 */",
+        "type": "PropType<'button' | 'submit' | 'reset'>",
+        "defaultVal": "'button'",
+        "required": false
+      },
+      {
+        "name": "text",
+        "comment": "是否显示文字（仅 circle 模式） */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "click",
+        "comment": ""
+      }
+    ]
+  },
+  "calendar": {
+    "dir": "calendar",
+    "vueName": "TsCalendar",
+    "cnName": "日历",
+    "file": "Calendar.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "",
+        "type": "PropType<string>",
+        "defaultVal": "() => formatDate(new Date()",
+        "required": false
+      },
+      {
+        "name": "range",
+        "comment": "",
+        "type": "Array as unknown as PropType<[string",
+        "defaultVal": "null",
+        "required": false
+      },
+      {
+        "name": "firstDayOfWeek",
+        "comment": "",
+        "type": "Number as PropType<CalendarFirstDay>",
+        "defaultVal": "0",
+        "required": false
+      },
+      {
+        "name": "disabledDate",
+        "comment": "",
+        "type": "Function as PropType<(date: Date) => boolean>",
+        "defaultVal": "undefined",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "select",
+        "comment": ""
+      }
+    ]
+  },
+  "card": {
+    "dir": "card",
+    "vueName": "TsCard",
+    "cnName": "卡片",
+    "file": "Card.ts",
+    "props": [
+      {
+        "name": "header",
+        "comment": "卡片标题 */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "footer",
+        "comment": "页脚内容 */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "bodyStyle",
+        "comment": "body 区域自定义样式 */",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "shadow",
+        "comment": "阴影显示时机 */",
+        "type": "PropType<CardShadow>",
+        "defaultVal": "'never'",
+        "required": false
+      },
+      {
+        "name": "border",
+        "comment": "是否显示边框 */",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "class",
+        "comment": "自定义类名 */",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "carousel": {
+    "dir": "carousel",
+    "vueName": "TsCarouselItem",
+    "cnName": "轮播",
+    "file": "Carousel.ts",
+    "props": [
+      {
+        "name": "height",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'300px'",
+        "required": false
+      },
+      {
+        "name": "initialIndex",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "0",
+        "required": false
+      },
+      {
+        "name": "loop",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "autoplay",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "interval",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "3000",
+        "required": false
+      },
+      {
+        "name": "arrow",
+        "comment": "",
+        "type": "PropType<CarouselArrow>",
+        "defaultVal": "'hover'",
+        "required": false
+      },
+      {
+        "name": "indicatorPosition",
+        "comment": "",
+        "type": "PropType<CarouselIndicatorPosition>",
+        "defaultVal": "'arrows'",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "change",
+        "comment": ""
+      }
+    ]
+  },
+  "cascader": {
+    "dir": "cascader",
+    "vueName": "TsCascader",
+    "cnName": "级联选择",
+    "file": "Cascader.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "",
+        "type": "[Array",
+        "defaultVal": "null",
+        "required": false
+      },
+      {
+        "name": "options",
+        "comment": "",
+        "type": "Array as PropType<CascaderOption[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "props",
+        "comment": "",
+        "type": "Object as PropType<CascaderPropsConfig>",
+        "defaultVal": "() => ({ label: 'label'",
+        "required": false
+      },
+      {
+        "name": "placeholder",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'请选择'",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "clearable",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "filterable",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "checkStrictly",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "emitPath",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "separator",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "' / '",
+        "required": false
+      },
+      {
+        "name": "size",
+        "comment": "",
+        "type": "PropType<CascaderSize>",
+        "defaultVal": "'default'",
+        "required": false
+      },
+      {
+        "name": "showAllLevels",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "change",
+        "comment": ""
+      },
+      {
+        "name": "visibleChange",
+        "comment": ""
+      },
+      {
+        "name": "select",
+        "comment": ""
+      }
+    ]
+  },
+  "checkbox": {
+    "dir": "checkbox",
+    "vueName": "TsCheckbox",
+    "cnName": "多选",
+    "file": "Checkbox.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "",
+        "type": "[Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "label",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "trueValue",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "falseValue",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "indeterminate",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "checked",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "border",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "size",
+        "comment": "",
+        "type": "PropType<CheckboxSize>",
+        "defaultVal": "'default'",
+        "required": false
+      },
+      {
+        "name": "name",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "change",
+        "comment": ""
+      }
+    ]
+  },
+  "collapse": {
+    "dir": "collapse",
+    "vueName": "TsCollapse",
+    "cnName": "collapse",
+    "file": "Collapse.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "",
+        "type": "Array as PropType<(string | number)[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "accordion",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "border",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "value",
+        "comment": ""
+      },
+      {
+        "name": "change",
+        "comment": ""
+      },
+      {
+        "name": "value",
+        "comment": ""
+      }
+    ]
+  },
+  "color": {
+    "dir": "color",
+    "vueName": "TsColor",
+    "cnName": "颜色块",
+    "file": "Color.ts",
+    "props": [
+      {
+        "name": "color",
+        "comment": "HEX 颜色值 */",
+        "type": "String",
+        "defaultVal": "'#ffffff'",
+        "required": false
+      },
+      {
+        "name": "size",
+        "comment": "色块尺寸 px */",
+        "type": "Number",
+        "defaultVal": "48",
+        "required": false
+      },
+      {
+        "name": "showBorder",
+        "comment": "是否展示边框 */",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "rounded",
+        "comment": "是否圆角 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "colorFormat",
+        "comment": "颜色展示格式 */",
+        "type": "PropType<ColorFormat>",
+        "defaultVal": "'hex'",
+        "required": false
+      },
+      {
+        "name": "showLabel",
+        "comment": "是否展示颜色文案 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "click",
+        "comment": ""
+      }
+    ]
+  },
+  "color-picker": {
+    "dir": "color-picker",
+    "vueName": "TsColorPicker",
+    "cnName": "颜色选择",
+    "file": "ColorPicker.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "showAlpha",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "colorFormat",
+        "comment": "",
+        "type": "PropType<ColorFormat>",
+        "defaultVal": "'hex'",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "size",
+        "comment": "",
+        "type": "PropType<ColorPickerSize>",
+        "defaultVal": "'default'",
+        "required": false
+      },
+      {
+        "name": "popperClass",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "predefine",
+        "comment": "",
+        "type": "Array as PropType<string[]>",
+        "defaultVal": "() => PRESET_COLORS",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "change",
+        "comment": ""
+      }
+    ]
+  },
+  "color-picker-panel": {
+    "dir": "color-picker-panel",
+    "vueName": "TsColorPickerPanel",
+    "cnName": "颜色面板",
+    "file": "ColorPickerPanel.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "当前选中颜色 */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "presetColors",
+        "comment": "预设色板 */",
+        "type": "Array as PropType<string[]>",
+        "defaultVal": "() => PANEL_PRESET_COLORS",
+        "required": false
+      },
+      {
+        "name": "showAlpha",
+        "comment": "是否展示 alpha 滑块 */",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "showPresets",
+        "comment": "是否展示预设色板 */",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "change",
+        "comment": ""
+      }
+    ]
+  },
+  "config-provider": {
+    "dir": "config-provider",
+    "vueName": "TsConfigProvider",
+    "cnName": "配置容器",
+    "file": "ConfigProvider.ts",
+    "props": [
+      {
+        "name": "locale",
+        "comment": "",
+        "type": "Object as PropType<Locale>",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "size",
+        "comment": "",
+        "type": "PropType<ConfigSize>",
+        "defaultVal": "'default'",
+        "required": false
+      },
+      {
+        "name": "zIndex",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "2000",
+        "required": false
+      },
+      {
+        "name": "namespace",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'ts'",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "date-picker": {
+    "dir": "date-picker",
+    "vueName": "TsDatePicker",
+    "cnName": "日期选择",
+    "file": "DatePicker.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "null",
+        "required": false
+      },
+      {
+        "name": "type",
+        "comment": "",
+        "type": "PropType<DatePickerType>",
+        "defaultVal": "'date'",
+        "required": false
+      },
+      {
+        "name": "placeholder",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'请选择日期'",
+        "required": false
+      },
+      {
+        "name": "startPlaceholder",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'开始日期'",
+        "required": false
+      },
+      {
+        "name": "endPlaceholder",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'结束日期'",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "clearable",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "valueFormat",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "shortcuts",
+        "comment": "",
+        "type": "Array as PropType<DatePickerShortcut[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "popperClass",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "size",
+        "comment": "",
+        "type": "PropType<'large' | 'default' | 'small'>",
+        "defaultVal": "'default'",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "change",
+        "comment": ""
+      },
+      {
+        "name": "visibleChange",
+        "comment": ""
+      }
+    ]
+  },
+  "date-picker-panel": {
+    "dir": "date-picker-panel",
+    "vueName": "TsDatePickerPanel",
+    "cnName": "日期面板",
+    "file": "DatePickerPanel.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "当前选中值 */",
+        "type": "[Date",
+        "defaultVal": "() => formatDate(new Date()",
+        "required": false
+      },
+      {
+        "name": "mode",
+        "comment": "选择面板模式 */",
+        "type": "PropType<DatePickerPanelMode>",
+        "defaultVal": "'date'",
+        "required": false
+      },
+      {
+        "name": "disabledDate",
+        "comment": "禁用日期函数 */",
+        "type": "Function as PropType<(date: Date) => boolean>",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "firstDayOfWeek",
+        "comment": "周起始日 0=Sun 1=Mon */",
+        "type": "Number as PropType<0 | 1>",
+        "defaultVal": "0",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "change",
+        "comment": ""
+      }
+    ]
+  },
+  "date-time-picker": {
+    "dir": "date-time-picker",
+    "vueName": "TsDateTimePicker",
+    "cnName": "日期时间",
+    "file": "DateTimePicker.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "绑定值 */",
+        "type": "[String",
+        "defaultVal": "null",
+        "required": false
+      },
+      {
+        "name": "placeholder",
+        "comment": "占位符 */",
+        "type": "String",
+        "defaultVal": "'请选择日期时间'",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "是否禁用 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "clearable",
+        "comment": "是否可清空 */",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "format",
+        "comment": "显示格式（占位） */",
+        "type": "String",
+        "defaultVal": "'YYYY-MM-DD HH:mm:ss'",
+        "required": false
+      },
+      {
+        "name": "valueFormat",
+        "comment": "提交值的格式（空则返回 Date） */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "change",
+        "comment": ""
+      }
+    ]
+  },
+  "descriptions": {
+    "dir": "descriptions",
+    "vueName": "TsDescriptions",
+    "cnName": "描述列表",
+    "file": "Descriptions.ts",
+    "props": [
+      {
+        "name": "border",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "column",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "3",
+        "required": false
+      },
+      {
+        "name": "direction",
+        "comment": "",
+        "type": "PropType<DescriptionsDirection>",
+        "defaultVal": "'horizontal'",
+        "required": false
+      },
+      {
+        "name": "size",
+        "comment": "",
+        "type": "PropType<DescriptionsSize>",
+        "defaultVal": "'medium'",
+        "required": false
+      },
+      {
+        "name": "title",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "extra",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "dialog": {
+    "dir": "dialog",
+    "vueName": "TsDialog",
+    "cnName": "对话框",
+    "file": "Dialog.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "title",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "width",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "'50%'",
+        "required": false
+      },
+      {
+        "name": "size",
+        "comment": "",
+        "type": "PropType<DialogSize>",
+        "defaultVal": "'default'",
+        "required": false
+      },
+      {
+        "name": "top",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'15vh'",
+        "required": false
+      },
+      {
+        "name": "modal",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "showClose",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "closeOnClickModal",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "closeOnPressEscape",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "center",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "alignCenter",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "lockScroll",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "appendToBody",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "appendTo",
+        "comment": "",
+        "type": "PropType<string | HTMLElement>",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "beforeClose",
+        "comment": "",
+        "type": "Function as PropType<(done: () => void) => void | Promise<void>>",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "draggable",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "customClass",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "fullscreen",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "destroyOnClose",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "modalClass",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "closeIcon",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "zIndex",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "undefined",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "open",
+        "comment": ""
+      },
+      {
+        "name": "opened",
+        "comment": ""
+      },
+      {
+        "name": "close",
+        "comment": ""
+      },
+      {
+        "name": "closed",
+        "comment": ""
+      }
+    ]
+  },
+  "directives": {
+    "dir": "directives",
+    "vueName": "TsDirectives",
+    "cnName": "指令",
+    "file": "infinite-scroll.ts",
+    "props": [],
+    "emits": []
+  },
+  "divider": {
+    "dir": "divider",
+    "vueName": "TsDivider",
+    "cnName": "分割线",
+    "file": "Divider.ts",
+    "props": [
+      {
+        "name": "direction",
+        "comment": "",
+        "type": "PropType<DividerDirection>",
+        "defaultVal": "'horizontal'",
+        "required": false
+      },
+      {
+        "name": "contentPosition",
+        "comment": "",
+        "type": "PropType<DividerContentPosition>",
+        "defaultVal": "'center'",
+        "required": false
+      },
+      {
+        "name": "dashed",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "borderStyle",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'solid'",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "drawer": {
+    "dir": "drawer",
+    "vueName": "TsDrawer",
+    "cnName": "抽屉",
+    "file": "Drawer.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "title",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "size",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "'30%'",
+        "required": false
+      },
+      {
+        "name": "direction",
+        "comment": "",
+        "type": "PropType<DrawerDirection>",
+        "defaultVal": "'rtl'",
+        "required": false
+      },
+      {
+        "name": "modal",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "showClose",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "closeOnClickModal",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "closeOnPressEscape",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "appendToBody",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "lockScroll",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "customClass",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "beforeClose",
+        "comment": "",
+        "type": "Function as PropType<(done: () => void) => void | Promise<void>>",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "destroyOnClose",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "zIndex",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "modalClass",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "open",
+        "comment": ""
+      },
+      {
+        "name": "opened",
+        "comment": ""
+      },
+      {
+        "name": "close",
+        "comment": ""
+      },
+      {
+        "name": "closed",
+        "comment": ""
+      }
+    ]
+  },
+  "dropdown": {
+    "dir": "dropdown",
+    "vueName": "TsDropdownItem",
+    "cnName": "下拉菜单",
+    "file": "Dropdown.ts",
+    "props": [
+      {
+        "name": "trigger",
+        "comment": "",
+        "type": "PropType<DropdownTrigger>",
+        "defaultVal": "'hover'",
+        "required": false
+      },
+      {
+        "name": "placement",
+        "comment": "",
+        "type": "PropType<DropdownPlacement>",
+        "defaultVal": "'bottom-start'",
+        "required": false
+      },
+      {
+        "name": "hideOnClick",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "tabindex",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "0",
+        "required": false
+      },
+      {
+        "name": "showTimeout",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "150",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "command",
+        "comment": ""
+      },
+      {
+        "name": "visibleChange",
+        "comment": ""
+      }
+    ]
+  },
+  "empty": {
+    "dir": "empty",
+    "vueName": "TsEmpty",
+    "cnName": "空状态",
+    "file": "Empty.ts",
+    "props": [
+      {
+        "name": "description",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'暂无数据'",
+        "required": false
+      },
+      {
+        "name": "image",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "'default'",
+        "required": false
+      },
+      {
+        "name": "imageSize",
+        "comment": "",
+        "type": "[Number",
+        "defaultVal": "undefined",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "form": {
+    "dir": "form",
+    "vueName": "TsForm",
+    "cnName": "表单",
+    "file": "Form.ts",
+    "props": [
+      {
+        "name": "model",
+        "comment": "",
+        "type": "Object as PropType<Record<string",
+        "defaultVal": "() => ({})",
+        "required": false
+      },
+      {
+        "name": "rules",
+        "comment": "",
+        "type": "Object as PropType<Record<string",
+        "defaultVal": "() => ({})",
+        "required": false
+      },
+      {
+        "name": "labelWidth",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "labelPosition",
+        "comment": "",
+        "type": "PropType<FormLabelPosition>",
+        "defaultVal": "'right'",
+        "required": false
+      },
+      {
+        "name": "labelSuffix",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "':'",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "inlineMessage",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "showMessage",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "size",
+        "comment": "",
+        "type": "PropType<FormSize>",
+        "defaultVal": "'default'",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "requireAsteriskPosition",
+        "comment": "",
+        "type": "PropType<'left' | 'right'>",
+        "defaultVal": "'left'",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "grid": {
+    "dir": "grid",
+    "vueName": "TsContainer",
+    "cnName": "栅格",
+    "file": "Grid.ts",
+    "props": [
+      {
+        "name": "gutter",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "0",
+        "required": false
+      },
+      {
+        "name": "justify",
+        "comment": "",
+        "type": "PropType<'start' | 'end' | 'center' | 'space-around' | 'space-between'>",
+        "defaultVal": "'start'",
+        "required": false
+      },
+      {
+        "name": "align",
+        "comment": "",
+        "type": "PropType<'top' | 'middle' | 'bottom'>",
+        "defaultVal": "'top'",
+        "required": false
+      },
+      {
+        "name": "tag",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'div'",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "icon": {
+    "dir": "icon",
+    "vueName": "TsIcon",
+    "cnName": "图标",
+    "file": "Icon.ts",
+    "props": [
+      {
+        "name": "name",
+        "comment": "图标名称 */",
+        "type": "String",
+        "defaultVal": "—",
+        "required": true
+      },
+      {
+        "name": "size",
+        "comment": "图标尺寸 */",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "color",
+        "comment": "图标颜色 */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "svg",
+        "comment": "自定义 SVG 内容（覆盖内置） */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "style",
+        "comment": "自定义样式 */",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "class",
+        "comment": "自定义类名 */",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "image": {
+    "dir": "image",
+    "vueName": "TsImage",
+    "cnName": "图片",
+    "file": "Image.ts",
+    "props": [
+      {
+        "name": "src",
+        "comment": "图片地址 */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "fit",
+        "comment": "图片适应方式 */",
+        "type": "PropType<ImageFit>",
+        "defaultVal": "'cover'",
+        "required": false
+      },
+      {
+        "name": "alt",
+        "comment": "原生 alt 属性 */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "width",
+        "comment": "图片宽度 */",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "height",
+        "comment": "图片高度 */",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "previewSrcList",
+        "comment": "是否可预览 */",
+        "type": "Array as PropType<string[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "initialIndex",
+        "comment": "初始预览索引 */",
+        "type": "Number",
+        "defaultVal": "0",
+        "required": false
+      },
+      {
+        "name": "hideOnClickModal",
+        "comment": "点击遮罩层是否可关闭 */",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "teleported",
+        "comment": "是否将预览层插入 body */",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "class",
+        "comment": "自定义类名 */",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "style",
+        "comment": "自定义样式 */",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "load",
+        "comment": ""
+      },
+      {
+        "name": "error",
+        "comment": ""
+      },
+      {
+        "name": "close",
+        "comment": ""
+      },
+      {
+        "name": "show",
+        "comment": ""
+      }
+    ]
+  },
+  "infinite-scroll": {
+    "dir": "infinite-scroll",
+    "vueName": "TsInfiniteScroll",
+    "cnName": "无限滚动",
+    "file": "InfiniteScroll.ts",
+    "props": [
+      {
+        "name": "loadMore",
+        "comment": "加载更多函数 */",
+        "type": "Function as PropType<() => void>",
+        "defaultVal": "—",
+        "required": true
+      },
+      {
+        "name": "distance",
+        "comment": "触发距离 px */",
+        "type": "Number",
+        "defaultVal": "50",
+        "required": false
+      },
+      {
+        "name": "useCapture",
+        "comment": "是否使用 capture */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "enabled",
+        "comment": "是否启用 */",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "complete",
+        "comment": "是否已全部加载完 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "input": {
+    "dir": "input",
+    "vueName": "TsInput",
+    "cnName": "输入框",
+    "file": "Input.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "type",
+        "comment": "",
+        "type": "PropType<InputType>",
+        "defaultVal": "'text'",
+        "required": false
+      },
+      {
+        "name": "size",
+        "comment": "",
+        "type": "PropType<InputSize>",
+        "defaultVal": "'default'",
+        "required": false
+      },
+      {
+        "name": "placeholder",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "clearable",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "showPassword",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "readonly",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "maxlength",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "minlength",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "autofocus",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "autocomplete",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'off'",
+        "required": false
+      },
+      {
+        "name": "name",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "form",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "max",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "min",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "step",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "prefixIcon",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "suffixIcon",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "prefix",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "suffix",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "prepend",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "append",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "inputStyle",
+        "comment": "",
+        "type": "Object as PropType<CSSProperties>",
+        "defaultVal": "() => ({})",
+        "required": false
+      },
+      {
+        "name": "autosize",
+        "comment": "",
+        "type": "[Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "resize",
+        "comment": "",
+        "type": "PropType<'none' | 'both' | 'horizontal' | 'vertical'>",
+        "defaultVal": "'none'",
+        "required": false
+      },
+      {
+        "name": "validateEvent",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "tabindex",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "undefined",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "focus",
+        "comment": ""
+      },
+      {
+        "name": "blur",
+        "comment": ""
+      },
+      {
+        "name": "input",
+        "comment": ""
+      },
+      {
+        "name": "change",
+        "comment": ""
+      },
+      {
+        "name": "clear",
+        "comment": ""
+      },
+      {
+        "name": "keydown",
+        "comment": ""
+      }
+    ]
+  },
+  "input-number": {
+    "dir": "input-number",
+    "vueName": "TsInputNumber",
+    "cnName": "数字输入",
+    "file": "InputNumber.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "",
+        "type": "Number as PropType<number | undefined>",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "min",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "-Infinity",
+        "required": false
+      },
+      {
+        "name": "max",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "Infinity",
+        "required": false
+      },
+      {
+        "name": "step",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "1",
+        "required": false
+      },
+      {
+        "name": "stepStrictly",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "precision",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "controls",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "controlsPosition",
+        "comment": "",
+        "type": "PropType<InputNumberControlsPosition>",
+        "defaultVal": "'default'",
+        "required": false
+      },
+      {
+        "name": "size",
+        "comment": "",
+        "type": "PropType<InputNumberSize>",
+        "defaultVal": "'default'",
+        "required": false
+      },
+      {
+        "name": "placeholder",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "readonly",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "name",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "maxlength",
+        "comment": "",
+        "type": "[Number",
+        "defaultVal": "undefined",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "change",
+        "comment": ""
+      },
+      {
+        "name": "blur",
+        "comment": ""
+      },
+      {
+        "name": "focus",
+        "comment": ""
+      },
+      {
+        "name": "input",
+        "comment": ""
+      }
+    ]
+  },
+  "input-otp": {
+    "dir": "input-otp",
+    "vueName": "TsInputOTP",
+    "cnName": "验证码输入",
+    "file": "InputOTP.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "length",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "4",
+        "required": false
+      },
+      {
+        "name": "type",
+        "comment": "",
+        "type": "PropType<'text' | 'password' | 'number'>",
+        "defaultVal": "'text'",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "placeholder",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "separated",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "input-tag": {
+    "dir": "input-tag",
+    "vueName": "TsInputTag",
+    "cnName": "标签输入",
+    "file": "InputTag.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "标签值数组 */",
+        "type": "Array as PropType<string[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "placeholder",
+        "comment": "占位符 */",
+        "type": "String",
+        "defaultVal": "'请输入后回车添加'",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "是否禁用 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "clearable",
+        "comment": "是否可清空 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "max",
+        "comment": "最大标签数量，0 表示不限制 */",
+        "type": "Number",
+        "defaultVal": "0",
+        "required": false
+      },
+      {
+        "name": "triggerKeys",
+        "comment": "触发添加的按键 */",
+        "type": "Array as PropType<string[]>",
+        "defaultVal": "() => ['Enter']",
+        "required": false
+      },
+      {
+        "name": "allowDuplicates",
+        "comment": "是否允许重复标签 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "trim",
+        "comment": "标签前后空格是否 trim */",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "addOnBlur",
+        "comment": "失焦时自动添加 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "change",
+        "comment": ""
+      },
+      {
+        "name": "add",
+        "comment": ""
+      },
+      {
+        "name": "remove",
+        "comment": ""
+      },
+      {
+        "name": "clear",
+        "comment": ""
+      },
+      {
+        "name": "blur",
+        "comment": ""
+      },
+      {
+        "name": "focus",
+        "comment": ""
+      },
+      {
+        "name": "exceed",
+        "comment": ""
+      }
+    ]
+  },
+  "link": {
+    "dir": "link",
+    "vueName": "TsLink",
+    "cnName": "链接",
+    "file": "Link.ts",
+    "props": [
+      {
+        "name": "type",
+        "comment": "",
+        "type": "PropType<LinkType>",
+        "defaultVal": "'primary'",
+        "required": false
+      },
+      {
+        "name": "underline",
+        "comment": "",
+        "type": "PropType<LinkUnderline>",
+        "defaultVal": "'hover'",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "href",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "target",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'_self'",
+        "required": false
+      },
+      {
+        "name": "icon",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "click",
+        "comment": ""
+      }
+    ]
+  },
+  "mention": {
+    "dir": "mention",
+    "vueName": "TsMention",
+    "cnName": "提及",
+    "file": "Mention.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "options",
+        "comment": "",
+        "type": "Array as PropType<{ label: string; value: string }[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "trigger",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'@'",
+        "required": false
+      },
+      {
+        "name": "placeholder",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "clearable",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "menu": {
+    "dir": "menu",
+    "vueName": "TsMenu",
+    "cnName": "菜单",
+    "file": "Menu.ts",
+    "props": [
+      {
+        "name": "defaultActive",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "defaultOpeneds",
+        "comment": "",
+        "type": "Array as PropType<(string | number)[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "mode",
+        "comment": "",
+        "type": "PropType<MenuMode>",
+        "defaultVal": "'vertical'",
+        "required": false
+      },
+      {
+        "name": "collapse",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "collapseTransition",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "uniqueOpened",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "router",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "backgroundColor",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "textColor",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "activeTextColor",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "popperClass",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "class",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "style",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "select",
+        "comment": ""
+      },
+      {
+        "name": "indexPath",
+        "comment": ""
+      },
+      {
+        "name": "open",
+        "comment": ""
+      },
+      {
+        "name": "indexPath",
+        "comment": ""
+      },
+      {
+        "name": "close",
+        "comment": ""
+      },
+      {
+        "name": "indexPath",
+        "comment": ""
+      }
+    ]
+  },
+  "page-header": {
+    "dir": "page-header",
+    "vueName": "TsPageHeader",
+    "cnName": "页头",
+    "file": "PageHeader.ts",
+    "props": [
+      {
+        "name": "title",
+        "comment": "标题 */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "content",
+        "comment": "内容描述（中间） */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "subtitle",
+        "comment": "副标题 */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "extra",
+        "comment": "右侧额外内容 */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "avatar",
+        "comment": "头像 */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "tags",
+        "comment": "标签 */",
+        "type": "Array as PropType<PageHeaderTag[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "breadcrumb",
+        "comment": "面包屑 */",
+        "type": "Array as PropType<PageHeaderBreadcrumbItem[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "hidden",
+        "comment": "隐藏左侧区域（面包屑+返回+标题+副标题） */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "back",
+        "comment": ""
+      }
+    ]
+  },
+  "pagination": {
+    "dir": "pagination",
+    "vueName": "TsPagination",
+    "cnName": "分页",
+    "file": "Pagination.ts",
+    "props": [
+      {
+        "name": "total",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "0",
+        "required": false
+      },
+      {
+        "name": "pageSize",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "10",
+        "required": false
+      },
+      {
+        "name": "currentPage",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "1",
+        "required": false
+      },
+      {
+        "name": "pageCount",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "0",
+        "required": false
+      },
+      {
+        "name": "layout",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'prev",
+        "required": false
+      },
+      {
+        "name": "pageSizes",
+        "comment": "",
+        "type": "Array as PropType<number[]>",
+        "defaultVal": "() => [10",
+        "required": false
+      },
+      {
+        "name": "background",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "small",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "size",
+        "comment": "",
+        "type": "PropType<PaginationSize>",
+        "defaultVal": "'default'",
+        "required": false
+      },
+      {
+        "name": "pagerCount",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "7",
+        "required": false
+      },
+      {
+        "name": "prevText",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "nextText",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "hideOnSinglePage",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "zIndex",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "undefined",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "currentChange",
+        "comment": ""
+      },
+      {
+        "name": "prevClick",
+        "comment": ""
+      },
+      {
+        "name": "nextClick",
+        "comment": ""
+      },
+      {
+        "name": "sizeChange",
+        "comment": ""
+      }
+    ]
+  },
+  "popconfirm": {
+    "dir": "popconfirm",
+    "vueName": "TsPopconfirm",
+    "cnName": "弹出确认",
+    "file": "Popconfirm.ts",
+    "props": [
+      {
+        "name": "title",
+        "comment": "确认框标题 */",
+        "type": "String",
+        "defaultVal": "'确定操作吗?'",
+        "required": false
+      },
+      {
+        "name": "confirmText",
+        "comment": "确认按钮文字 */",
+        "type": "String",
+        "defaultVal": "'确定'",
+        "required": false
+      },
+      {
+        "name": "cancelText",
+        "comment": "取消按钮文字 */",
+        "type": "String",
+        "defaultVal": "'取消'",
+        "required": false
+      },
+      {
+        "name": "confirmButtonType",
+        "comment": "确认按钮类型 */",
+        "type": "PropType<PopconfirmButtonType>",
+        "defaultVal": "'primary'",
+        "required": false
+      },
+      {
+        "name": "cancelButtonType",
+        "comment": "取消按钮类型 */",
+        "type": "PropType<PopconfirmButtonType>",
+        "defaultVal": "'default'",
+        "required": false
+      },
+      {
+        "name": "icon",
+        "comment": "自定义图标 */",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "iconColor",
+        "comment": "图标颜色 */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "hideIcon",
+        "comment": "是否隐藏图标 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "placement",
+        "comment": "弹出位置 */",
+        "type": "PropType<PopconfirmPlacement>",
+        "defaultVal": "'top'",
+        "required": false
+      },
+      {
+        "name": "trigger",
+        "comment": "触发方式 */",
+        "type": "PropType<'hover' | 'click' | 'focus'>",
+        "defaultVal": "'click'",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "是否禁用 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "showArrow",
+        "comment": "是否显示箭头 */",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "comment": "偏移量 */",
+        "type": "Number",
+        "defaultVal": "6",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "confirm",
+        "comment": ""
+      },
+      {
+        "name": "cancel",
+        "comment": ""
+      }
+    ]
+  },
+  "popover": {
+    "dir": "popover",
+    "vueName": "TsPopover",
+    "cnName": "弹出框",
+    "file": "Popover.ts",
+    "props": [
+      {
+        "name": "placement",
+        "comment": "弹出位置 */",
+        "type": "PropType<PopoverPlacement>",
+        "defaultVal": "'bottom'",
+        "required": false
+      },
+      {
+        "name": "trigger",
+        "comment": "触发方式 */",
+        "type": "[String",
+        "defaultVal": "'click'",
+        "required": false
+      },
+      {
+        "name": "width",
+        "comment": "弹出框宽度 */",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "title",
+        "comment": "标题 */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "content",
+        "comment": "内容 */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "popperClass",
+        "comment": "弹出层自定义类名 */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "是否禁用 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "showArrow",
+        "comment": "是否显示箭头 */",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "comment": "偏移量 */",
+        "type": "Number",
+        "defaultVal": "6",
+        "required": false
+      },
+      {
+        "name": "showAfter",
+        "comment": "延迟显示 */",
+        "type": "Number",
+        "defaultVal": "0",
+        "required": false
+      },
+      {
+        "name": "hideAfter",
+        "comment": "延迟隐藏 */",
+        "type": "Number",
+        "defaultVal": "100",
+        "required": false
+      },
+      {
+        "name": "enterable",
+        "comment": "是否可鼠标进入弹出层 */",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "visible",
+        "comment": "受控显示 */",
+        "type": "Boolean",
+        "defaultVal": "undefined",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "show",
+        "comment": ""
+      },
+      {
+        "name": "hide",
+        "comment": ""
+      }
+    ]
+  },
+  "progress": {
+    "dir": "progress",
+    "vueName": "TsProgress",
+    "cnName": "进度条",
+    "file": "Progress.ts",
+    "props": [
+      {
+        "name": "percentage",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "0",
+        "required": false
+      },
+      {
+        "name": "type",
+        "comment": "",
+        "type": "PropType<ProgressType>",
+        "defaultVal": "'line'",
+        "required": false
+      },
+      {
+        "name": "status",
+        "comment": "",
+        "type": "PropType<ProgressStatus>",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "strokeWidth",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "6",
+        "required": false
+      },
+      {
+        "name": "textInside",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "showText",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "color",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "width",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "126",
+        "required": false
+      },
+      {
+        "name": "strokeLinecap",
+        "comment": "",
+        "type": "PropType<'butt' | 'round' | 'square'>",
+        "defaultVal": "'round'",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "radio": {
+    "dir": "radio",
+    "vueName": "TsRadio",
+    "cnName": "单选",
+    "file": "Radio.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "label",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "border",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "size",
+        "comment": "",
+        "type": "PropType<RadioSize>",
+        "defaultVal": "'default'",
+        "required": false
+      },
+      {
+        "name": "name",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "value",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "change",
+        "comment": ""
+      }
+    ]
+  },
+  "rate": {
+    "dir": "rate",
+    "vueName": "TsRate",
+    "cnName": "评分",
+    "file": "Rate.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "0",
+        "required": false
+      },
+      {
+        "name": "count",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "5",
+        "required": false
+      },
+      {
+        "name": "allowHalf",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "readonly",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "size",
+        "comment": "",
+        "type": "PropType<RateSize>",
+        "defaultVal": "'default'",
+        "required": false
+      },
+      {
+        "name": "color",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "voidColor",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "disabledVoidColor",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "texts",
+        "comment": "",
+        "type": "Array as PropType<string[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "showText",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "showScore",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "scoreTemplate",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'{value}'",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "change",
+        "comment": ""
+      }
+    ]
+  },
+  "resize-observer": {
+    "dir": "resize-observer",
+    "vueName": "TsResizeObserver",
+    "cnName": "尺寸观察",
+    "file": "ResizeObserver.ts",
+    "props": [
+      {
+        "name": "onResize",
+        "comment": "尺寸变化回调 */",
+        "type": "Function as PropType<(entry: ResizeObserverEntry) => void>",
+        "defaultVal": "—",
+        "required": true
+      },
+      {
+        "name": "disabled",
+        "comment": "是否禁用 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "box",
+        "comment": "ResizeObserver options */",
+        "type": "PropType<'border-box' | 'content-box' | 'device-pixel-content-box'>",
+        "defaultVal": "'content-box'",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "result": {
+    "dir": "result",
+    "vueName": "TsResult",
+    "cnName": "结果",
+    "file": "Result.ts",
+    "props": [
+      {
+        "name": "icon",
+        "comment": "",
+        "type": "PropType<ResultIconType>",
+        "defaultVal": "'info'",
+        "required": false
+      },
+      {
+        "name": "title",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "subTitle",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "extra",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "scrollbar": {
+    "dir": "scrollbar",
+    "vueName": "TsScrollbar",
+    "cnName": "滚动条",
+    "file": "Scrollbar.ts",
+    "props": [
+      {
+        "name": "height",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "maxHeight",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "native",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "wrapStyle",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "noresize",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "tag",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'div'",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "segmented": {
+    "dir": "segmented",
+    "vueName": "TsSegmented",
+    "cnName": "分段",
+    "file": "Segmented.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "options",
+        "comment": "",
+        "type": "Array as PropType<(string | SegmentedOption)[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "size",
+        "comment": "",
+        "type": "PropType<SegmentedSize>",
+        "defaultVal": "'default'",
+        "required": false
+      },
+      {
+        "name": "block",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "justify",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "class",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "style",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "change",
+        "comment": ""
+      }
+    ]
+  },
+  "select": {
+    "dir": "select",
+    "vueName": "TsSelect",
+    "cnName": "选择器",
+    "file": "Select.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "options",
+        "comment": "",
+        "type": "Array as PropType<SelectOption[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "multiple",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "filterable",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "remote",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "remoteMethod",
+        "comment": "",
+        "type": "Function as PropType<(query: string) => void>",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "placeholder",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'请选择'",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "clearable",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "size",
+        "comment": "",
+        "type": "PropType<SelectSize>",
+        "defaultVal": "'default'",
+        "required": false
+      },
+      {
+        "name": "loading",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "loadingText",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'加载中'",
+        "required": false
+      },
+      {
+        "name": "noMatchText",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'无匹配数据'",
+        "required": false
+      },
+      {
+        "name": "noDataText",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'无数据'",
+        "required": false
+      },
+      {
+        "name": "collapseTags",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "collapseTagsTooltip",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "multipleLimit",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "0",
+        "required": false
+      },
+      {
+        "name": "allowCreate",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "defaultFirstOption",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "placement",
+        "comment": "",
+        "type": "PropType<'top' | 'bottom'>",
+        "defaultVal": "'bottom'",
+        "required": false
+      },
+      {
+        "name": "name",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "empty",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "popperClass",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "popperWidth",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "maxCollapseTags",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "1",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "change",
+        "comment": ""
+      },
+      {
+        "name": "visibleChange",
+        "comment": ""
+      },
+      {
+        "name": "removeTag",
+        "comment": ""
+      },
+      {
+        "name": "clear",
+        "comment": ""
+      },
+      {
+        "name": "blur",
+        "comment": ""
+      },
+      {
+        "name": "focus",
+        "comment": ""
+      },
+      {
+        "name": "filter",
+        "comment": ""
+      }
+    ]
+  },
+  "select-v2": {
+    "dir": "select-v2",
+    "vueName": "TsSelectV2",
+    "cnName": "select-v2",
+    "file": "SelectV2.ts",
+    "props": [
+      {
+        "name": "height",
+        "comment": "下拉面板高度（px） */",
+        "type": "Number",
+        "defaultVal": "274",
+        "required": false
+      },
+      {
+        "name": "itemHeight",
+        "comment": "每项高度（px） */",
+        "type": "Number",
+        "defaultVal": "34",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "skeleton": {
+    "dir": "skeleton",
+    "vueName": "TsSkeleton",
+    "cnName": "骨架屏",
+    "file": "Skeleton.ts",
+    "props": [
+      {
+        "name": "loading",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "animated",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "rows",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "3",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "slider": {
+    "dir": "slider",
+    "vueName": "TsSlider",
+    "cnName": "滑块",
+    "file": "Slider.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "绑定值 */",
+        "type": "[Number",
+        "defaultVal": "0",
+        "required": false
+      },
+      {
+        "name": "min",
+        "comment": "最小值 */",
+        "type": "Number",
+        "defaultVal": "0",
+        "required": false
+      },
+      {
+        "name": "max",
+        "comment": "最大值 */",
+        "type": "Number",
+        "defaultVal": "100",
+        "required": false
+      },
+      {
+        "name": "step",
+        "comment": "步长 */",
+        "type": "Number",
+        "defaultVal": "1",
+        "required": false
+      },
+      {
+        "name": "range",
+        "comment": "是否为范围选择 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "showInput",
+        "comment": "是否显示输入框 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "showStops",
+        "comment": "是否显示间断点 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "marks",
+        "comment": "标记 */",
+        "type": "Object as PropType<SliderMarks>",
+        "defaultVal": "() => ({})",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "是否禁用 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "tooltipVisible",
+        "comment": "是否显示 tooltip */",
+        "type": "Boolean",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "placement",
+        "comment": "tooltip 位置 */",
+        "type": "PropType<'top' | 'bottom'>",
+        "defaultVal": "'top'",
+        "required": false
+      },
+      {
+        "name": "class",
+        "comment": "自定义类名 */",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "input",
+        "comment": ""
+      },
+      {
+        "name": "change",
+        "comment": ""
+      }
+    ]
+  },
+  "space": {
+    "dir": "space",
+    "vueName": "TsSpace",
+    "cnName": "间距",
+    "file": "Space.ts",
+    "props": [
+      {
+        "name": "direction",
+        "comment": "",
+        "type": "PropType<SpaceDirection>",
+        "defaultVal": "'horizontal'",
+        "required": false
+      },
+      {
+        "name": "size",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "'default'",
+        "required": false
+      },
+      {
+        "name": "wrap",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "alignment",
+        "comment": "",
+        "type": "PropType<SpaceAlignment>",
+        "defaultVal": "'center'",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "splitter": {
+    "dir": "splitter",
+    "vueName": "TsSplitter",
+    "cnName": "分隔面板",
+    "file": "Splitter.ts",
+    "props": [
+      {
+        "name": "layout",
+        "comment": "",
+        "type": "PropType<SplitterLayout>",
+        "defaultVal": "'horizontal'",
+        "required": false
+      },
+      {
+        "name": "collapseOnClickBar",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "draggingNumberRange",
+        "comment": "",
+        "type": "Array as unknown as PropType<[number",
+        "defaultVal": "() => [0",
+        "required": false
+      },
+      {
+        "name": "barSize",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "4",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "change",
+        "comment": ""
+      },
+      {
+        "name": "collapse",
+        "comment": ""
+      }
+    ]
+  },
+  "statistic": {
+    "dir": "statistic",
+    "vueName": "TsStatistic",
+    "cnName": "统计数值",
+    "file": "Statistic.ts",
+    "props": [
+      {
+        "name": "title",
+        "comment": "标题 */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "value",
+        "comment": "数值 */",
+        "type": "[Number",
+        "defaultVal": "0",
+        "required": false
+      },
+      {
+        "name": "prefix",
+        "comment": "前缀 */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "suffix",
+        "comment": "后缀 */",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "precision",
+        "comment": "精度（小数位数），undefined 则不强制 */",
+        "type": "Number",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "groupSeparator",
+        "comment": "千分位分隔符 */",
+        "type": "String",
+        "defaultVal": "'",
+        "required": false
+      },
+      {
+        "name": "decimalSeparator",
+        "comment": "小数分隔符 */",
+        "type": "String",
+        "defaultVal": "'.'",
+        "required": false
+      },
+      {
+        "name": "contentStyle",
+        "comment": "内容样式 */",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "steps": {
+    "dir": "steps",
+    "vueName": "TsStep",
+    "cnName": "步骤条",
+    "file": "Steps.ts",
+    "props": [
+      {
+        "name": "title",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "description",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "icon",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "status",
+        "comment": "",
+        "type": "PropType<StepStatus>",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "active",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "switch": {
+    "dir": "switch",
+    "vueName": "TsSwitch",
+    "cnName": "开关",
+    "file": "Switch.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "",
+        "type": "[Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "activeValue",
+        "comment": "",
+        "type": "[Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "inactiveValue",
+        "comment": "",
+        "type": "[Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "loading",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "width",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "40",
+        "required": false
+      },
+      {
+        "name": "activeText",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "inactiveText",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "activeColor",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "inactiveColor",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "borderColor",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "name",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "inlinePrompt",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "beforeChange",
+        "comment": "",
+        "type": "Function as PropType<() => boolean | Promise<boolean>>",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "validateEvent",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "table": {
+    "dir": "table",
+    "vueName": "TsTable",
+    "cnName": "表格",
+    "file": "Table.ts",
+    "props": [
+      {
+        "name": "data",
+        "comment": "",
+        "type": "Array as PropType<Record<string",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "columns",
+        "comment": "",
+        "type": "Array as PropType<TableColumn[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "border",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "stripe",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "size",
+        "comment": "",
+        "type": "PropType<TableSize>",
+        "defaultVal": "'default'",
+        "required": false
+      },
+      {
+        "name": "height",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "maxHeight",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "highlightCurrentRow",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "rowKey",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "rowStyle",
+        "comment": "",
+        "type": "[Object",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "rowClass",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "emptyText",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'暂无数据'",
+        "required": false
+      },
+      {
+        "name": "showHeader",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "showSummary",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "summaryMethod",
+        "comment": "",
+        "type": "Function as PropType<(columns: TableColumn[]",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "defaultSort",
+        "comment": "",
+        "type": "Object",
+        "defaultVal": "() => ({})",
+        "required": false
+      },
+      {
+        "name": "loading",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "loadingText",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'加载中'",
+        "required": false
+      },
+      {
+        "name": "fit",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "nativeScrollbar",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "table-v2": {
+    "dir": "table-v2",
+    "vueName": "TsTableV2",
+    "cnName": "虚拟化表格",
+    "file": "TableV2.ts",
+    "props": [
+      {
+        "name": "data",
+        "comment": "",
+        "type": "Array as PropType<Record<string",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "columns",
+        "comment": "",
+        "type": "Array as PropType<TableColumn[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "border",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "stripe",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "size",
+        "comment": "",
+        "type": "PropType<TableSize>",
+        "defaultVal": "'default'",
+        "required": false
+      },
+      {
+        "name": "height",
+        "comment": "表格总高度 */",
+        "type": "[String",
+        "defaultVal": "400",
+        "required": false
+      },
+      {
+        "name": "fixed",
+        "comment": "固定表头 */",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "rowHeight",
+        "comment": "行高 */",
+        "type": "Number",
+        "defaultVal": "48",
+        "required": false
+      },
+      {
+        "name": "headerHeight",
+        "comment": "表头高度 */",
+        "type": "Number",
+        "defaultVal": "55",
+        "required": false
+      },
+      {
+        "name": "highlightCurrentRow",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "rowKey",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "rowStyle",
+        "comment": "",
+        "type": "[Object",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "rowClass",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "emptyText",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'暂无数据'",
+        "required": false
+      },
+      {
+        "name": "showHeader",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "loading",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "loadingText",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'加载中'",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "tabs": {
+    "dir": "tabs",
+    "vueName": "TsTabPane",
+    "cnName": "标签页",
+    "file": "Tabs.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "type",
+        "comment": "",
+        "type": "PropType<TabsType>",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "closable",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "addable",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "tabPosition",
+        "comment": "",
+        "type": "PropType<'top' | 'right' | 'bottom' | 'left'>",
+        "defaultVal": "'top'",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "tabClick",
+        "comment": ""
+      },
+      {
+        "name": "tabRemove",
+        "comment": ""
+      },
+      {
+        "name": "tabAdd",
+        "comment": ""
+      }
+    ]
+  },
+  "tag": {
+    "dir": "tag",
+    "vueName": "TsTag",
+    "cnName": "标签",
+    "file": "Tag.ts",
+    "props": [
+      {
+        "name": "type",
+        "comment": "",
+        "type": "PropType<TagType>",
+        "defaultVal": "'primary'",
+        "required": false
+      },
+      {
+        "name": "closable",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "effect",
+        "comment": "",
+        "type": "PropType<TagEffect>",
+        "defaultVal": "'light'",
+        "required": false
+      },
+      {
+        "name": "size",
+        "comment": "",
+        "type": "PropType<TagSize>",
+        "defaultVal": "'default'",
+        "required": false
+      },
+      {
+        "name": "hit",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "color",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "close",
+        "comment": ""
+      }
+    ]
+  },
+  "time-picker": {
+    "dir": "time-picker",
+    "vueName": "TsTimePicker",
+    "cnName": "时间选择",
+    "file": "TimePicker.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "绑定值（HH:mm:ss 或 Date） */",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "是否禁用 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "clearable",
+        "comment": "是否可清空 */",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "placeholder",
+        "comment": "占位符 */",
+        "type": "String",
+        "defaultVal": "'选择时间'",
+        "required": false
+      },
+      {
+        "name": "format",
+        "comment": "时间格式 */",
+        "type": "String",
+        "defaultVal": "'HH:mm:ss'",
+        "required": false
+      },
+      {
+        "name": "valueFormat",
+        "comment": "值格式 */",
+        "type": "String",
+        "defaultVal": "'HH:mm:ss'",
+        "required": false
+      },
+      {
+        "name": "range",
+        "comment": "是否范围选择 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "startPlaceholder",
+        "comment": "范围开始占位符 */",
+        "type": "String",
+        "defaultVal": "'开始时间'",
+        "required": false
+      },
+      {
+        "name": "endPlaceholder",
+        "comment": "范围结束占位符 */",
+        "type": "String",
+        "defaultVal": "'结束时间'",
+        "required": false
+      },
+      {
+        "name": "step",
+        "comment": "步长（秒） */",
+        "type": "Number",
+        "defaultVal": "1",
+        "required": false
+      },
+      {
+        "name": "class",
+        "comment": "自定义类名 */",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "change",
+        "comment": ""
+      }
+    ]
+  },
+  "time-select": {
+    "dir": "time-select",
+    "vueName": "TsTimeSelect",
+    "cnName": "时间步进",
+    "file": "TimeSelect.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "绑定值，格式 HH:mm */",
+        "type": "PropType<string | null>",
+        "defaultVal": "null",
+        "required": false
+      },
+      {
+        "name": "start",
+        "comment": "起始时间 HH:mm */",
+        "type": "String",
+        "defaultVal": "'09:00'",
+        "required": false
+      },
+      {
+        "name": "step",
+        "comment": "步进 HH:mm */",
+        "type": "String",
+        "defaultVal": "'00:30'",
+        "required": false
+      },
+      {
+        "name": "end",
+        "comment": "结束时间 HH:mm */",
+        "type": "String",
+        "defaultVal": "'18:00'",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "是否禁用 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "clearable",
+        "comment": "是否可清空 */",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "placeholder",
+        "comment": "占位符 */",
+        "type": "String",
+        "defaultVal": "'请选择时间'",
+        "required": false
+      },
+      {
+        "name": "editable",
+        "comment": "是否可编辑输入 */",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "change",
+        "comment": ""
+      }
+    ]
+  },
+  "timeline": {
+    "dir": "timeline",
+    "vueName": "TsTimeline",
+    "cnName": "时间线",
+    "file": "Timeline.ts",
+    "props": [
+      {
+        "name": "direction",
+        "comment": "",
+        "type": "PropType<TimelineDirection>",
+        "defaultVal": "'vertical'",
+        "required": false
+      },
+      {
+        "name": "reverse",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "mode",
+        "comment": "",
+        "type": "PropType<TimelineMode>",
+        "defaultVal": "'left'",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "tooltip": {
+    "dir": "tooltip",
+    "vueName": "TsTooltip",
+    "cnName": "文字提示",
+    "file": "Tooltip.ts",
+    "props": [
+      {
+        "name": "content",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "placement",
+        "comment": "",
+        "type": "PropType<TooltipPlacement>",
+        "defaultVal": "'top'",
+        "required": false
+      },
+      {
+        "name": "trigger",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "'hover'",
+        "required": false
+      },
+      {
+        "name": "effect",
+        "comment": "",
+        "type": "PropType<'dark' | 'light'>",
+        "defaultVal": "'dark'",
+        "required": false
+      },
+      {
+        "name": "showAfter",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "0",
+        "required": false
+      },
+      {
+        "name": "hideAfter",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "100",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "visible",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "enterable",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "popperClass",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "6",
+        "required": false
+      },
+      {
+        "name": "arrowOffset",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "0",
+        "required": false
+      },
+      {
+        "name": "showArrow",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "stopPopperMouseEvent",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "tabindex",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "0",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "tour": {
+    "dir": "tour",
+    "vueName": "TsTour",
+    "cnName": "漫游引导",
+    "file": "Tour.ts",
+    "props": [
+      {
+        "name": "steps",
+        "comment": "",
+        "type": "Array as PropType<TourStep[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "current",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "0",
+        "required": false
+      },
+      {
+        "name": "showMask",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "duration",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "300",
+        "required": false
+      },
+      {
+        "name": "zIndex",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "2000",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "change",
+        "comment": ""
+      },
+      {
+        "name": "close",
+        "comment": ""
+      },
+      {
+        "name": "finish",
+        "comment": ""
+      }
+    ]
+  },
+  "transfer": {
+    "dir": "transfer",
+    "vueName": "TsTransfer",
+    "cnName": "穿梭框",
+    "file": "Transfer.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "",
+        "type": "Array as PropType<(string | number)[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "data",
+        "comment": "",
+        "type": "Array as PropType<TransferItem[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "titles",
+        "comment": "",
+        "type": "Array as PropType<string[]>",
+        "defaultVal": "() => ['列表1'",
+        "required": false
+      },
+      {
+        "name": "filterable",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "filterPlaceholder",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'请输入搜索内容'",
+        "required": false
+      },
+      {
+        "name": "filterMethod",
+        "comment": "",
+        "type": "Function as PropType<(query: string",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "targetOrder",
+        "comment": "",
+        "type": "PropType<TransferTargetOrder>",
+        "defaultVal": "'original'",
+        "required": false
+      },
+      {
+        "name": "leftDefaultChecked",
+        "comment": "",
+        "type": "Array as PropType<(string | number)[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "rightDefaultChecked",
+        "comment": "",
+        "type": "Array as PropType<(string | number)[]>",
+        "defaultVal": "() => []",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "value",
+        "comment": ""
+      },
+      {
+        "name": "change",
+        "comment": ""
+      },
+      {
+        "name": "value",
+        "comment": ""
+      },
+      {
+        "name": "leftCheckChange",
+        "comment": ""
+      },
+      {
+        "name": "keys",
+        "comment": ""
+      },
+      {
+        "name": "checkedKeys",
+        "comment": ""
+      },
+      {
+        "name": "rightCheckChange",
+        "comment": ""
+      },
+      {
+        "name": "keys",
+        "comment": ""
+      },
+      {
+        "name": "checkedKeys",
+        "comment": ""
+      }
+    ]
+  },
+  "tree": {
+    "dir": "tree",
+    "vueName": "TsTree",
+    "cnName": "树",
+    "file": "Tree.ts",
+    "props": [
+      {
+        "name": "data",
+        "comment": "",
+        "type": "Array as PropType<TreeNodeData[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "props",
+        "comment": "",
+        "type": "Object as PropType<TreePropsConfig>",
+        "defaultVal": "() => ({ label: 'label'",
+        "required": false
+      },
+      {
+        "name": "nodeKey",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "defaultExpandedKeys",
+        "comment": "",
+        "type": "Array as PropType<(string | number)[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "defaultCheckedKeys",
+        "comment": "",
+        "type": "Array as PropType<(string | number)[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "showCheckbox",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "checkStrictly",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "draggable",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "expandOnClickNode",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "highlightCurrent",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "nodeClick",
+        "comment": ""
+      },
+      {
+        "name": "nodeExpand",
+        "comment": ""
+      },
+      {
+        "name": "nodeCollapse",
+        "comment": ""
+      },
+      {
+        "name": "check",
+        "comment": ""
+      },
+      {
+        "name": "checkedKeys",
+        "comment": ""
+      },
+      {
+        "name": "currentChange",
+        "comment": ""
+      }
+    ]
+  },
+  "tree-select": {
+    "dir": "tree-select",
+    "vueName": "TsTreeSelect",
+    "cnName": "树选择",
+    "file": "TreeSelect.ts",
+    "props": [
+      {
+        "name": "modelValue",
+        "comment": "绑定值 */",
+        "type": "[String",
+        "defaultVal": "undefined",
+        "required": false
+      },
+      {
+        "name": "data",
+        "comment": "树形数据 */",
+        "type": "Array as PropType<TreeSelectNodeData[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "props",
+        "comment": "props 映射配置 */",
+        "type": "Object as PropType<TreeSelectPropsConfig>",
+        "defaultVal": "() => ({ label: 'label'",
+        "required": false
+      },
+      {
+        "name": "placeholder",
+        "comment": "占位符 */",
+        "type": "String",
+        "defaultVal": "'请选择'",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "comment": "是否禁用 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "clearable",
+        "comment": "是否可清空 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "multiple",
+        "comment": "是否多选 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "showCheckbox",
+        "comment": "是否显示复选框 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "checkStrictly",
+        "comment": "是否父子不关联 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "collapseTags",
+        "comment": "是否折叠多选标签 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "collapseTagsTooltip",
+        "comment": "折叠标签 tooltip */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "filterable",
+        "comment": "是否可搜索 */",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "dropdownWidth",
+        "comment": "下拉框宽度 */",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "dropdownHeight",
+        "comment": "下拉框高度 */",
+        "type": "[String",
+        "defaultVal": "274",
+        "required": false
+      },
+      {
+        "name": "class",
+        "comment": "自定义类名 */",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "style",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "change",
+        "comment": ""
+      }
+    ]
+  },
+  "tree-v2": {
+    "dir": "tree-v2",
+    "vueName": "TsTreeV2",
+    "cnName": "虚拟化树",
+    "file": "TreeV2.ts",
+    "props": [
+      {
+        "name": "data",
+        "comment": "",
+        "type": "Array as PropType<TreeNodeData[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "props",
+        "comment": "",
+        "type": "Object as PropType<TreePropsConfig>",
+        "defaultVal": "() => ({ label: 'label'",
+        "required": false
+      },
+      {
+        "name": "nodeKey",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "defaultExpandedKeys",
+        "comment": "",
+        "type": "Array as PropType<(string | number)[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "defaultCheckedKeys",
+        "comment": "",
+        "type": "Array as PropType<(string | number)[]>",
+        "defaultVal": "() => []",
+        "required": false
+      },
+      {
+        "name": "showCheckbox",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "checkStrictly",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "highlightCurrent",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "height",
+        "comment": "虚拟滚动视口高度 */",
+        "type": "Number",
+        "defaultVal": "400",
+        "required": false
+      },
+      {
+        "name": "itemHeight",
+        "comment": "每项高度 */",
+        "type": "Number",
+        "defaultVal": "32",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "nodeClick",
+        "comment": ""
+      },
+      {
+        "name": "nodeExpand",
+        "comment": ""
+      },
+      {
+        "name": "nodeCollapse",
+        "comment": ""
+      },
+      {
+        "name": "check",
+        "comment": ""
+      },
+      {
+        "name": "checkedKeys",
+        "comment": ""
+      },
+      {
+        "name": "currentChange",
+        "comment": ""
+      }
+    ]
+  },
+  "typography": {
+    "dir": "typography",
+    "vueName": "TsTypography",
+    "cnName": "排版",
+    "file": "Typography.ts",
+    "props": [
+      {
+        "name": "direction",
+        "comment": "",
+        "type": "PropType<'horizontal' | 'vertical'>",
+        "defaultVal": "'vertical'",
+        "required": false
+      },
+      {
+        "name": "size",
+        "comment": "",
+        "type": "PropType<TypographySize>",
+        "defaultVal": "'default'",
+        "required": false
+      },
+      {
+        "name": "type",
+        "comment": "",
+        "type": "PropType<TypographyType>",
+        "defaultVal": "''",
+        "required": false
+      }
+    ],
+    "emits": []
+  },
+  "upload": {
+    "dir": "upload",
+    "vueName": "TsUpload",
+    "cnName": "上传",
+    "file": "Upload.ts",
+    "props": [
+      {
+        "name": "action",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "multiple",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "drag",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "autoUpload",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "showFileList",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "true",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "0",
+        "required": false
+      },
+      {
+        "name": "accept",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "headers",
+        "comment": "",
+        "type": "Object as PropType<Record<string",
+        "defaultVal": "() => ({})",
+        "required": false
+      },
+      {
+        "name": "data",
+        "comment": "",
+        "type": "Object as PropType<Record<string",
+        "defaultVal": "() => ({})",
+        "required": false
+      },
+      {
+        "name": "name",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "'file'",
+        "required": false
+      },
+      {
+        "name": "method",
+        "comment": "",
+        "type": "PropType<UploadHttpMethod>",
+        "defaultVal": "'POST'",
+        "required": false
+      }
+    ],
+    "emits": [
+      {
+        "name": "success",
+        "comment": ""
+      },
+      {
+        "name": "error",
+        "comment": ""
+      },
+      {
+        "name": "progress",
+        "comment": ""
+      },
+      {
+        "name": "change",
+        "comment": ""
+      },
+      {
+        "name": "remove",
+        "comment": ""
+      },
+      {
+        "name": "exceed",
+        "comment": ""
+      }
+    ]
+  },
+  "watermark": {
+    "dir": "watermark",
+    "vueName": "TsWatermark",
+    "cnName": "水印",
+    "file": "Watermark.ts",
+    "props": [
+      {
+        "name": "content",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "'TSElement'",
+        "required": false
+      },
+      {
+        "name": "width",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "120",
+        "required": false
+      },
+      {
+        "name": "height",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "64",
+        "required": false
+      },
+      {
+        "name": "rotate",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "-22",
+        "required": false
+      },
+      {
+        "name": "zIndex",
+        "comment": "",
+        "type": "Number",
+        "defaultVal": "9",
+        "required": false
+      },
+      {
+        "name": "image",
+        "comment": "",
+        "type": "String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "font",
+        "comment": "",
+        "type": "Object as PropType<WatermarkFont>",
+        "defaultVal": "() => ({})",
+        "required": false
+      },
+      {
+        "name": "gap",
+        "comment": "",
+        "type": "Array as unknown as PropType<[number",
+        "defaultVal": "() => [100",
+        "required": false
+      },
+      {
+        "name": "offset",
+        "comment": "",
+        "type": "Array as unknown as PropType<[number",
+        "defaultVal": "() => [0",
+        "required": false
+      },
+      {
+        "name": "global",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "fullscreen",
+        "comment": "",
+        "type": "Boolean",
+        "defaultVal": "false",
+        "required": false
+      },
+      {
+        "name": "class",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      },
+      {
+        "name": "style",
+        "comment": "",
+        "type": "[String",
+        "defaultVal": "''",
+        "required": false
+      }
+    ],
+    "emits": []
+  }
+}
