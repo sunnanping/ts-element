@@ -121,6 +121,46 @@ import { Link } from './link'
 export { Link } from './link'
 export type { LinkProps, LinkEmits, LinkType, LinkUnderline } from './link'
 
+// 抽屉
+import { Drawer } from './drawer'
+export { Drawer } from './drawer'
+export type { DrawerProps, DrawerEmits, DrawerDirection, DrawerSize } from './drawer'
+
+// 消息弹框（函数式）
+import { alert, confirm, prompt, installMessageBox } from './messagebox'
+export { alert, confirm, prompt } from './messagebox'
+export type { MessageBoxOptions, MessageBoxData, MessageBoxType, MessageBoxIconType } from './messagebox'
+
+// 折叠面板
+import { Collapse, CollapseItem } from './collapse'
+export { Collapse, CollapseItem } from './collapse'
+export type { CollapseProps, CollapseEmits, CollapseItemProps, CollapseContext } from './collapse'
+
+// 空状态
+import { Empty } from './empty'
+export { Empty } from './empty'
+export type { EmptyProps } from './empty'
+
+// 结果页
+import { Result } from './result'
+export { Result } from './result'
+export type { ResultProps, ResultIconType } from './result'
+
+// 时间线
+import { Timeline, TimelineItem } from './timeline'
+export { Timeline, TimelineItem } from './timeline'
+export type { TimelineDirection, TimelineMode, TimelineItemType, TimelineContext } from './timeline'
+
+// 分割线
+import { Divider } from './divider'
+export { Divider } from './divider'
+export type { DividerProps, DividerDirection, DividerContentPosition } from './divider'
+
+// 数字输入框
+import { InputNumber } from './input-number'
+export { InputNumber } from './input-number'
+export type { InputNumberProps, InputNumberEmits, InputNumberSize, InputNumberControlsPosition } from './input-number'
+
 // ============ 全量 install ============
 
 /**
@@ -198,9 +238,33 @@ export function install(app: App) {
   // 链接
   app.component('TsLink', Link)
 
+  // 抽屉
+  app.component('TsDrawer', Drawer)
+
+  // 折叠面板
+  app.component('TsCollapse', Collapse)
+  app.component('TsCollapseItem', CollapseItem)
+
+  // 空状态
+  app.component('TsEmpty', Empty)
+
+  // 结果页
+  app.component('TsResult', Result)
+
+  // 时间线
+  app.component('TsTimeline', Timeline)
+  app.component('TsTimelineItem', TimelineItem)
+
+  // 分割线
+  app.component('TsDivider', Divider)
+
+  // 数字输入框
+  app.component('TsInputNumber', InputNumber)
+
   // 函数式 API
   app.config.globalProperties.$message = message
   app.config.globalProperties.$notify = notification
+  installMessageBox(app)
 }
 
 /**
