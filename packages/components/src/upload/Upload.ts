@@ -1,0 +1,314 @@
+import type { App, PropType, ExtractPropTypes } from 'vue'
+import { defineComponent, ref, h, onBeforeUnmount } from 'vue'
+
+export interface UploadFile {
+  uid: number
+  name: string
+  size: number
+  status: 'ready' | 'uploading' | 'success' | 'error'
+  percent: number
+  raw: File
+  response?: unknown
+  error?: Error
+  url?: string
+}
+
+export type UploadHttpMethod = 'POST' | 'PUT' | 'PATCH'
+
+export const uploadProps = {
+  action: {
+    type: String,
+    default: '',
+  },
+  multiple: {
+    type: Boolean,
+    default: false,
+  },
+  drag: {
+    type: Boolean,
+    default: false,
+  },
+  autoUpload: {
+    type: Boolean,
+    default: true,
+  },
+  showFileList: {
+    type: Boolean,
+    default: true,
+  },
+  limit: {
+    type: Number,
+    default: 0,
+  },
+  accept: {
+    type: String,
+    default: '',
+  },
+  headers: {
+    type: Object as PropType<Record<string, string>>,
+    default: () => ({}),
+  },
+  data: {
+    type: Object as PropType<Record<string, unknown>>,
+    default: () => ({}),
+  },
+  name: {
+    type: String,
+    default: 'file',
+  },
+  method: {
+    type: String as PropType<UploadHttpMethod>,
+    default: 'POST',
+  },
+}
+
+export type UploadProps = ExtractPropTypes<typeof uploadProps>
+
+export const uploadEmits = {
+  success: (response: unknown, file: UploadFile, fileList: UploadFile[]) => true,
+  error: (err: Error, file: UploadFile, fileList: UploadFile[]) => true,
+  progress: (event: { loaded: number; total: number; percent: number }, file: UploadFile, fileList: UploadFile[]) => true,
+  change: (file: UploadFile, fileList: UploadFile[]) => true,
+  remove: (file: UploadFile, fileList: UploadFile[]) => true,
+  exceed: (file: File, fileList: UploadFile[]) => true,
+}
+
+export type UploadEmits = typeof uploadEmits
+
+let uploadUid = 0
+
+/**
+ * 简化版 XHR 上传
+ */
+function uploadFile(
+  file: UploadFile,
+  options: {
+    action: string
+    name: string
+    headers: Record<string, string>
+    data: Record<string, unknown>
+    method: UploadHttpMethod
+    onProgress: (e: { loaded: number; total: number; percent: number }) => void
+    onSuccess: (res: unknown) => void
+    onError: (err: Error) => void
+  }
+) {
+  const xhr = new XMLHttpRequest()
+  const formData = new FormData()
+  formData.append(options.name, file.raw, file.name)
+  Object.entries(options.data).forEach(([k, v]) => {
+    if (v !== undefined && v !== null) formData.append(k, String(v))
+  })
+
+  xhr.open(options.method, options.action, true)
+  Object.entries(options.headers).forEach(([k, v]) => {
+    xhr.setRequestHeader(k, v)
+  })
+
+  xhr.upload.onprogress = (e) => {
+    if (e.lengthComputable) {
+      const percent = Math.round((e.loaded / e.total) * 100)
+      options.onProgress({ loaded: e.loaded, total: e.total, percent })
+    }
+  }
+  xhr.onload = () => {
+    if (xhr.status >= 200 && xhr.status < 300) {
+      let res: unknown = xhr.responseText
+      try {
+        res = JSON.parse(xhr.responseText)
+      } catch {
+        // ignore
+      }
+      options.onSuccess(res)
+    } else {
+      options.onError(new Error(`HTTP ${xhr.status}`))
+    }
+  }
+  xhr.onerror = () => {
+    options.onError(new Error('Network Error'))
+  }
+
+  xhr.send(formData)
+  return xhr
+}
+
+/**
+ * TSElement Upload 组件
+ */
+export const Upload = defineComponent({
+  name: 'TsUpload',
+  props: uploadProps,
+  emits: uploadEmits,
+  setup(props, { emit, slots }) {
+    const fileList = ref<UploadFile[]>([])
+    let activeXhrs: WeakMap<UploadFile, XMLHttpRequest> = new WeakMap()
+
+    const createUploadFile = (f: File): UploadFile => {
+      const uid = ++uploadUid
+      return {
+        uid,
+        name: f.name,
+        size: f.size,
+        status: 'ready',
+        percent: 0,
+        raw: f,
+      }
+    }
+
+    const handleFiles = (rawFiles: FileList | File[]) => {
+      const arr = Array.from(rawFiles)
+      arr.forEach((f) => {
+        // limit 检查
+        if (props.limit > 0 && fileList.value.length >= props.limit) {
+          emit('exceed', f, [...fileList.value])
+          return
+        }
+
+        const uf = createUploadFile(f)
+        fileList.value.push(uf)
+        emit('change', uf, [...fileList.value])
+
+        if (props.autoUpload && props.action) {
+          doUpload(uf)
+        }
+      })
+    }
+
+    const doUpload = (file: UploadFile) => {
+      file.status = 'uploading'
+      const xhr = uploadFile(file, {
+        action: props.action,
+        name: props.name,
+        headers: props.headers,
+        data: props.data,
+        method: props.method,
+        onProgress: (e) => {
+          file.percent = e.percent
+          emit('progress', e, file, [...fileList.value])
+        },
+        onSuccess: (res) => {
+          file.status = 'success'
+          file.percent = 100
+          file.response = res
+          emit('success', res, file, [...fileList.value])
+        },
+        onError: (err) => {
+          file.status = 'error'
+          file.error = err
+          emit('error', err, file, [...fileList.value])
+        },
+      })
+      activeXhrs.set(file, xhr)
+    }
+
+    const handleInputChange = (e: Event) => {
+      const input = e.target as HTMLInputElement
+      if (input.files) handleFiles(input.files)
+      // 重置 input 以便再次选择相同文件
+      input.value = ''
+    }
+
+    const handleDrop = (e: DragEvent) => {
+      e.preventDefault()
+      if (e.dataTransfer?.files) handleFiles(e.dataTransfer.files)
+    }
+
+    const handleDragOver = (e: DragEvent) => {
+      e.preventDefault()
+    }
+
+    const removeFile = (uid: number) => {
+      const idx = fileList.value.findIndex((f) => f.uid === uid)
+      if (idx > -1) {
+        const [removed] = fileList.value.splice(idx, 1)
+        emit('remove', removed, [...fileList.value])
+      }
+    }
+
+    const triggerInput = () => {
+      const input = document.querySelector('.ts-upload__inner-input') as HTMLInputElement | null
+      input?.click()
+    }
+
+    onBeforeUnmount(() => {
+      fileList.value.forEach((f) => {
+        const xhr = activeXhrs.get(f)
+        if (xhr && xhr.readyState < 4) xhr.abort()
+      })
+    })
+
+    return () => {
+      const innerInput = h('input', {
+        type: 'file',
+        class: 'ts-upload__inner-input',
+        style: { display: 'none' },
+        accept: props.accept,
+        multiple: props.multiple,
+        onChange: handleInputChange,
+      })
+
+      const triggerArea = props.drag
+        ? h(
+            'div',
+            {
+              class: 'ts-upload-dragger',
+              onDrop: handleDrop,
+              onDragover: handleDragOver,
+              onClick: triggerInput,
+            },
+            slots.default ? slots.default() : ['点击或拖拽文件到此处上传']
+          )
+        : h(
+            'button',
+            {
+              type: 'button',
+              class: 'ts-upload-btn',
+              onClick: triggerInput,
+            },
+            slots.default ? slots.default() : ['选择文件']
+          )
+
+      const fileListEl = props.showFileList
+        ? h(
+            'ul',
+            { class: 'ts-upload-list' },
+            fileList.value.map((f) =>
+              h(
+                'li',
+                { class: ['ts-upload-list__item', `is-${f.status}`] },
+                [
+                  h('span', { class: 'ts-upload-list__name' }, [f.name]),
+                  f.status === 'uploading'
+                    ? h('span', { class: 'ts-upload-list__percent' }, [`${f.percent}%`])
+                    : null,
+                  f.status === 'success'
+                    ? h('span', { class: 'ts-upload-list__icon' }, ['✓'])
+                    : null,
+                  f.status === 'error'
+                    ? h('span', { class: 'ts-upload-list__icon' }, ['✗'])
+                    : null,
+                  h(
+                    'button',
+                    {
+                      type: 'button',
+                      class: 'ts-upload-list__remove',
+                      onClick: () => removeFile(f.uid),
+                    },
+                    ['×']
+                  ),
+                ]
+              )
+            )
+          )
+        : null
+
+      return h('div', { class: 'ts-upload' }, [innerInput, triggerArea, fileListEl])
+    }
+  },
+})
+
+export function installUpload(app: App) {
+  app.component(Upload.name!, Upload)
+}
+
+export default Upload

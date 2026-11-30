@@ -218,6 +218,35 @@ export type {
   DatePickerShortcut,
 } from './date-picker'
 
+// 全局配置
+import { ConfigProvider, installConfigProvider } from './config-provider'
+export { ConfigProvider, installConfigProvider, useConfig, ConfigProviderKey } from './config-provider'
+export type { ConfigProviderProps, ConfigSize, ConfigProviderContext } from './config-provider'
+
+// 轮播
+import { Carousel, CarouselItem, installCarousel } from './carousel'
+export { Carousel, CarouselItem, installCarousel } from './carousel'
+export type { CarouselProps, CarouselEmits, CarouselArrow, CarouselIndicatorPosition } from './carousel'
+
+// 回到顶部
+import { Backtop, installBacktop } from './backtop'
+export { Backtop, installBacktop } from './backtop'
+export type { BacktopProps, BacktopEmits } from './backtop'
+
+// 日历
+import { Calendar, installCalendar } from './calendar'
+export { Calendar, installCalendar } from './calendar'
+export type { CalendarProps, CalendarEmits, CalendarFirstDay } from './calendar'
+
+// 上传
+import { Upload, installUpload } from './upload'
+export { Upload, installUpload } from './upload'
+export type { UploadProps, UploadEmits, UploadFile, UploadHttpMethod } from './upload'
+
+// 指令
+import { vLoading, vInfiniteScroll, installDirectives } from './directives'
+export { vLoading, vInfiniteScroll, installDirectives } from './directives'
+
 // ============ 全量 install ============
 
 /**
@@ -344,6 +373,24 @@ export function install(app: App) {
 
   // 日期选择器
   app.component('TsDatePicker', DatePicker)
+
+  // 全局配置
+  installConfigProvider(app)
+
+  // 轮播
+  installCarousel(app)
+
+  // 回到顶部
+  installBacktop(app)
+
+  // 日历
+  installCalendar(app)
+
+  // 上传
+  installUpload(app)
+
+  // 指令
+  installDirectives(app)
 
   // 函数式 API
   app.config.globalProperties.$message = message
