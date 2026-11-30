@@ -1,0 +1,13 @@
+{
+  "name": "@ts-element/theme-chalk",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.scss",
+  "exports": {
+    ".": "./src/index.scss",
+    "./src/*": "./src/*"
+  },
+  "scripts": {
+    "build": "echo 'SCSS - import directly'"
+  }
+}

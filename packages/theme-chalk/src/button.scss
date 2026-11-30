@@ -1,0 +1,184 @@
+/**
+ * Button 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  height: $component-size-base;
+  padding: 0 15px;
+  font-size: $font-size-base;
+  font-weight: $font-weight-primary;
+  border-radius: $border-radius-base;
+  border: 1px solid var(--ts-border-color);
+  background-color: var(--ts-bg-color);
+  color: var(--ts-text-color-regular);
+  cursor: pointer;
+  transition: $transition-base;
+  user-select: none;
+  outline: none;
+
+  &:hover {
+    color: var(--ts-color-primary);
+    border-color: var(--ts-color-primary-light-5);
+    background-color: var(--ts-color-primary-light-9);
+  }
+
+  &:active {
+    color: darken(var(--ts-color-primary), 5%);
+    border-color: darken(var(--ts-color-primary-light-5), 5%);
+  }
+
+  // 类型
+  &--primary {
+    background-color: var(--ts-color-primary);
+    border-color: var(--ts-color-primary);
+    color: #fff;
+
+    &:hover {
+      background-color: lighten(var(--ts-color-primary), 5%);
+      border-color: lighten(var(--ts-color-primary), 5%);
+      color: #fff;
+    }
+
+    &:active {
+      background-color: darken(var(--ts-color-primary), 5%);
+      border-color: darken(var(--ts-color-primary), 5%);
+    }
+  }
+
+  &--success {
+    background-color: var(--ts-color-success);
+    border-color: var(--ts-color-success);
+    color: #fff;
+
+    &:hover {
+      background-color: lighten(var(--ts-color-success), 5%);
+      border-color: lighten(var(--ts-color-success), 5%);
+      color: #fff;
+    }
+  }
+
+  &--warning {
+    background-color: var(--ts-color-warning);
+    border-color: var(--ts-color-warning);
+    color: #fff;
+
+    &:hover {
+      background-color: lighten(var(--ts-color-warning), 5%);
+      border-color: lighten(var(--ts-color-warning), 5%);
+      color: #fff;
+    }
+  }
+
+  &--danger {
+    background-color: var(--ts-color-danger);
+    border-color: var(--ts-color-danger);
+    color: #fff;
+
+    &:hover {
+      background-color: lighten(var(--ts-color-danger), 5%);
+      border-color: lighten(var(--ts-color-danger), 5%);
+      color: #fff;
+    }
+  }
+
+  &--info {
+    background-color: var(--ts-color-info);
+    border-color: var(--ts-color-info);
+    color: #fff;
+
+    &:hover {
+      background-color: lighten(var(--ts-color-info), 5%);
+      border-color: lighten(var(--ts-color-info), 5%);
+      color: #fff;
+    }
+  }
+
+  // 尺寸
+  &--large {
+    height: $component-size-large;
+    padding: 0 19px;
+    font-size: $font-size-medium;
+    border-radius: $border-radius-base;
+  }
+
+  &--small {
+    height: $component-size-small;
+    padding: 0 11px;
+    font-size: $font-size-base;
+    border-radius: $border-radius-small;
+  }
+
+  // 变体
+  &--plain {
+    background-color: transparent;
+
+    &.ts-btn--primary {
+      background-color: var(--ts-color-primary-light-1);
+      border-color: var(--ts-color-primary-light-3);
+      color: var(--ts-color-primary);
+
+      &:hover {
+        background-color: var(--ts-color-primary);
+        border-color: var(--ts-color-primary);
+        color: #fff;
+      }
+    }
+  }
+
+  &--round {
+    border-radius: $border-radius-round;
+  }
+
+  &--circle {
+    width: $component-size-base;
+    height: $component-size-base;
+    padding: 0;
+    border-radius: $border-radius-circle;
+
+    &.ts-btn--large {
+      width: $component-size-large;
+      height: $component-size-large;
+    }
+
+    &.ts-btn--small {
+      width: $component-size-small;
+      height: $component-size-small;
+    }
+  }
+
+  // 状态
+  &--disabled,
+  &:disabled {
+    cursor: not-allowed !important;
+    background-color: var(--ts-fill-color-blank) !important;
+    border-color: var(--ts-border-color-lighter) !important;
+    color: var(--ts-text-color-placeholder) !important;
+
+    &.ts-btn--primary {
+      background-color: var(--ts-color-primary-light-3) !important;
+      border-color: var(--ts-color-primary-light-3) !important;
+      color: #fff !important;
+    }
+  }
+
+  // loading
+  &--loading {
+    position: relative;
+    pointer-events: none;
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 6px;
+
+    &:only-child {
+      margin-right: 0;
+    }
+  }
+}

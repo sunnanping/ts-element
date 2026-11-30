@@ -1,0 +1,24 @@
+/**
+ * TSElement 主题入口
+ */
+
+@use 'common/var.scss' as *;
+
+// CSS 变量
+@import 'common/var.css';
+
+// 组件样式
+@import 'button.scss';
+
+// 重置（简化版）
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.ts-btn,
+.ts-input,
+.ts-textarea {
+  font-family: inherit;
+}

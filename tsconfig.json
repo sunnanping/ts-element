@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "jsx": "preserve",
+    "jsxImportSource": "vue",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "allowImportingTsExtensions": false,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@ts-element/utils": ["packages/utils/src/index.ts"],
+      "@ts-element/utils/*": ["packages/utils/src/*"],
+      "@ts-element/components": ["packages/components/src/index.ts"],
+      "@ts-element/components/*": ["packages/components/src/*"],
+      "@ts-element/theme-chalk": ["packages/theme-chalk/src/index.ts"],
+      "@ts-element/theme-chalk/*": ["packages/theme-chalk/src/*"],
+      "@ts-element/locale": ["packages/locale/src/index.ts"],
+      "@ts-element/locale/*": ["packages/locale/src/*"],
+      "@ts-element/hooks": ["packages/hooks/src/index.ts"],
+      "@ts-element/hooks/*": ["packages/hooks/src/*"],
+      "@ts-element/components": ["packages/components/src/index.ts"],
+      "ts-element": ["packages/main/src/index.ts"]
+    },
+    "types": ["node", "vitest/globals"]
+  },
+  "include": [
+    "packages/*/src/**/*.ts",
+    "packages/*/src/**/*.vue",
+    "packages/*/src/**/*.d.ts"
+  ],
+  "exclude": ["node_modules", "dist", "es", "lib"]
+}

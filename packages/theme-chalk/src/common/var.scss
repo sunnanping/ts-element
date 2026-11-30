@@ -1,0 +1,84 @@
+/**
+ * TSElement 主题变量
+ * 使用 CSS 变量 + SCSS 变量双重支持
+ * 参考 Element Plus 设计 token，统一收敛
+ */
+
+// SCSS 变量（编译期）
+$namespace: 'ts';
+
+// 主色阶
+$primary: #409eff;
+$primary-light-1: mix(#fff, $primary, 10%);
+$primary-light-2: mix(#fff, $primary, 30%);
+$primary-light-3: mix(#fff, $primary, 50%);
+$primary-light-4: mix(#fff, $primary, 70%);
+$primary-light-5: mix(#fff, $primary, 90%);
+$primary-dark-1: mix(#000, $primary, 10%);
+$primary-dark-2: mix(#000, $primary, 20%);
+
+// 功能色
+$success: #67c23a;
+$warning: #e6a23c;
+$danger: #f56c6c;
+$error: #f56c6c;
+$info: #909399;
+
+// 文本色
+$text-primary: #303133;
+$text-regular: #606266;
+$text-secondary: #909399;
+$text-placeholder: #a8abb2;
+$text-disabled: #c0c4cc;
+
+// 边框色
+$border: #dcdfe6;
+$border-light: #e4e7ed;
+$border-lighter: #ebeef5;
+$border-extra-light: #f2f6fc;
+
+// 背景色
+$bg-page: #f2f3f5;
+$bg: #ffffff;
+$bg-overlay: rgba(0, 0, 0, 0.5);
+
+// 填充色
+$fill: #f2f3f5;
+$fill-light: #f5f7fa;
+$fill-lighter: #fafafa;
+$fill-extra-light: #fafcff;
+$fill-blank: #ffffff;
+
+// 字体
+$font-size-extra-large: 20px;
+$font-size-large: 18px;
+$font-size-medium: 16px;
+$font-size-base: 14px;
+$font-size-small: 13px;
+$font-size-extra-small: 12px;
+
+$font-weight-primary: 500;
+$font-weight-regular: 400;
+
+// 圆角
+$border-radius-base: 4px;
+$border-radius-small: 2px;
+$border-radius-round: 20px;
+$border-radius-circle: 100%;
+
+// 间距
+$spacing-base: 4px;
+
+// 阴影
+$box-shadow-base: 0 2px 4px rgba(0, 0, 0, 0.05);
+$box-shadow-light: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+$box-shadow-dark: 0 4px 16px rgba(0, 0, 0, 0.12);
+
+// 过渡
+$transition-base: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+$transition-fade: opacity 0.2s linear;
+
+// 尺寸
+$component-size-large: 40px;
+$component-size-base: 32px;
+$component-size-small: 24px;

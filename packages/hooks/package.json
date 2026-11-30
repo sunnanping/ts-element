@@ -1,0 +1,19 @@
+{
+  "name": "@ts-element/hooks",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "peerDependencies": {
+    "vue": "^3.4.0"
+  },
+  "scripts": {
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "vite": "^5.1.0",
+    "vite-plugin-dts": "^3.7.0",
+    "vue": "^3.4.0"
+  }
+}
