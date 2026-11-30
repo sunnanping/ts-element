@@ -161,6 +161,63 @@ import { InputNumber } from './input-number'
 export { InputNumber } from './input-number'
 export type { InputNumberProps, InputNumberEmits, InputNumberSize, InputNumberControlsPosition } from './input-number'
 
+// 评分
+import { Rate } from './rate'
+export { Rate } from './rate'
+export type { RateProps, RateEmits, RateSize } from './rate'
+
+// 颜色选择器
+import { ColorPicker, PRESET_COLORS } from './color-picker'
+export { ColorPicker, PRESET_COLORS } from './color-picker'
+export type { ColorPickerProps, ColorPickerEmits, ColorPickerSize, ColorFormat } from './color-picker'
+
+// 描述列表
+import { Descriptions, DescriptionsItem } from './descriptions'
+export { Descriptions, DescriptionsItem } from './descriptions'
+export type {
+  DescriptionsProps,
+  DescriptionsItemProps,
+  DescriptionsDirection,
+  DescriptionsSize,
+  DescriptionsContext,
+} from './descriptions'
+
+// 骨架屏
+import { Skeleton, SkeletonItem } from './skeleton'
+export { Skeleton, SkeletonItem } from './skeleton'
+export type { SkeletonProps, SkeletonItemProps, SkeletonItemVariant, SkeletonContext } from './skeleton'
+
+// 级联选择器
+import { Cascader } from './cascader'
+export { Cascader } from './cascader'
+export type { CascaderProps, CascaderEmits, CascaderOption, CascaderPropsConfig, CascaderSize } from './cascader'
+
+// 树形控件
+import { Tree, TreeItem } from './tree'
+export { Tree, TreeItem } from './tree'
+export type {
+  TreeProps,
+  TreeNodeData,
+  TreePropsConfig,
+  TreeEmits,
+  TreeContext,
+} from './tree'
+
+// 穿梭框
+import { Transfer } from './transfer'
+export { Transfer } from './transfer'
+export type { TransferProps, TransferEmits, TransferItem, TransferTargetOrder } from './transfer'
+
+// 日期选择器
+import { DatePicker } from './date-picker'
+export { DatePicker } from './date-picker'
+export type {
+  DatePickerProps,
+  DatePickerEmits,
+  DatePickerType,
+  DatePickerShortcut,
+} from './date-picker'
+
 // ============ 全量 install ============
 
 /**
@@ -260,6 +317,33 @@ export function install(app: App) {
 
   // 数字输入框
   app.component('TsInputNumber', InputNumber)
+
+  // 评分
+  app.component('TsRate', Rate)
+
+  // 颜色选择器
+  app.component('TsColorPicker', ColorPicker)
+
+  // 描述列表
+  app.component('TsDescriptions', Descriptions)
+  app.component('TsDescriptionsItem', DescriptionsItem)
+
+  // 骨架屏
+  app.component('TsSkeleton', Skeleton)
+  app.component('TsSkeletonItem', SkeletonItem)
+
+  // 级联选择器
+  app.component('TsCascader', Cascader)
+
+  // 树形控件
+  app.component('TsTree', Tree)
+  app.component('TsTreeItem', TreeItem)
+
+  // 穿梭框
+  app.component('TsTransfer', Transfer)
+
+  // 日期选择器
+  app.component('TsDatePicker', DatePicker)
 
   // 函数式 API
   app.config.globalProperties.$message = message
