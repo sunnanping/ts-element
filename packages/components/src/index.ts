@@ -65,6 +65,62 @@ export type { TooltipProps, TooltipPlacement, TooltipTrigger } from './tooltip'
 import { Container, Header, Aside, Main, Footer, Row, Col } from './grid'
 export { Container, Header, Aside, Main, Footer, Row, Col } from './grid'
 
+// ========== 新增组件 ==========
+
+// 下拉菜单
+import { Dropdown, DropdownMenu, DropdownItem } from './dropdown'
+export { Dropdown, DropdownMenu, DropdownItem } from './dropdown'
+export type { DropdownProps, DropdownEmits, DropdownTrigger, DropdownPlacement, DropdownCommand } from './dropdown'
+
+// 标签页
+import { Tabs, TabPane } from './tabs'
+export { Tabs, TabPane } from './tabs'
+export type { TabsProps, TabsEmits, TabsType, TabPaneContext } from './tabs'
+
+// 面包屑
+import { Breadcrumb, BreadcrumbItem } from './breadcrumb'
+export { Breadcrumb, BreadcrumbItem } from './breadcrumb'
+
+// 步骤条
+import { Steps, Step } from './steps'
+export { Steps, Step } from './steps'
+export type { StepsProps, StepProps, StepsDirection, StepStatus } from './steps'
+
+// 头像
+import { Avatar } from './avatar'
+export { Avatar } from './avatar'
+export type { AvatarProps, AvatarShape, AvatarSize } from './avatar'
+
+// 徽标
+import { Badge } from './badge'
+export { Badge } from './badge'
+export type { BadgeProps, BadgeType } from './badge'
+
+// 进度条
+import { Progress } from './progress'
+export { Progress } from './progress'
+export type { ProgressProps, ProgressType, ProgressStatus } from './progress'
+
+// 标签
+import { Tag } from './tag'
+export { Tag } from './tag'
+export type { TagProps, TagEmits, TagType, TagEffect, TagSize } from './tag'
+
+// 滚动条
+import { Scrollbar } from './scrollbar'
+export { Scrollbar } from './scrollbar'
+export type { ScrollbarProps } from './scrollbar'
+
+// 间距
+import { Space } from './space'
+export { Space } from './space'
+export type { SpaceProps, SpaceDirection, SpaceSize, SpaceAlignment } from './space'
+
+// 链接
+import { Link } from './link'
+export { Link } from './link'
+export type { LinkProps, LinkEmits, LinkType, LinkUnderline } from './link'
+
 // ============ 全量 install ============
 
 /**
@@ -103,6 +159,44 @@ export function install(app: App) {
   app.component('TsFooter', Footer)
   app.component('TsRow', Row)
   app.component('TsCol', Col)
+
+  // 下拉菜单
+  app.component('TsDropdown', Dropdown)
+  app.component('TsDropdownMenu', DropdownMenu)
+  app.component('TsDropdownItem', DropdownItem)
+
+  // 标签页
+  app.component('TsTabs', Tabs)
+  app.component('TsTabPane', TabPane)
+
+  // 面包屑
+  app.component('TsBreadcrumb', Breadcrumb)
+  app.component('TsBreadcrumbItem', BreadcrumbItem)
+
+  // 步骤条
+  app.component('TsSteps', Steps)
+  app.component('TsStep', Step)
+
+  // 头像
+  app.component('TsAvatar', Avatar)
+
+  // 徽标
+  app.component('TsBadge', Badge)
+
+  // 进度条
+  app.component('TsProgress', Progress)
+
+  // 标签
+  app.component('TsTag', Tag)
+
+  // 滚动条
+  app.component('TsScrollbar', Scrollbar)
+
+  // 间距
+  app.component('TsSpace', Space)
+
+  // 链接
+  app.component('TsLink', Link)
 
   // 函数式 API
   app.config.globalProperties.$message = message
