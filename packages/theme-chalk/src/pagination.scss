@@ -1,0 +1,84 @@
+/**
+ * TSElement - Pagination 分页 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: $font-size-base;
+  color: var(--ts-text-color-regular);
+
+  &__prev,
+  &__next {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--ts-border-color);
+    border-radius: $border-radius-base;
+    background-color: var(--ts-bg-color);
+    cursor: pointer;
+    color: var(--ts-text-color-regular);
+    transition: $transition-base;
+
+    &:hover:not(&--disabled) { color: var(--ts-color-primary); }
+    &--disabled { color: var(--ts-text-color-placeholder); cursor: not-allowed; }
+  }
+
+  &__pager {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  &__page {
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--ts-border-color);
+    border-radius: $border-radius-base;
+    background-color: var(--ts-bg-color);
+    cursor: pointer;
+    transition: $transition-base;
+
+    &:hover { color: var(--ts-color-primary); }
+    &--active {
+      background-color: var(--ts-color-primary);
+      border-color: var(--ts-color-primary);
+      color: #fff;
+    }
+    &--jump { cursor: default; }
+  }
+
+  &__jumper {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    input {
+      width: 50px;
+      height: 28px;
+      text-align: center;
+      border: 1px solid var(--ts-border-color);
+      border-radius: $border-radius-base;
+      background-color: var(--ts-bg-color);
+      color: var(--ts-text-color-regular);
+    }
+  }
+
+  &__sizes select {
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--ts-border-color);
+    border-radius: $border-radius-base;
+    background-color: var(--ts-bg-color);
+    color: var(--ts-text-color-regular);
+  }
+
+  &__total { color: var(--ts-text-color-regular); }
+}

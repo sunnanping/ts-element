@@ -34,6 +34,22 @@ import { Switch } from './switch'
 export { Switch } from './switch'
 export type { SwitchProps } from './switch'
 
+import { Slider } from './slider'
+export { Slider } from './slider'
+export type { SliderProps, SliderEmits, SliderMark, SliderMarks } from './slider'
+
+import { TimePicker } from './time-picker'
+export { TimePicker } from './time-picker'
+export type { TimePickerProps, TimePickerEmits } from './time-picker'
+
+import { Autocomplete } from './autocomplete'
+export { Autocomplete } from './autocomplete'
+export type { AutocompleteProps, AutocompleteEmits, AutocompleteSuggestion, AutocompleteSuggestionItem } from './autocomplete'
+
+import { TreeSelect } from './tree-select'
+export { TreeSelect } from './tree-select'
+export type { TreeSelectProps, TreeSelectEmits, TreeSelectNodeData, TreeSelectPropsConfig } from './tree-select'
+
 // 数据组件
 import { Table } from './table'
 export { Table } from './table'
@@ -247,6 +263,51 @@ export type { UploadProps, UploadEmits, UploadFile, UploadHttpMethod } from './u
 import { vLoading, vInfiniteScroll, installDirectives } from './directives'
 export { vLoading, vInfiniteScroll, installDirectives } from './directives'
 
+// ============ 新增组件 v2 ============
+
+// 提示
+import { Alert } from './alert'
+export { Alert } from './alert'
+export type { AlertProps, AlertType, AlertEmits } from './alert'
+
+// 气泡确认框
+import { Popconfirm } from './popconfirm'
+export { Popconfirm } from './popconfirm'
+export type { PopconfirmProps, PopconfirmPlacement, PopconfirmButtonType, PopconfirmEmits } from './popconfirm'
+
+// 弹出框
+import { Popover } from './popover'
+export { Popover } from './popover'
+export type { PopoverProps, PopoverPlacement, PopoverTrigger, PopoverEmits } from './popover'
+
+// 菜单
+import { Menu, MenuItem, SubMenu, installMenu } from './menu'
+export { Menu, MenuItem, SubMenu, installMenu } from './menu'
+export type { MenuProps, MenuMode, MenuContext, MenuEmits } from './menu'
+export type { MenuItemProps } from './menu'
+export type { SubMenuProps } from './menu'
+
+// 水印
+import { Watermark, installWatermark } from './watermark'
+export { Watermark, installWatermark } from './watermark'
+export type { WatermarkProps, WatermarkFont } from './watermark'
+
+// 固钉
+import { Affix, installAffix } from './affix'
+export { Affix, installAffix } from './affix'
+export type { AffixProps, AffixEmits } from './affix'
+
+// 锚点
+import { Anchor, AnchorLink, installAnchor } from './anchor'
+export { Anchor, AnchorLink, installAnchor } from './anchor'
+export type { AnchorProps, AnchorEmits, AnchorContext } from './anchor'
+export type { AnchorLinkProps } from './anchor'
+
+// 分段控制器
+import { Segmented, installSegmented } from './segmented'
+export { Segmented, installSegmented } from './segmented'
+export type { SegmentedProps, SegmentedEmits, SegmentedSize, SegmentedOption } from './segmented'
+
 // ============ 全量 install ============
 
 /**
@@ -268,6 +329,11 @@ export function install(app: App) {
   app.component('TsCheckbox', Checkbox)
   app.component('TsCheckboxGroup', CheckboxGroup)
   app.component('TsSwitch', Switch)
+
+  app.component('TsSlider', Slider)
+  app.component('TsTimePicker', TimePicker)
+  app.component('TsAutocomplete', Autocomplete)
+  app.component('TsTreeSelect', TreeSelect)
 
   // 数据组件
   app.component('TsTable', Table)
@@ -389,8 +455,32 @@ export function install(app: App) {
   // 上传
   installUpload(app)
 
+  // 提示
+  app.component('TsAlert', Alert)
+
+  // 气泡确认框
+  app.component('TsPopconfirm', Popconfirm)
+
+  // 弹出框
+  app.component('TsPopover', Popover)
+
   // 指令
   installDirectives(app)
+
+  // 菜单
+  installMenu(app)
+
+  // 水印
+  installWatermark(app)
+
+  // 固钉
+  installAffix(app)
+
+  // 锚点
+  installAnchor(app)
+
+  // 分段控制器
+  installSegmented(app)
 
   // 函数式 API
   app.config.globalProperties.$message = message

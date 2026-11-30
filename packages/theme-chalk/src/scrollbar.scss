@@ -1,0 +1,54 @@
+/**
+ * TSElement - Scrollbar 自定义滚动条 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-scrollbar {
+  position: relative;
+  overflow: hidden;
+
+  &__wrap {
+    overflow: auto;
+    scrollbar-width: none; /* Firefox */
+
+    &::-webkit-scrollbar { display: none; } /* Chrome/Edge/Safari */
+  }
+
+  &__bar {
+    position: absolute;
+    z-index: 1;
+    border-radius: $border-radius-base;
+    opacity: 0;
+    transition: opacity 0.25s;
+    background-color: rgba(144, 147, 153, 0.3);
+
+    &.is-vertical {
+      width: 6px;
+      top: 2px;
+      right: 2px;
+      bottom: 2px;
+    }
+
+    &.is-horizontal {
+      height: 6px;
+      left: 2px;
+      right: 2px;
+      bottom: 2px;
+    }
+  }
+
+  &__wrap:hover + .ts-scrollbar__bar { opacity: 1; }
+
+  &__thumb {
+    position: relative;
+    display: block;
+    width: 0;
+    height: 0;
+    cursor: pointer;
+    background-color: rgba(144, 147, 153, 0.5);
+    border-radius: inherit;
+    transition: background-color 0.3s;
+
+    &:hover { background-color: rgba(144, 147, 153, 0.7); }
+  }
+}

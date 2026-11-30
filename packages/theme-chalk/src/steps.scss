@@ -1,0 +1,119 @@
+/**
+ * TSElement - Steps 步骤条 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-steps {
+  display: flex;
+  width: 100%;
+
+  &--vertical { flex-direction: column; }
+
+  &__item {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    padding-bottom: 16px;
+
+    &:last-child { flex: 0 0 auto; padding-bottom: 0; }
+
+    &__head {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--ts-border-color);
+      border-radius: $border-radius-circle;
+      background-color: var(--ts-bg-color);
+      font-size: $font-size-base;
+      font-weight: $font-weight-primary;
+      color: var(--ts-text-color-placeholder);
+      z-index: 2;
+      transition: border-color 0.3s, background-color 0.3s, color 0.3s;
+      flex-shrink: 0;
+    }
+
+    &__line {
+      position: absolute;
+      top: 16px;
+      left: 32px;
+      width: calc(100% - 32px);
+      height: 2px;
+      background-color: var(--ts-border-color);
+      z-index: 1;
+      transition: background-color 0.3s;
+    }
+
+    &__content {
+      margin-left: 10px;
+      padding-top: 4px;
+    }
+
+    &__title {
+      font-size: $font-size-base;
+      font-weight: $font-weight-primary;
+      color: var(--ts-text-color-placeholder);
+    }
+
+    &__description {
+      margin-top: 4px;
+      font-size: $font-size-small;
+      color: var(--ts-text-color-secondary);
+    }
+
+    // 状态
+    &--wait {
+      .ts-steps-item__title { color: var(--ts-text-color-placeholder); }
+    }
+
+    &--process {
+      .ts-steps-item__head {
+        border-color: var(--ts-color-primary);
+        color: var(--ts-color-primary);
+      }
+      .ts-steps-item__title { color: var(--ts-text-color-primary); }
+      .ts-steps-item__line { background-color: var(--ts-border-color); }
+    }
+
+    &--finish {
+      .ts-steps-item__head {
+        background-color: var(--ts-color-primary);
+        border-color: var(--ts-color-primary);
+        color: #fff;
+      }
+      .ts-steps-item__title { color: var(--ts-text-color-primary); }
+      .ts-steps-item__line { background-color: var(--ts-color-primary); }
+    }
+
+    &--error {
+      .ts-steps-item__head {
+        border-color: var(--ts-color-danger);
+        color: var(--ts-color-danger);
+      }
+      .ts-steps-item__title { color: var(--ts-color-danger); }
+    }
+
+    &--success {
+      .ts-steps-item__head {
+        background-color: var(--ts-color-success);
+        border-color: var(--ts-color-success);
+        color: #fff;
+      }
+    }
+  }
+
+  &--vertical .ts-steps__item {
+    flex-direction: column;
+    align-items: flex-start;
+
+    .ts-steps-item__line {
+      top: 32px;
+      left: 15px;
+      width: 2px;
+      height: calc(100% - 32px);
+    }
+  }
+}

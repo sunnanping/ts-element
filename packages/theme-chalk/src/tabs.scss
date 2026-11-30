@@ -1,0 +1,90 @@
+/**
+ * TSElement - Tabs 标签页 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-tabs {
+  width: 100%;
+
+  &__header {
+    position: relative;
+    border-bottom: 1px solid var(--ts-border-color-lighter);
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__item {
+    padding: 0 20px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: $font-size-base;
+    color: var(--ts-text-color-regular);
+    cursor: pointer;
+    transition: color 0.2s;
+    border-bottom: 2px solid transparent;
+    background: none;
+
+    &:hover { color: var(--ts-color-primary); }
+
+    &--active {
+      color: var(--ts-color-primary);
+      border-bottom-color: var(--ts-color-primary);
+    }
+
+    &--disabled { color: var(--ts-text-color-placeholder); cursor: not-allowed; }
+  }
+
+  &__active-bar {
+    position: absolute;
+    bottom: 0;
+    height: 2px;
+    background-color: var(--ts-color-primary);
+    transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+  }
+
+  &__body { padding: 16px 0; }
+
+  &__content {
+    display: none;
+    animation: ts-tabs-fade-in 0.3s;
+
+    &--active { display: block; }
+  }
+
+  // Card 类型
+  &--card {
+    .ts-tabs__header { border-bottom: none; }
+    .ts-tabs__nav { border-bottom: 1px solid var(--ts-border-color-lighter); }
+
+    .ts-tabs__item {
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: $border-radius-base $border-radius-base 0 0;
+
+      &--active {
+        border-color: var(--ts-border-color-lighter);
+        background-color: var(--ts-bg-color);
+        border-bottom-color: var(--ts-bg-color);
+      }
+    }
+
+    .ts-tabs__active-bar { display: none; }
+  }
+
+  // Border-card 类型
+  &--border-card {
+    border: 1px solid var(--ts-border-color-lighter);
+    border-radius: $border-radius-base;
+  }
+}
+
+@keyframes ts-tabs-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

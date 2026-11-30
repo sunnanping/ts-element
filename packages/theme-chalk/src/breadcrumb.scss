@@ -1,0 +1,36 @@
+/**
+ * TSElement - Breadcrumb 面包屑 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  font-size: $font-size-base;
+  line-height: 1;
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    color: var(--ts-text-color-regular);
+
+    &--link {
+      cursor: pointer;
+      transition: color 0.2s;
+
+      &:hover { color: var(--ts-color-primary); }
+    }
+
+    &--current {
+      color: var(--ts-text-color-primary);
+      font-weight: $font-weight-primary;
+      cursor: default;
+    }
+  }
+
+  &__separator {
+    margin: 0 8px;
+    color: var(--ts-text-color-placeholder);
+    font-size: $font-size-small;
+  }
+}

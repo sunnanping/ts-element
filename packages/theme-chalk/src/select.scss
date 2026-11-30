@@ -1,0 +1,86 @@
+/**
+ * TSElement - Select 选择器 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-select {
+  position: relative;
+  display: inline-block;
+  width: 240px;
+
+  &__wrapper {
+    display: inline-flex;
+    align-items: center;
+    width: 100%;
+    height: $component-size-base;
+    padding: 0 8px 0 12px;
+    border: 1px solid var(--ts-border-color);
+    border-radius: $border-radius-base;
+    background-color: var(--ts-bg-color);
+    cursor: pointer;
+    transition: $transition-base;
+
+    &:hover { border-color: var(--ts-color-primary-light-5); }
+  }
+
+  &__selected {
+    flex: 1;
+    color: var(--ts-text-color-regular);
+    font-size: $font-size-base;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__placeholder { color: var(--ts-text-color-placeholder); }
+
+  &__arrow {
+    color: var(--ts-text-color-placeholder);
+    margin-left: 8px;
+    transition: transform 0.3s;
+  }
+
+  &__popper {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 4px;
+    min-width: 100%;
+    background-color: var(--ts-bg-color);
+    border: 1px solid var(--ts-border-color-lighter);
+    border-radius: $border-radius-base;
+    box-shadow: var(--ts-box-shadow-light);
+    z-index: 1000;
+    padding: 6px 0;
+  }
+
+  &__option {
+    padding: 9px 16px;
+    font-size: $font-size-base;
+    color: var(--ts-text-color-regular);
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover { background-color: var(--ts-fill-color-light); color: var(--ts-color-primary); }
+    &--selected { color: var(--ts-color-primary); font-weight: $font-weight-primary; }
+    &--disabled { color: var(--ts-text-color-placeholder); cursor: not-allowed; }
+    &--group-label {
+      font-size: $font-size-small;
+      color: var(--ts-text-color-placeholder);
+      font-weight: $font-weight-primary;
+      cursor: default;
+    }
+  }
+
+  &--open .ts-select__wrapper { border-color: var(--ts-color-primary); }
+  &--open .ts-select__arrow { transform: rotate(180deg); }
+
+  &--disabled .ts-select__wrapper {
+    background-color: var(--ts-fill-color-light);
+    border-color: var(--ts-border-color-lighter);
+    color: var(--ts-text-color-disabled);
+    cursor: not-allowed;
+  }
+
+  &--multiple .ts-select__selected { padding: 3px 0; }
+}

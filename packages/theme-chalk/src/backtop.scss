@@ -1,0 +1,40 @@
+/**
+ * TSElement - Backtop 回到顶部 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-backtop {
+  position: fixed;
+  right: 40px;
+  bottom: 40px;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $border-radius-circle;
+  background-color: var(--ts-bg-color);
+  border: 1px solid var(--ts-border-color-lighter);
+  color: var(--ts-color-primary);
+  cursor: pointer;
+  box-shadow: var(--ts-box-shadow-light);
+  transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+
+  &--show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  &:hover {
+    color: var(--ts-color-primary);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+  }
+
+  .ts-icon {
+    font-size: 20px;
+  }
+}

@@ -1,0 +1,106 @@
+/**
+ * TSElement - MessageBox 弹窗消息 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-message-box-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: var(--ts-mask-color);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: ts-dialog-fade-in 0.2s;
+}
+
+.ts-message-box {
+  position: relative;
+  width: 420px;
+  background-color: var(--ts-bg-color);
+  border-radius: $border-radius-base;
+  box-shadow: var(--ts-box-shadow-dark);
+  overflow: hidden;
+  animation: ts-dialog-bounce-in 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+
+  &__header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--ts-border-color-lighter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__title {
+    font-size: $font-size-medium;
+    font-weight: $font-weight-primary;
+    color: var(--ts-text-color-primary);
+  }
+
+  &__close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--ts-text-color-placeholder);
+    font-size: 16px;
+    padding: 4px;
+
+    &:hover { color: var(--ts-text-color-regular); }
+  }
+
+  &__body {
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  &__status {
+    font-size: 24px;
+    flex-shrink: 0;
+
+    &--success { color: var(--ts-color-success); }
+    &--warning { color: var(--ts-color-warning); }
+    &--error { color: var(--ts-color-danger); }
+    &--info { color: var(--ts-color-info); }
+  }
+
+  &__content {
+    font-size: $font-size-base;
+    color: var(--ts-text-color-regular);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  &__input {
+    margin-top: 12px;
+    width: 100%;
+    padding: 0 12px;
+    height: $component-size-base;
+    border: 1px solid var(--ts-border-color);
+    border-radius: $border-radius-base;
+    background-color: var(--ts-bg-color);
+    color: var(--ts-text-color-regular);
+    font-size: $font-size-base;
+    outline: none;
+
+    &:focus { border-color: var(--ts-color-primary); }
+  }
+
+  &__input-error {
+    margin-top: 8px;
+    font-size: $font-size-extra-small;
+    color: var(--ts-color-danger);
+  }
+
+  &__btns {
+    padding: 12px 20px;
+    border-top: 1px solid var(--ts-border-color-lighter);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+}

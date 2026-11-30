@@ -1,0 +1,62 @@
+/**
+ * TSElement - Tree 树形控件 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-tree {
+  font-size: $font-size-base;
+  color: var(--ts-text-color-regular);
+  user-select: none;
+
+  &__node {
+    position: relative;
+
+    &-content {
+      display: flex;
+      align-items: center;
+      height: 36px;
+      padding: 0 8px;
+      cursor: pointer;
+      border-radius: $border-radius-base;
+      transition: background-color 0.2s;
+
+      &:hover { background-color: var(--ts-fill-color-light); }
+
+      &--current {
+        background-color: var(--ts-color-primary-light-9);
+        color: var(--ts-color-primary);
+      }
+    }
+
+    &-expand {
+      width: 20px;
+      height: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ts-text-color-placeholder);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+
+      &--expanded { transform: rotate(90deg); }
+      &--leaf { visibility: hidden; }
+    }
+
+    &-label {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &-content > .ts-checkbox { margin-right: 6px; }
+  }
+
+  &__children {
+    padding-left: 16px;
+  }
+
+  &__filter-node {
+    background-color: var(--ts-color-primary-light-9);
+  }
+}

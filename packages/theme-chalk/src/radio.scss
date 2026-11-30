@@ -1,0 +1,92 @@
+/**
+ * TSElement - Radio 单选框 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-radio {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--ts-text-color-regular);
+  font-size: $font-size-base;
+  margin-right: 16px;
+  user-select: none;
+
+  &__input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  &__inner {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--ts-border-color);
+    border-radius: $border-radius-circle;
+    background-color: var(--ts-bg-color);
+    transition: $transition-base;
+    margin-right: 6px;
+    flex-shrink: 0;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: $border-radius-circle;
+      background-color: #fff;
+      transform: translate(-50%, -50%) scale(0);
+      transition: transform 0.2s;
+    }
+  }
+
+  &__input:checked + .ts-radio__inner {
+    border-color: var(--ts-color-primary);
+    background-color: var(--ts-color-primary);
+
+    &::after { transform: translate(-50%, -50%) scale(1); }
+  }
+
+  &__input:disabled + .ts-radio__inner {
+    border-color: var(--ts-border-color-lighter);
+    background-color: var(--ts-fill-color-light);
+    cursor: not-allowed;
+  }
+
+  &--disabled { cursor: not-allowed; color: var(--ts-text-color-disabled); }
+
+  // radio group
+  &-group {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  // radio-button
+  &-button {
+    &__wrapper {
+      display: inline-flex;
+      align-items: center;
+      height: $component-size-base;
+      padding: 0 16px;
+      border: 1px solid var(--ts-border-color);
+      background-color: var(--ts-bg-color);
+      color: var(--ts-text-color-regular);
+      cursor: pointer;
+      transition: $transition-base;
+      font-size: $font-size-base;
+
+      &:hover { color: var(--ts-color-primary); }
+    }
+
+    &__input:checked + .ts-radio-button__wrapper {
+      background-color: var(--ts-color-primary);
+      border-color: var(--ts-color-primary);
+      color: #fff;
+    }
+  }
+}

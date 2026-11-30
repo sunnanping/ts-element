@@ -1,0 +1,94 @@
+/**
+ * TSElement - Transfer 穿梭框 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-transfer {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 12px;
+
+  &__panel {
+    width: 200px;
+    border: 1px solid var(--ts-border-color-lighter);
+    border-radius: $border-radius-base;
+    background-color: var(--ts-bg-color);
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--ts-border-color-lighter);
+    font-size: $font-size-base;
+    color: var(--ts-text-color-regular);
+    font-weight: $font-weight-primary;
+  }
+
+  &__filter {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--ts-border-color-lighter);
+  }
+
+  &__filter-input {
+    width: 100%;
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--ts-border-color);
+    border-radius: $border-radius-base;
+    background-color: var(--ts-bg-color);
+    font-size: $font-size-small;
+    color: var(--ts-text-color-regular);
+    outline: none;
+
+    &:focus { border-color: var(--ts-color-primary); }
+  }
+
+  &__list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 0;
+    max-height: 300px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: $font-size-base;
+    color: var(--ts-text-color-regular);
+    transition: background-color 0.2s;
+
+    &:hover { background-color: var(--ts-fill-color-light); }
+
+    .ts-checkbox { margin-right: 8px; }
+  }
+
+  &__buttons {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  &__button {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--ts-border-color);
+    border-radius: $border-radius-base;
+    background-color: var(--ts-bg-color);
+    color: var(--ts-text-color-regular);
+    cursor: pointer;
+    transition: $transition-base;
+
+    &:hover:not(&--disabled) { color: var(--ts-color-primary); border-color: var(--ts-color-primary-light-5); }
+    &--disabled { color: var(--ts-text-color-placeholder); cursor: not-allowed; }
+  }
+}

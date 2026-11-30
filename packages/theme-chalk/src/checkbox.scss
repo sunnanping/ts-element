@@ -1,0 +1,85 @@
+/**
+ * TSElement - Checkbox 多选框 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-checkbox {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--ts-text-color-regular);
+  font-size: $font-size-base;
+  margin-right: 16px;
+  user-select: none;
+
+  &__input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  &__inner {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--ts-border-color);
+    border-radius: $border-radius-small;
+    background-color: var(--ts-bg-color);
+    transition: $transition-base;
+    margin-right: 6px;
+    flex-shrink: 0;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 5px;
+      width: 3px;
+      height: 8px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) scale(0);
+      transition: transform 0.2s;
+    }
+  }
+
+  &__input:checked + .ts-checkbox__inner {
+    border-color: var(--ts-color-primary);
+    background-color: var(--ts-color-primary);
+
+    &::after { transform: rotate(45deg) scale(1); }
+  }
+
+  // indeterminate 半选状态
+  &--indeterminate .ts-checkbox__inner {
+    border-color: var(--ts-color-primary);
+    background-color: var(--ts-color-primary);
+
+    &::after {
+      width: 8px;
+      height: 2px;
+      border: none;
+      background-color: #fff;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(1);
+      rotate: 0;
+    }
+  }
+
+  &__input:disabled + .ts-checkbox__inner {
+    border-color: var(--ts-border-color-lighter);
+    background-color: var(--ts-fill-color-light);
+    cursor: not-allowed;
+  }
+
+  &--disabled { cursor: not-allowed; color: var(--ts-text-color-disabled); }
+
+  // checkbox group
+  &-group {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+}

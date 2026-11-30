@@ -1,0 +1,63 @@
+/**
+ * TSElement - Table 表格 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-table-wrapper {
+  border: 1px solid var(--ts-border-color-lighter);
+  border-radius: $border-radius-base;
+  overflow: hidden;
+  background-color: var(--ts-bg-color);
+}
+
+.ts-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--ts-bg-color);
+  font-size: $font-size-base;
+  color: var(--ts-text-color-regular);
+
+  &__header {
+    background-color: var(--ts-fill-color-lighter);
+  }
+
+  &__header th {
+    padding: 12px 0;
+    font-weight: $font-weight-primary;
+    color: var(--ts-text-color-primary);
+    border-bottom: 1px solid var(--ts-border-color-lighter);
+    text-align: left;
+  }
+
+  &__body td {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--ts-border-color-lighter);
+  }
+
+  &__row {
+    transition: background-color 0.2s;
+
+    &:hover > td { background-color: var(--ts-fill-color-light); }
+    &--striped:nth-child(even) > td { background-color: var(--ts-fill-color-lighter); }
+    &--selected > td { background-color: var(--ts-color-primary-light-5); }
+  }
+
+  &__cell {
+    padding: 0 16px;
+  }
+
+  &__empty,
+  &__loading {
+    padding: 60px 0;
+    text-align: center;
+    color: var(--ts-text-color-secondary);
+  }
+
+  &__empty-text { font-size: $font-size-base; color: var(--ts-text-color-placeholder); }
+
+  &--bordered {
+    border: 1px solid var(--ts-border-color-lighter);
+
+    th, td { border-right: 1px solid var(--ts-border-color-lighter); }
+  }
+}

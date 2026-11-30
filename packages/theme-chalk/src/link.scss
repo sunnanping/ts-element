@@ -1,0 +1,39 @@
+/**
+ * TSElement - Link 链接 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: $font-size-base;
+  color: var(--ts-color-primary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s;
+
+  &:hover { color: #{lighten($primary, 10%)}; }
+
+  // 类型
+  &--primary { color: var(--ts-color-primary); }
+  &--success { color: var(--ts-color-success); }
+  &--warning { color: var(--ts-color-warning); }
+  &--danger  { color: var(--ts-color-danger); }
+  &--info    { color: var(--ts-color-info); }
+
+  // 下划线
+  &--underline {
+    text-decoration: underline;
+    &:hover { text-decoration: underline; }
+  }
+
+  // 禁用
+  &--disabled {
+    color: var(--ts-text-color-placeholder);
+    cursor: not-allowed;
+    &:hover { color: var(--ts-text-color-placeholder); }
+  }
+
+  // 图标
+  .ts-icon { margin-right: 4px; }
+}

@@ -1,0 +1,28 @@
+/**
+ * TSElement - Icon 图标 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-style: normal;
+  vertical-align: -0.125em;
+  fill: currentColor;
+  overflow: hidden;
+  color: inherit;
+
+  &--primary { color: var(--ts-color-primary); }
+  &--success { color: var(--ts-color-success); }
+  &--warning { color: var(--ts-color-warning); }
+  &--danger  { color: var(--ts-color-danger); }
+  &--info    { color: var(--ts-color-info); }
+
+  svg {
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    vertical-align: middle;
+  }
+}

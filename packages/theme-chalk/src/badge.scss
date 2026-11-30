@@ -1,0 +1,55 @@
+/**
+ * TSElement - Badge 徽章 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-badge {
+  position: relative;
+  display: inline-flex;
+
+  &__content {
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translate(50%, -50%);
+    min-width: 18px;
+    height: 18px;
+    padding: 0 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--ts-color-danger);
+    color: #fff;
+    font-size: $font-size-extra-small;
+    line-height: 1;
+    border-radius: 9px;
+    box-shadow: 0 0 0 2px var(--ts-bg-color);
+    z-index: 10;
+    box-sizing: border-box;
+  }
+
+  &__dot {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 8px;
+    height: 8px;
+    background-color: var(--ts-color-danger);
+    border-radius: $border-radius-circle;
+    z-index: 10;
+    box-shadow: 0 0 0 2px var(--ts-bg-color);
+  }
+
+  // 状态色
+  &--success .ts-badge__content,
+  &--success .ts-badge__dot { background-color: var(--ts-color-success); }
+
+  &--warning .ts-badge__content,
+  &--warning .ts-badge__dot { background-color: var(--ts-color-warning); }
+
+  &--info .ts-badge__content,
+  &--info .ts-badge__dot { background-color: var(--ts-color-info); }
+
+  &--primary .ts-badge__content,
+  &--primary .ts-badge__dot { background-color: var(--ts-color-primary); }
+}

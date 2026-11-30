@@ -1,0 +1,59 @@
+/**
+ * TSElement - Descriptions 描述列表 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-descriptions {
+  width: 100%;
+
+  &__title {
+    font-size: $font-size-medium;
+    font-weight: $font-weight-primary;
+    color: var(--ts-text-color-primary);
+    margin-bottom: 12px;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: $font-size-base;
+  }
+
+  &__label {
+    font-weight: $font-weight-primary;
+    color: var(--ts-text-color-regular);
+    padding: 12px 16px;
+    background-color: var(--ts-fill-color-lighter);
+    border: 1px solid var(--ts-border-color-lighter);
+    min-width: 100px;
+    vertical-align: top;
+    white-space: nowrap;
+  }
+
+  &__content {
+    color: var(--ts-text-color-regular);
+    padding: 12px 16px;
+    border: 1px solid var(--ts-border-color-lighter);
+  }
+
+  &__cell {
+    border: 1px solid var(--ts-border-color-lighter);
+  }
+
+  &--bordered .ts-descriptions__label,
+  &--bordered .ts-descriptions__content {
+    border: 1px solid var(--ts-border-color-lighter);
+  }
+
+  &--horizontal {
+    .ts-descriptions__label,
+    .ts-descriptions__content {
+      display: table-cell;
+    }
+  }
+
+  &--vertical {
+    .ts-descriptions__label { display: block; }
+    .ts-descriptions__content { display: block; border-top: none; }
+  }
+}

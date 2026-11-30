@@ -1,0 +1,62 @@
+/**
+ * TSElement - Collapse 折叠面板 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-collapse {
+  border: 1px solid var(--ts-border-color-lighter);
+  border-radius: $border-radius-base;
+  background-color: var(--ts-bg-color);
+
+  &__item {
+    border-bottom: 1px solid var(--ts-border-color-lighter);
+
+    &:last-child { border-bottom: none; }
+
+    &__header {
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      height: 48px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      font-size: $font-size-base;
+      color: var(--ts-text-color-regular);
+
+      &:hover { background-color: var(--ts-fill-color-light); }
+    }
+
+    &__title {
+      flex: 1;
+      font-weight: $font-weight-primary;
+    }
+
+    &__arrow {
+      color: var(--ts-text-color-secondary);
+      transition: transform 0.3s;
+      margin-left: 8px;
+    }
+
+    &__content {
+      overflow: hidden;
+      transition: height 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+      font-size: $font-size-base;
+      color: var(--ts-text-color-regular);
+      padding: 0 16px;
+      background-color: var(--ts-fill-color-lighter);
+    }
+
+    &__content-inner {
+      padding: 16px 0;
+    }
+
+    &--active {
+      .ts-collapse-item__header { color: var(--ts-color-primary); }
+      .ts-collapse-item__arrow { transform: rotate(90deg); }
+    }
+
+    &--disabled {
+      .ts-collapse-item__header { cursor: not-allowed; color: var(--ts-text-color-placeholder); }
+    }
+  }
+}

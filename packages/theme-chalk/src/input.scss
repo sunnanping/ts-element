@@ -1,0 +1,91 @@
+/**
+ * TSElement - Input 输入框 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-input {
+  position: relative;
+  display: inline-block;
+  width: 180px;
+
+  &__wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 100%;
+  }
+
+  &__inner {
+    width: 100%;
+    font-size: $font-size-base;
+    padding: 0 12px;
+    height: $component-size-base;
+    line-height: 1;
+    color: var(--ts-text-color-regular);
+    background-color: var(--ts-bg-color);
+    border: 1px solid var(--ts-border-color);
+    border-radius: $border-radius-base;
+    transition: $transition-base;
+    outline: none;
+
+    &::placeholder {
+      color: var(--ts-text-color-placeholder);
+    }
+
+    &:hover {
+      border-color: var(--ts-color-primary-light-5);
+    }
+
+    &:focus {
+      border-color: var(--ts-color-primary);
+    }
+  }
+
+  &__prefix,
+  &__suffix {
+    display: inline-flex;
+    color: var(--ts-text-color-placeholder);
+  }
+
+  &__prefix { margin-right: 4px; }
+  &__suffix { margin-left: 4px; }
+
+  &__clearable {
+    color: var(--ts-text-color-placeholder);
+    cursor: pointer;
+    padding: 0 4px;
+
+    &:hover { color: var(--ts-text-color-regular); }
+  }
+
+  // 状态
+  &--focus .ts-input__inner { border-color: var(--ts-color-primary); }
+  &--error .ts-input__inner { border-color: var(--ts-color-danger); }
+  &--success .ts-input__inner { border-color: var(--ts-color-success); }
+  &--warning .ts-input__inner { border-color: var(--ts-color-warning); }
+
+  &--disabled .ts-input__inner,
+  .ts-input.is-disabled .ts-input__inner {
+    background-color: var(--ts-fill-color-light);
+    border-color: var(--ts-border-color-lighter);
+    color: var(--ts-text-color-disabled);
+    cursor: not-allowed;
+  }
+
+  // 尺寸
+  &--large .ts-input__inner { height: $component-size-large; font-size: $font-size-medium; }
+  &--small .ts-input__inner { height: $component-size-small; font-size: $font-size-base; }
+
+  // Textarea
+  &--textarea {
+    width: 100%;
+  }
+
+  &__textarea {
+    width: 100%;
+    padding: 6px 12px;
+    font-family: inherit;
+    resize: vertical;
+    line-height: 1.5;
+  }
+}

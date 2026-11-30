@@ -1,0 +1,77 @@
+/**
+ * TSElement - Progress 进度条 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-progress {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+
+  &__line {
+    width: 100%;
+    height: 14px;
+    background-color: var(--ts-fill-color);
+    border-radius: 100px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  &__bar {
+    height: 100%;
+    background-color: var(--ts-color-primary);
+    border-radius: 100px;
+    transition: width 0.3s;
+    position: relative;
+  }
+
+  &__text {
+    margin-left: 10px;
+    font-size: $font-size-small;
+    color: var(--ts-text-color-regular);
+    min-width: 36px;
+    text-align: left;
+  }
+
+  // 圆形
+  &__circle {
+    transform: rotate(-90deg);
+
+    circle {
+      fill: none;
+      stroke-width: 6;
+    }
+
+    .ts-progress__track { stroke: var(--ts-fill-color); }
+    .ts-progress__path {
+      stroke: var(--ts-color-primary);
+      transition: stroke-dashoffset 0.3s;
+    }
+  }
+
+  &__circle-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: $font-size-base;
+    color: var(--ts-text-color-primary);
+    font-weight: $font-weight-primary;
+  }
+
+  // 仪表盘
+  &--dashboard {
+    .ts-progress__circle { transform: rotate(135deg); }
+  }
+
+  // 状态色
+  &--success .ts-progress__bar { background-color: var(--ts-color-success); }
+  &--success .ts-progress__path { stroke: var(--ts-color-success); }
+
+  &--warning .ts-progress__bar { background-color: var(--ts-color-warning); }
+  &--warning .ts-progress__path { stroke: var(--ts-color-warning); }
+
+  &--exception .ts-progress__bar { background-color: var(--ts-color-danger); }
+  &--exception .ts-progress__path { stroke: var(--ts-color-danger); }
+}

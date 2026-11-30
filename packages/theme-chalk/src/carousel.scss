@@ -1,0 +1,82 @@
+/**
+ * TSElement - Carousel 轮播 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-carousel {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  border-radius: $border-radius-base;
+
+  &__track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s cubic-bezier(0.645, 0.045, 0.355, 1);
+  }
+
+  &__slide {
+    flex: 0 0 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--ts-fill-color);
+    font-size: $font-size-medium;
+    color: var(--ts-text-color-secondary);
+  }
+
+  &__arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.3);
+    color: #fff;
+    border-radius: $border-radius-circle;
+    cursor: pointer;
+    border: none;
+    font-size: 18px;
+    transition: background-color 0.2s;
+    opacity: 0;
+
+    .ts-carousel:hover & { opacity: 1; }
+
+    &:hover { background-color: rgba(0, 0, 0, 0.5); }
+
+    &--left { left: 12px; }
+    &--right { right: 12px; }
+  }
+
+  &__indicators {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+  }
+
+  &__indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: $border-radius-circle;
+    background-color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    transition: background-color 0.2s, width 0.2s;
+
+    &--active {
+      background-color: #fff;
+      width: 20px;
+      border-radius: 4px;
+    }
+  }
+}

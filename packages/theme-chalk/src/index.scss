@@ -1,16 +1,83 @@
 /**
  * TSElement 主题入口
+ * 按组件分组引入所有 SCSS 文件
  */
 
 @use 'common/var.scss' as *;
 
-// CSS 变量
+// CSS 变量（运行时主题切换支持）
 @import 'common/var.css';
 
-// 组件样式
+// ============================================================
+// 基础组件
+// ============================================================
 @import 'button.scss';
+@import 'icon.scss';
+@import 'scrollbar.scss';
 
+// ============================================================
+// 表单组件
+// ============================================================
+@import 'input.scss';
+@import 'input-number.scss';
+@import 'select.scss';
+@import 'cascader.scss';
+@import 'radio.scss';
+@import 'checkbox.scss';
+@import 'switch.scss';
+@import 'date-picker.scss';
+@import 'color-picker.scss';
+@import 'rate.scss';
+@import 'transfer.scss';
+@import 'form.scss';
+
+// ============================================================
+// 数据展示组件
+// ============================================================
+@import 'table.scss';
+@import 'pagination.scss';
+@import 'badge.scss';
+@import 'avatar.scss';
+@import 'skeleton.scss';
+@import 'empty.scss';
+@import 'descriptions.scss';
+@import 'result.scss';
+@import 'progress.scss';
+@import 'tag.scss';
+@import 'tree.scss';
+@import 'timeline.scss';
+@import 'calendar.scss';
+
+// ============================================================
+// 导航组件
+// ============================================================
+@import 'breadcrumb.scss';
+@import 'dropdown.scss';
+@import 'tabs.scss';
+@import 'steps.scss';
+@import 'container.scss';
+@import 'space.scss';
+@import 'divider.scss';
+@import 'link.scss';
+@import 'backtop.scss';
+
+// ============================================================
+// 反馈组件
+// ============================================================
+@import 'dialog.scss';
+@import 'drawer.scss';
+@import 'message.scss';
+@import 'messagebox.scss';
+@import 'tooltip.scss';
+
+// ============================================================
+// 数据可视化
+// ============================================================
+@import 'carousel.scss';
+
+// ============================================================
 // 重置（简化版）
+// ============================================================
 *,
 *::before,
 *::after {

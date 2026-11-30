@@ -1,0 +1,47 @@
+/**
+ * TSElement - Result 结果页 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+
+  &__icon {
+    margin-bottom: 20px;
+
+    & svg {
+      width: 160px;
+      height: 160px;
+    }
+  }
+
+  &__title {
+    font-size: $font-size-extra-large;
+    font-weight: $font-weight-primary;
+    color: var(--ts-text-color-primary);
+    margin-bottom: 12px;
+  }
+
+  &__sub-title {
+    font-size: $font-size-base;
+    color: var(--ts-text-color-secondary);
+    margin-bottom: 24px;
+  }
+
+  &__extra {
+    margin-top: 24px;
+    display: flex;
+    gap: 12px;
+  }
+
+  // 状态色
+  &--success .ts-result__icon { color: var(--ts-color-success); }
+  &--info .ts-result__icon { color: var(--ts-color-info); }
+  &--warning .ts-result__icon { color: var(--ts-color-warning); }
+  &--error .ts-result__icon { color: var(--ts-color-danger); }
+}

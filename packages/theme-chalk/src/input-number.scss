@@ -1,0 +1,76 @@
+/**
+ * TSElement - InputNumber 数字输入 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-input-number {
+  display: inline-flex;
+  align-items: center;
+  height: $component-size-base;
+
+  &__decrease,
+  &__increase {
+    width: 32px;
+    height: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--ts-border-color);
+    background-color: var(--ts-fill-color);
+    color: var(--ts-text-color-regular);
+    cursor: pointer;
+    font-size: $font-size-base;
+    transition: $transition-base;
+
+    &:hover:not(&--disabled) { color: var(--ts-color-primary); }
+
+    &--disabled {
+      color: var(--ts-text-color-placeholder);
+      cursor: not-allowed;
+      background-color: var(--ts-fill-color-light);
+    }
+  }
+
+  &__decrease {
+    border-radius: $border-radius-base 0 0 $border-radius-base;
+    border-right: none;
+  }
+
+  &__increase {
+    border-radius: 0 $border-radius-base $border-radius-base 0;
+  }
+
+  &__input {
+    width: 56px;
+    height: 100%;
+    text-align: center;
+    border: 1px solid var(--ts-border-color);
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    background-color: var(--ts-bg-color);
+    color: var(--ts-text-color-regular);
+    font-size: $font-size-base;
+    outline: none;
+
+    &:focus { border-color: var(--ts-color-primary); }
+  }
+
+  // Controls at right/left positions
+  &--controls-right {
+    flex-direction: row-reverse;
+
+    .ts-input-number__decrease {
+      border-radius: 0;
+      border-right: none;
+    }
+
+    .ts-input-number__increase {
+      border-radius: 0 $border-radius-base $border-radius-base 0;
+      border-bottom: none;
+      border-right: 1px solid var(--ts-border-color);
+    }
+  }
+
+  &--disabled { opacity: 0.7; }
+}

@@ -1,0 +1,66 @@
+/**
+ * TSElement - Tooltip 提示 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-tooltip {
+  position: absolute;
+  z-index: 2500;
+  font-size: $font-size-base;
+  line-height: 1.4;
+  pointer-events: none;
+
+  &__popper {
+    position: relative;
+    padding: 6px 12px;
+    background-color: var(--ts-text-color-primary);
+    color: #fff;
+    border-radius: $border-radius-base;
+    max-width: 260px;
+    word-break: break-all;
+    box-shadow: var(--ts-box-shadow-light);
+  }
+
+  &__content { color: inherit; }
+
+  &__arrow {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: var(--ts-text-color-primary);
+    transform: rotate(45deg);
+  }
+
+  // Top
+  &--top &__arrow { bottom: -5px; left: 50%; margin-left: -5px; }
+  &--top-start &__arrow { bottom: -5px; left: 12px; }
+  &--top-end &__arrow { bottom: -5px; right: 12px; }
+
+  // Bottom
+  &--bottom &__arrow { top: -5px; left: 50%; margin-left: -5px; }
+  &--bottom-start &__arrow { top: -5px; left: 12px; }
+  &--bottom-end &__arrow { top: -5px; right: 12px; }
+
+  // Left
+  &--left &__arrow { right: -5px; top: 50%; margin-top: -5px; }
+  &--left-start &__arrow { right: -5px; top: 12px; }
+  &--left-end &__arrow { right: -5px; bottom: 12px; }
+
+  // Right
+  &--right &__arrow { left: -5px; top: 50%; margin-top: -5px; }
+  &--right-start &__arrow { left: -5px; top: 12px; }
+  &--right-end &__arrow { left: -5px; bottom: 12px; }
+
+  // Light effect
+  &--effect-light &__popper {
+    background-color: var(--ts-bg-color);
+    color: var(--ts-text-color-primary);
+    border: 1px solid var(--ts-border-color-lighter);
+    box-shadow: var(--ts-box-shadow-light);
+  }
+
+  &--effect-light &__arrow {
+    background-color: var(--ts-bg-color);
+    border: 1px solid var(--ts-border-color-lighter);
+  }
+}

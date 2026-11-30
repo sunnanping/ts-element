@@ -1,0 +1,93 @@
+/**
+ * TSElement - Tag 标签 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  font-size: $font-size-small;
+  line-height: 1;
+  border: 1px solid transparent;
+  border-radius: $border-radius-base;
+  background-color: var(--ts-color-primary-light-9);
+  color: var(--ts-color-primary);
+  transition: $transition-base;
+  box-sizing: border-box;
+  cursor: default;
+
+  // 类型
+  &--success {
+    background-color: var(--ts-color-success-light);
+    color: #{darken($success, 10%)};
+    border-color: #{lighten($success, 40%)};
+  }
+  &--warning {
+    background-color: var(--ts-color-warning-light);
+    color: #{darken($warning, 10%)};
+    border-color: #{lighten($warning, 40%)};
+  }
+  &--danger {
+    background-color: var(--ts-color-danger-light);
+    color: #{darken($danger, 10%)};
+    border-color: #{lighten($danger, 40%)};
+  }
+  &--info {
+    background-color: var(--ts-color-info-light);
+    color: #{darken($info, 10%)};
+    border-color: #{lighten($info, 40%)};
+  }
+
+  // Plain 变体
+  &--plain { background-color: transparent; }
+
+  // Dark 变体
+  &--effect-dark {
+    background-color: var(--ts-color-primary);
+    color: #fff;
+    border-color: var(--ts-color-primary);
+
+    &.ts-tag--success {
+      background-color: var(--ts-color-success);
+      border-color: var(--ts-color-success);
+      color: #fff;
+    }
+    &.ts-tag--warning {
+      background-color: var(--ts-color-warning);
+      border-color: var(--ts-color-warning);
+      color: #fff;
+    }
+    &.ts-tag--danger {
+      background-color: var(--ts-color-danger);
+      border-color: var(--ts-color-danger);
+      color: #fff;
+    }
+    &.ts-tag--info {
+      background-color: var(--ts-color-info);
+      border-color: var(--ts-color-info);
+      color: #fff;
+    }
+  }
+
+  &--closable { cursor: pointer; }
+
+  &__close {
+    margin-left: 4px;
+    font-size: 12px;
+    border-radius: $border-radius-circle;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    opacity: 0.6;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: opacity 0.2s, transform 0.2s;
+
+    &:hover { opacity: 1; transform: scale(1.1); }
+  }
+}

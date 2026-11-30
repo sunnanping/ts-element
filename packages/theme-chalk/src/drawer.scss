@@ -1,0 +1,131 @@
+/**
+ * TSElement - Drawer 抽屉 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-drawer-mask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: var(--ts-mask-color);
+  z-index: 2000;
+  animation: ts-drawer-fade-in 0.2s;
+}
+
+.ts-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  background-color: var(--ts-bg-color);
+  box-shadow: var(--ts-box-shadow-dark);
+  z-index: 2001;
+  display: flex;
+  flex-direction: column;
+  animation: ts-drawer-slide-in 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+
+  &--left {
+    left: 0;
+    width: 300px;
+    border-right: 1px solid var(--ts-border-color-lighter);
+  }
+
+  &--right {
+    right: 0;
+    width: 300px;
+    border-left: 1px solid var(--ts-border-color-lighter);
+  }
+
+  &--top {
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 300px;
+    border-bottom: 1px solid var(--ts-border-color-lighter);
+  }
+
+  &--bottom {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 300px;
+    border-top: 1px solid var(--ts-border-color-lighter);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--ts-border-color-lighter);
+  }
+
+  &__title {
+    font-size: $font-size-medium;
+    font-weight: $font-weight-primary;
+    color: var(--ts-text-color-primary);
+  }
+
+  &__close-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--ts-text-color-placeholder);
+    font-size: 16px;
+    padding: 4px;
+
+    &:hover { color: var(--ts-text-color-regular); }
+  }
+
+  &__body {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    font-size: $font-size-base;
+    color: var(--ts-text-color-regular);
+  }
+
+  &__footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--ts-border-color-lighter);
+    text-align: right;
+  }
+}
+
+@keyframes ts-drawer-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ts-drawer-slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.ts-drawer--left .ts-drawer {
+  animation-name: ts-drawer-slide-in-left;
+}
+
+.ts-drawer--top .ts-drawer {
+  animation-name: ts-drawer-slide-in-top;
+}
+
+.ts-drawer--bottom .ts-drawer {
+  animation-name: ts-drawer-slide-in-bottom;
+}
+
+@keyframes ts-drawer-slide-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes ts-drawer-slide-in-top {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes ts-drawer-slide-in-bottom {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
