@@ -25,6 +25,7 @@
     "clean": "rimraf packages/*/dist packages/*/es packages/*/lib"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@types/node": "^20.11.0",
     "@vitejs/plugin-vue": "^5.2.4",
     "@vitest/coverage-v8": "^1.6.1",

@@ -7,6 +7,7 @@ export type MenuMode = 'horizontal' | 'vertical'
 export interface RegisteredMenuItem {
   index: string | number
   el: HTMLElement
+  isSubMenu?: boolean
 }
 
 export interface MenuContext {
@@ -15,6 +16,7 @@ export interface MenuContext {
   openedMenus: (string | number)[]
   openMenu: (index: string | number) => void
   closeMenu: (index: string | number) => void
+  collapseAllSubMenus: () => void
   collapse: boolean
   uniqueOpened: boolean
   mode: MenuMode
@@ -137,6 +139,10 @@ export const Menu = defineComponent({
       emit('close', index, [index])
     }
 
+    const collapseAllSubMenus = () => {
+      openedMenus.value = []
+    }
+
     const registerItem = (item: RegisteredMenuItem) => {
       if (!registeredItems.value.find((i) => i.index === item.index)) {
         registeredItems.value.push(item)
@@ -158,6 +164,7 @@ export const Menu = defineComponent({
       openedMenus: openedMenus.value,
       openMenu,
       closeMenu,
+      collapseAllSubMenus,
       collapse: props.collapse,
       uniqueOpened: props.uniqueOpened,
       mode: props.mode,
@@ -194,11 +201,22 @@ export const Menu = defineComponent({
 
     /**
      * a11y 方向键导航：ArrowDown/ArrowRight 下一项，ArrowUp/ArrowLeft 上一项
+     * SubMenu: Enter/ArrowRight 展开，Esc/ArrowLeft 收起，ArrowUp/ArrowDown 在元素间循环
      */
     const handleKeydown = (e: KeyboardEvent) => {
+      // Esc: 全局收起所有 SubMenu
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        collapseAllSubMenus()
+        return
+      }
+
+      // 过滤掉 disabled 的 MenuItem / SubMenu
       const items = registeredItems.value.filter((i) => {
-        const li = i.el
-        return !li.classList.contains('ts-menu-item--disabled')
+        if (i.isSubMenu) {
+          return !i.el.classList.contains('ts-sub-menu--disabled')
+        }
+        return !i.el.classList.contains('ts-menu-item--disabled')
       })
       if (!items.length) return
 
@@ -208,23 +226,48 @@ export const Menu = defineComponent({
         focusedIndex.value = activeIdx >= 0 ? activeIdx : 0
       }
 
+      const current = items[focusedIndex.value]
+
       let handled = false
-      if (['ArrowDown', 'ArrowRight'].includes(e.key)) {
+
+      // SubMenu 特判：Enter / ArrowRight 展开；ArrowLeft 收起
+      if (current.isSubMenu) {
+        const isOpened = openedMenus.value.includes(current.index)
+        if (e.key === 'Enter' || e.key === 'ArrowRight') {
+          e.preventDefault()
+          if (!isOpened) {
+            openMenu(current.index)
+          }
+          handled = true
+          return
+        }
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault()
+          if (isOpened) {
+            closeMenu(current.index)
+          }
+          handled = true
+          return
+        }
+      }
+
+      // 通用方向键：在所有顶级元素间循环
+      if (e.key === 'ArrowDown') {
         e.preventDefault()
         focusedIndex.value = (focusedIndex.value + 1) % items.length
         items[focusedIndex.value].el.focus()
         handled = true
-      } else if (['ArrowUp', 'ArrowLeft'].includes(e.key)) {
+      } else if (e.key === 'ArrowUp') {
         e.preventDefault()
         focusedIndex.value = (focusedIndex.value - 1 + items.length) % items.length
         items[focusedIndex.value].el.focus()
         handled = true
       } else if (e.key === 'Enter') {
         e.preventDefault()
-        const target = items[focusedIndex.value]
-        if (target) {
-          // 触发 click
-          target.el.click()
+        if (current.isSubMenu) {
+          // 理论上已在上面处理
+        } else {
+          current.el.click()
         }
         handled = true
       } else if (e.key === 'Home') {
@@ -246,7 +289,12 @@ export const Menu = defineComponent({
     const handleRootFocus = (e: FocusEvent) => {
       // 当 focus 进入菜单根元素时，聚焦 active 项或第一项
       if (e.target !== rootRef.value) return
-      const items = registeredItems.value.filter((i) => !i.el.classList.contains('ts-menu-item--disabled'))
+      const items = registeredItems.value.filter((i) => {
+        if (i.isSubMenu) {
+          return !i.el.classList.contains('ts-sub-menu--disabled')
+        }
+        return !i.el.classList.contains('ts-menu-item--disabled')
+      })
       if (!items.length) return
       const activeIdx = items.findIndex((i) => i.index === activeIndex.value)
       focusedIndex.value = activeIdx >= 0 ? activeIdx : 0
@@ -426,6 +474,7 @@ export const SubMenu = defineComponent({
     const parentSub = inject(subMenuContextKey, null as SubMenuContext | null)
 
     const subMenuRef = ref<HTMLElement | null>(null)
+    const titleRef = ref<HTMLElement | null>(null)
     const popperRef = ref<HTMLElement | null>(null)
     const isPopperOpen = ref(false)
 
@@ -485,7 +534,17 @@ export const SubMenu = defineComponent({
       }
     }
 
+    onMounted(() => {
+      // 注册到 Menu 的 keyboard nav 列表
+      if (menu && titleRef.value) {
+        menu.registerItem({ index: props.index, el: titleRef.value, isSubMenu: true })
+      }
+    })
+
     onBeforeUnmount(() => {
+      if (menu) {
+        menu.unregisterItem(props.index)
+      }
       if (popperRef.value && popperRef.value.parentNode) {
         popperRef.value.parentNode.removeChild(popperRef.value)
       }
@@ -528,6 +587,7 @@ export const SubMenu = defineComponent({
             h(
               'div',
               {
+                ref: titleRef,
                 class: titleClasses,
                 role: 'button',
                 tabindex: isDisabled.value ? -1 : 0,
@@ -562,6 +622,7 @@ export const SubMenu = defineComponent({
       const titleNode = h(
         'div',
         {
+          ref: titleRef,
           class: titleClasses,
           role: 'button',
           tabindex: isDisabled.value ? -1 : 0,

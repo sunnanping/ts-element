@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>TSElement E2E Test Page</title>
+  <link rel="stylesheet" href="/packages/theme-chalk/dist/index.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "vue": "https://unpkg.com/vue@3.4.38/dist/vue.esm-browser.prod.js",
+      "@ts-element/utils": "/packages/utils/dist/index.js",
+      "@ts-element/hooks": "/packages/hooks/dist/index.js",
+      "@ts-element/locale": "/packages/locale/dist/index.js",
+      "@ts-element/theme-chalk": "/packages/theme-chalk/dist/index.js",
+      "@ts-element/components": "/packages/components/dist/index.js"
+    }
+  }
+  </script>
+  <style>
+    body { padding: 40px; font-family: -apple-system, sans-serif; }
+    .ts-section { margin-bottom: 40px; padding: 20px; border: 1px solid #eee; border-radius: 8px; }
+    .e2e-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  
+  <script type="module">
+    import { createApp, h, ref } from 'vue'
+    import { Button, Input, Dialog, Table } from '@ts-element/components'
+    
+    const app = createApp({
+      setup() {
+        const dialogVisible = ref(false)
+        const inputVal = ref('hello')
+        const tableData = [
+          { name: 'Alice', age: 28, role: 'Engineer' },
+          { name: 'Bob', age: 32, role: 'Designer' },
+          { name: 'Carol', age: 26, role: 'PM' },
+        ]
+        const tableColumns = [
+          { prop: 'name', label: 'Name' },
+          { prop: 'age', label: 'Age' },
+          { prop: 'role', label: 'Role' },
+        ]
+        
+        return () => h('div', [
+          // 1. Buttons
+          h('div', { class: 'ts-section' }, [
+            h('h3', 'Buttons'),
+            h('div', { class: 'e2e-row' }, [
+              h(Button, { type: 'primary' }, () => 'Primary'),
+              h(Button, { type: 'success', plain: true }, () => 'Success'),
+              h(Button, { type: 'warning', round: true }, () => 'Warning'),
+              h(Button, { type: 'danger', circle: true }, () => '✕'),
+            ]),
+          ]),
+          // 2. Input
+          h('div', { class: 'ts-section' }, [
+            h('h3', 'Input'),
+            h(Input, { 
+              modelValue: inputVal.value, 
+              'onUpdate:modelValue': v => inputVal.value = v,
+              placeholder: 'Type here...' 
+            }),
+          ]),
+          // 3. Dialog
+          h('div', { class: 'ts-section' }, [
+            h('h3', 'Dialog'),
+            h(Button, { type: 'primary', onClick: () => dialogVisible.value = true }, () => 'Open Dialog'),
+            h(Dialog, { 
+              modelValue: dialogVisible.value,
+              'onUpdate:modelValue': v => dialogVisible.value = v,
+              title: 'Test Dialog',
+              destroyOnClose: true,
+            }, () => h('div', 'Dialog content here. Press Esc or click overlay.')),
+          ]),
+          // 4. Table
+          h('div', { class: 'ts-section' }, [
+            h('h3', 'Table'),
+            h(Table, { columns: tableColumns, data: tableData, border: true }),
+          ]),
+        ])
+      },
+    })
+    app.mount('#app')
+  </script>
+</body>
+</html>

@@ -1,6 +1,12 @@
 import { inject, reactive, type App, type InjectionKey } from 'vue'
 import zhCn from './lang/zh-cn'
 import en from './lang/en'
+import ja from './lang/ja'
+import ko from './lang/ko'
+import fr from './lang/fr'
+import de from './lang/de'
+import es from './lang/es'
+import ru from './lang/ru'
 
 export type Locale = Record<string, string | Record<string, unknown>>
 
@@ -15,6 +21,12 @@ const LocaleKey: InjectionKey<LocaleContext> = Symbol('TSElementLocale')
 const messages: Record<string, Locale> = {
   'zh-cn': zhCn as unknown as Locale,
   en: en as unknown as Locale,
+  ja: ja as unknown as Locale,
+  ko: ko as unknown as Locale,
+  fr: fr as unknown as Locale,
+  de: de as unknown as Locale,
+  es: es as unknown as Locale,
+  ru: ru as unknown as Locale,
 }
 
 const defaultContext: LocaleContext = reactive({
@@ -104,5 +116,5 @@ export function useLocale() {
   return { locale: ctx.locale, lang: ctx.lang, t }
 }
 
-export { zhCn, en }
+export { zhCn, en, ja, ko, fr, de, es, ru }
 export const localeContext = defaultContext

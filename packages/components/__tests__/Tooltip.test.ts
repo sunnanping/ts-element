@@ -58,4 +58,38 @@ describe('Tooltip', () => {
     expect(wrapper.find('.ts-tooltip').exists()).toBe(true)
     vi.useRealTimers()
   })
+
+  it('applies custom popperClass when visible', () => {
+    const wrapper = mount(Tooltip, {
+      props: { content: 'hi', visible: true, popperClass: 'my-tooltip' },
+      slots: { default: makeTrigger() },
+    })
+    expect(wrapper.find('.ts-tooltip').classes()).toContain('my-tooltip')
+  })
+
+  it('emits update:visible when visible prop changes', async () => {
+    vi.useFakeTimers()
+    const wrapper = mount(Tooltip, {
+      props: { content: 'hello' },
+      slots: { default: makeTrigger() },
+    })
+    const trigger = wrapper.find('button')
+    await trigger.trigger('mouseenter')
+    vi.runAllTimers()
+    expect(wrapper.emitted('update:visible')).toBeTruthy()
+    vi.useRealTimers()
+  })
+
+  it('supports disabled prop to prevent showing', async () => {
+    vi.useFakeTimers()
+    const wrapper = mount(Tooltip, {
+      props: { content: 'hello', disabled: true },
+      slots: { default: makeTrigger() },
+    })
+    await wrapper.find('button').trigger('mouseenter')
+    vi.runAllTimers()
+    // When disabled, tooltip should not show
+    expect(wrapper.find('.ts-tooltip').exists()).toBe(false)
+    vi.useRealTimers()
+  })
 })
