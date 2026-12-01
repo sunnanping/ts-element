@@ -1,6 +1,6 @@
 {
   "name": "ts-element",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "TSElement - A TypeScript-first Element Plus compatible Vue 3 component library with minimal dependencies",
@@ -22,6 +22,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit",
+    "prepublish:check": "node scripts/prepublish-check.mjs",
     "clean": "rimraf packages/*/dist packages/*/es packages/*/lib"
   },
   "devDependencies": {

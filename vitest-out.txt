@@ -11,3 +11,369 @@
  [32m✓[39m packages/components/__tests__/transfer.test.ts [2m ([22m[2m14 tests[22m[2m)[22m[33m 664[2mms[22m[39m
  [32m✓[39m packages/components/__tests__/autocomplete.test.ts [2m ([22m[2m14 tests[22m[2m)[22m[33m 425[2mms[22m[39m
  [32m✓[39m packages/components/__tests__/tour.test.ts [2m ([22m[2m10 tests[22m[2m)[22m[33m 5296[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Form.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[33m 1074[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Dropdown.test.ts [2m ([22m[2m10 tests[22m[2m)[22m[33m 624[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/input-tag.test.ts [2m ([22m[2m13 tests[22m[2m)[22m[33m 366[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/tree.test.ts [2m ([22m[2m14 tests[22m[2m)[22m[33m 3037[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/cascader.test.ts [2m ([22m[2m12 tests[22m[2m)[22m[33m 390[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/typography.test.ts [2m ([22m[2m13 tests[22m[2m)[22m[33m 441[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Tabs.test.ts [2m ([22m[2m9 tests[22m[2m)[22m[33m 1394[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/TimePicker.test.ts [2m ([22m[2m14 tests[22m[2m)[22m[33m 389[2mms[22m[39m
+stderr | packages/components/__tests__/TimePicker.test.ts > TimePicker > tracks focus/blur state for range inputs and clears both
+[Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected String | Date, got Array  
+  at <TsTimePicker range=true modelValue= [ '10:00:00', '11:00:00' ] clearable=true  ... > 
+  at <VTUROOT>
+
+ [32m✓[39m packages/components/__tests__/input-number.test.ts [2m ([22m[2m16 tests[22m[2m)[22m[33m 482[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/select-v2.test.ts [2m ([22m[2m13 tests[22m[2m)[22m[33m 794[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/image.test.ts [2m ([22m[2m13 tests[22m[2m)[22m[33m 625[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/popconfirm.test.ts [2m ([22m[2m9 tests[22m[2m)[22m[33m 363[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/tree-select.test.ts [2m ([22m[2m13 tests[22m[2m)[22m[33m 397[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Calendar.test.ts [2m ([22m[2m12 tests[22m[2m)[22m[33m 717[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/splitter.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[33m 337[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/color-picker.test.ts [2m ([22m[2m12 tests[22m[2m)[22m[33m 548[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Carousel.test.ts [2m ([22m[2m11 tests[22m[2m)[22m[33m 435[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/MessageBox.interaction.test.ts [2m ([22m[2m7 tests[22m[2m)[22m[33m 697[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Input.test.ts [2m ([22m[2m12 tests[22m[2m)[22m[33m 303[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Slider.test.ts [2m ([22m[2m9 tests[22m[2m)[22m[90m 208[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/popover.test.ts [2m ([22m[2m9 tests[22m[2m)[22m[90m 247[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/drawer.test.ts [2m ([22m[2m14 tests[22m[2m)[22m[33m 307[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/grid.test.ts [2m ([22m[2m12 tests[22m[2m)[22m[90m 171[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/time-select.test.ts [2m ([22m[2m9 tests[22m[2m)[22m[90m 285[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/collapse.test.ts [2m ([22m[2m10 tests[22m[2m)[22m[33m 357[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/date-time-picker.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[90m 209[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Timeline.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[90m 255[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Notification.test.ts [2m ([22m[2m9 tests[22m[2m)[22m[90m 60[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Tooltip.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[33m 439[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/anchor.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[90m 235[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Pagination.test.ts [2m ([22m[2m9 tests[22m[2m)[22m[90m 237[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/statistic.test.ts [2m ([22m[2m11 tests[22m[2m)[22m[90m 178[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/breadcrumb.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[90m 231[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Steps.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[90m 222[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Descriptions.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[90m 260[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/segmented.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[90m 242[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/page-header.test.ts [2m ([22m[2m7 tests[22m[2m)[22m[90m 220[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Message.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[90m 181[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Skeleton.test.ts [2m ([22m[2m11 tests[22m[2m)[22m[90m 228[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/CheckboxGroup.test.ts [2m ([22m[2m7 tests[22m[2m)[22m[90m 235[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Space.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[90m 194[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Result.test.ts [2m ([22m[2m11 tests[22m[2m)[22m[90m 232[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/affix.test.ts [2m ([22m[2m7 tests[22m[2m)[22m[90m 220[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Empty.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[90m 289[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Icon.test.ts [2m ([22m[2m10 tests[22m[2m)[22m[90m 158[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Alert.test.ts [2m ([22m[2m10 tests[22m[2m)[22m[90m 155[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/rate.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[90m 259[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/index-barrel.test.ts [2m ([22m[2m4 tests[22m[2m)[22m[90m 29[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/backtop.test.ts [2m ([22m[2m7 tests[22m[2m)[22m[90m 148[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/RadioGroup.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[90m 197[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Card.test.ts [2m ([22m[2m7 tests[22m[2m)[22m[90m 173[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/link.test.ts [2m ([22m[2m7 tests[22m[2m)[22m[33m 663[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/MessageBox.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[90m 116[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Divider.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[90m 160[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Progress.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[33m 422[2mms[22m[39m
+stderr | packages/components/__tests__/Progress.test.ts > Progress > clamps percentage to 0-100
+[Vue warn]: Invalid prop: custom validator check failed for prop "percentage". 
+  at <TsProgress percentage=150 ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+ [32m✓[39m packages/components/__tests__/border.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[90m 213[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Dialog.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[90m 157[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/input-otp.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[90m 143[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Tag.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[33m 551[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Checkbox.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[33m 301[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/infinite-scroll.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[90m 171[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Badge.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[90m 109[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Avatar.test.ts [2m ([22m[2m7 tests[22m[2m)[22m[90m 140[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/color.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[90m 239[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Radio.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[90m 201[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Button.test.ts [2m ([22m[2m7 tests[22m[2m)[22m[90m 201[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Scrollbar.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[90m 200[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Switch.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[90m 158[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/watermark.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[33m 378[2mms[22m[39m
+stderr | packages/components/__tests__/watermark.test.ts > Watermark > renders container with slot content
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\living\nodes\HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\living\generated\HTMLCanvasElement.js:131:58)
+    at generateWatermark (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:90:26)
+    at createWatermarkEl (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:157:23)
+    at mountWatermark (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:206:29)
+    at D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:267:7
+    at D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:3288:40
+    at callWithErrorHandling (D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:200:19)
+    at callWithAsyncErrorHandling (D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:207:17) undefined
+
+stderr | packages/components/__tests__/watermark.test.ts > Watermark > renders with custom content prop
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\living\nodes\HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\living\generated\HTMLCanvasElement.js:131:58)
+    at generateWatermark (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:90:26)
+    at createWatermarkEl (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:157:23)
+    at mountWatermark (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:206:29)
+    at D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:267:7
+    at D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:3288:40
+    at callWithErrorHandling (D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:200:19)
+    at callWithAsyncErrorHandling (D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:207:17) undefined
+
+stderr | packages/components/__tests__/watermark.test.ts > Watermark > applies rotate prop to watermark generation
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\living\nodes\HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\living\generated\HTMLCanvasElement.js:131:58)
+    at generateWatermark (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:90:26)
+    at createWatermarkEl (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:157:23)
+    at mountWatermark (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:206:29)
+    at D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:267:7
+    at D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:3288:40
+    at callWithErrorHandling (D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:200:19)
+    at callWithAsyncErrorHandling (D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:207:17) undefined
+
+stderr | packages/components/__tests__/watermark.test.ts > Watermark > supports font configuration
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\living\nodes\HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\living\generated\HTMLCanvasElement.js:131:58)
+    at generateWatermark (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:90:26)
+    at createWatermarkEl (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:157:23)
+    at mountWatermark (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:206:29)
+    at D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:267:7
+    at D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:3288:40
+    at callWithErrorHandling (D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:200:19)
+    at callWithAsyncErrorHandling (D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:207:17) undefined
+
+stderr | packages/components/__tests__/watermark.test.ts > Watermark > supports custom width and height
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\living\nodes\HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\living\generated\HTMLCanvasElement.js:131:58)
+    at generateWatermark (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:90:26)
+    at createWatermarkEl (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:157:23)
+    at mountWatermark (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:206:29)
+    at D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:267:7
+    at D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:3288:40
+    at callWithErrorHandling (D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:200:19)
+    at callWithAsyncErrorHandling (D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:207:17) undefined
+
+ [32m✓[39m packages/components/__tests__/mention.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[90m 132[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/install-coverage.test.ts [2m ([22m[2m1 test[22m[2m)[22m[90m 67[2mms[22m[39m
+stderr | packages/components/__tests__/install-coverage.test.ts > install helpers > executes every exported install function
+[Vue warn]: Component "TsAffix" has already been registered in target app.
+[Vue warn]: Component "TsAlert" has already been registered in target app.
+[Vue warn]: Component "TsAnchor" has already been registered in target app.
+[Vue warn]: Component "TsAnchorLink" has already been registered in target app.
+[Vue warn]: Component "TsAutocomplete" has already been registered in target app.
+[Vue warn]: Component "TsAvatar" has already been registered in target app.
+[Vue warn]: Component "TsBacktop" has already been registered in target app.
+[Vue warn]: Component "TsBadge" has already been registered in target app.
+[Vue warn]: Component "TsBorder" has already been registered in target app.
+[Vue warn]: Component "TsBorder" has already been registered in target app.
+[Vue warn]: Component "TsBreadcrumb" has already been registered in target app.
+[Vue warn]: Component "TsBreadcrumbItem" has already been registered in target app.
+[Vue warn]: Component "TsButton" has already been registered in target app.
+[Vue warn]: Component "TsCalendar" has already been registered in target app.
+[Vue warn]: Component "TsCard" has already been registered in target app.
+[Vue warn]: Component "TsCarousel" has already been registered in target app.
+[Vue warn]: Component "TsCarouselItem" has already been registered in target app.
+[Vue warn]: Component "TsCascader" has already been registered in target app.
+[Vue warn]: Component "TsCheckbox" has already been registered in target app.
+[Vue warn]: Component "TsCheckboxGroup" has already been registered in target app.
+[Vue warn]: Component "TsCollapse" has already been registered in target app.
+[Vue warn]: Component "TsCollapseItem" has already been registered in target app.
+[Vue warn]: Component "TsColorPickerPanel" has already been registered in target app.
+[Vue warn]: Component "TsColorPickerPanel" has already been registered in target app.
+[Vue warn]: Component "TsColorPicker" has already been registered in target app.
+[Vue warn]: Component "TsColor" has already been registered in target app.
+[Vue warn]: Component "TsColor" has already been registered in target app.
+[Vue warn]: Component "TsConfigProvider" has already been registered in target app.
+[Vue warn]: Component "TsDatePickerPanel" has already been registered in target app.
+[Vue warn]: Component "TsDatePickerPanel" has already been registered in target app.
+[Vue warn]: Component "TsDatePicker" has already been registered in target app.
+[Vue warn]: Component "TsDateTimePicker" has already been registered in target app.
+[Vue warn]: Component "TsDescriptions" has already been registered in target app.
+[Vue warn]: Component "TsDescriptionsItem" has already been registered in target app.
+[Vue warn]: Component "TsDialog" has already been registered in target app.
+[Vue warn]: Component "TsDivider" has already been registered in target app.
+[Vue warn]: Component "TsDrawer" has already been registered in target app.
+[Vue warn]: Component "TsDropdown" has already been registered in target app.
+[Vue warn]: Component "TsDropdownMenu" has already been registered in target app.
+[Vue warn]: Component "TsDropdownItem" has already been registered in target app.
+[Vue warn]: Component "TsEmpty" has already been registered in target app.
+[Vue warn]: Component "TsForm" has already been registered in target app.
+[Vue warn]: Component "TsFormItem" has already been registered in target app.
+[Vue warn]: Component "TsContainer" has already been registered in target app.
+[Vue warn]: Component "TsHeader" has already been registered in target app.
+[Vue warn]: Component "TsAside" has already been registered in target app.
+[Vue warn]: Component "TsMain" has already been registered in target app.
+[Vue warn]: Component "TsFooter" has already been registered in target app.
+[Vue warn]: Component "TsRow" has already been registered in target app.
+[Vue warn]: Component "TsCol" has already been registered in target app.
+[Vue warn]: Component "TsIcon" has already been registered in target app.
+[Vue warn]: Component "TsImage" has already been registered in target app.
+[Vue warn]: Component "TsButton" has already been registered in target app.
+[Vue warn]: Component "TsIcon" has already been registered in target app.
+[Vue warn]: Component "TsForm" has already been registered in target app.
+[Vue warn]: Component "TsFormItem" has already been registered in target app.
+[Vue warn]: Component "TsCheckbox" has already been registered in target app.
+[Vue warn]: Component "TsCheckboxGroup" has already been registered in target app.
+[Vue warn]: Component "TsAutocomplete" has already been registered in target app.
+[Vue warn]: Component "TsDialog" has already been registered in target app.
+[Vue warn]: Component "TsCard" has already been registered in target app.
+[Vue warn]: Component "TsImage" has already been registered in target app.
+[Vue warn]: Component "TsContainer" has already been registered in target app.
+[Vue warn]: Component "TsHeader" has already been registered in target app.
+[Vue warn]: Component "TsAside" has already been registered in target app.
+[Vue warn]: Component "TsMain" has already been registered in target app.
+[Vue warn]: Component "TsFooter" has already been registered in target app.
+[Vue warn]: Component "TsRow" has already been registered in target app.
+[Vue warn]: Component "TsCol" has already been registered in target app.
+[Vue warn]: Component "TsDropdown" has already been registered in target app.
+[Vue warn]: Component "TsDropdownMenu" has already been registered in target app.
+[Vue warn]: Component "TsDropdownItem" has already been registered in target app.
+[Vue warn]: Component "TsBreadcrumb" has already been registered in target app.
+[Vue warn]: Component "TsBreadcrumbItem" has already been registered in target app.
+[Vue warn]: Component "TsAvatar" has already been registered in target app.
+[Vue warn]: Component "TsBadge" has already been registered in target app.
+[Vue warn]: Component "TsDrawer" has already been registered in target app.
+[Vue warn]: Component "TsCollapse" has already been registered in target app.
+[Vue warn]: Component "TsCollapseItem" has already been registered in target app.
+[Vue warn]: Component "TsEmpty" has already been registered in target app.
+[Vue warn]: Component "TsDivider" has already been registered in target app.
+[Vue warn]: Component "TsColorPicker" has already been registered in target app.
+[Vue warn]: Component "TsDescriptions" has already been registered in target app.
+[Vue warn]: Component "TsDescriptionsItem" has already been registered in target app.
+[Vue warn]: Component "TsCascader" has already been registered in target app.
+[Vue warn]: Component "TsDatePicker" has already been registered in target app.
+[Vue warn]: Component "TsConfigProvider" has already been registered in target app.
+[Vue warn]: Component "TsCarousel" has already been registered in target app.
+[Vue warn]: Component "TsCarouselItem" has already been registered in target app.
+[Vue warn]: Component "TsBacktop" has already been registered in target app.
+[Vue warn]: Component "TsCalendar" has already been registered in target app.
+[Vue warn]: Component "TsUpload" has already been registered in target app.
+[Vue warn]: Component "TsAlert" has already been registered in target app.
+[Vue warn]: Directive "loading" has already been registered in target app.
+[Vue warn]: Directive "infinite-scroll" has already been registered in target app.
+[Vue warn]: Component "TsMenu" has already been registered in target app.
+[Vue warn]: Component "TsMenuItem" has already been registered in target app.
+[Vue warn]: Component "TsSubMenu" has already been registered in target app.
+[Vue warn]: Component "TsWatermark" has already been registered in target app.
+[Vue warn]: Component "TsAffix" has already been registered in target app.
+[Vue warn]: Component "TsAnchor" has already been registered in target app.
+[Vue warn]: Component "TsAnchorLink" has already been registered in target app.
+[Vue warn]: Component "TsSegmented" has already been registered in target app.
+[Vue warn]: Component "TsDateTimePicker" has already been registered in target app.
+[Vue warn]: Component "TsTimeSelect" has already been registered in target app.
+[Vue warn]: Component "TsStatistic" has already been registered in target app.
+[Vue warn]: Component "TsPageHeader" has already been registered in target app.
+[Vue warn]: Component "TsTour" has already been registered in target app.
+[Vue warn]: Component "TsSplitter" has already been registered in target app.
+[Vue warn]: Component "TsSplitterPane" has already been registered in target app.
+[Vue warn]: Component "TsTypography" has already been registered in target app.
+[Vue warn]: Component "TsText" has already been registered in target app.
+[Vue warn]: Component "TsTitle" has already been registered in target app.
+[Vue warn]: Component "TsParagraph" has already been registered in target app.
+[Vue warn]: Component "TsTypographyLink" has already been registered in target app.
+[Vue warn]: Component "TsBorder" has already been registered in target app.
+[Vue warn]: Component "TsColor" has already been registered in target app.
+[Vue warn]: Component "TsColorPickerPanel" has already been registered in target app.
+[Vue warn]: Component "TsDatePickerPanel" has already been registered in target app.
+[Vue warn]: Component "TsInfiniteScroll" has already been registered in target app.
+[Vue warn]: Component "TsResizeObserver" has already been registered in target app.
+[Vue warn]: Component "TsInfiniteScroll" has already been registered in target app.
+[Vue warn]: Component "TsInfiniteScroll" has already been registered in target app.
+[Vue warn]: Component "TsInputNumber" has already been registered in target app.
+[Vue warn]: Component "TsInputNumber" has already been registered in target app.
+[Vue warn]: Component "TsInputOTP" has already been registered in target app.
+[Vue warn]: Component "TsInputTag" has already been registered in target app.
+[Vue warn]: Component "TsInput" has already been registered in target app.
+[Vue warn]: Component "TsInput" has already been registered in target app.
+[Vue warn]: Component "TsLink" has already been registered in target app.
+[Vue warn]: Component "TsLink" has already been registered in target app.
+[Vue warn]: Component "TsMention" has already been registered in target app.
+[Vue warn]: Component "TsMenu" has already been registered in target app.
+[Vue warn]: Component "TsMenuItem" has already been registered in target app.
+[Vue warn]: Component "TsSubMenu" has already been registered in target app.
+[Vue warn]: Component "TsPageHeader" has already been registered in target app.
+[Vue warn]: Component "TsPagination" has already been registered in target app.
+[Vue warn]: Component "TsPagination" has already been registered in target app.
+[Vue warn]: Component "TsPopconfirm" has already been registered in target app.
+[Vue warn]: Component "TsPopconfirm" has already been registered in target app.
+[Vue warn]: Component "TsPopover" has already been registered in target app.
+[Vue warn]: Component "TsPopover" has already been registered in target app.
+[Vue warn]: Component "TsProgress" has already been registered in target app.
+[Vue warn]: Component "TsProgress" has already been registered in target app.
+[Vue warn]: Component "TsRadio" has already been registered in target app.
+[Vue warn]: Component "TsRadioGroup" has already been registered in target app.
+[Vue warn]: Component "TsRadio" has already been registered in target app.
+[Vue warn]: Component "TsRadioGroup" has already been registered in target app.
+[Vue warn]: Component "TsRate" has already been registered in target app.
+[Vue warn]: Component "TsRate" has already been registered in target app.
+[Vue warn]: Component "TsResizeObserver" has already been registered in target app.
+[Vue warn]: Component "TsResizeObserver" has already been registered in target app.
+[Vue warn]: Component "TsResult" has already been registered in target app.
+[Vue warn]: Component "TsResult" has already been registered in target app.
+[Vue warn]: Component "TsScrollbar" has already been registered in target app.
+[Vue warn]: Component "TsScrollbar" has already been registered in target app.
+[Vue warn]: Component "TsSegmented" has already been registered in target app.
+[Vue warn]: Component "TsSelectV2" has already been registered in target app.
+[Vue warn]: Component "TsSelect" has already been registered in target app.
+[Vue warn]: Component "TsSelect" has already been registered in target app.
+[Vue warn]: Component "TsSkeleton" has already been registered in target app.
+[Vue warn]: Component "TsSkeletonItem" has already been registered in target app.
+[Vue warn]: Component "TsSkeleton" has already been registered in target app.
+[Vue warn]: Component "TsSkeletonItem" has already been registered in target app.
+[Vue warn]: Component "TsSlider" has already been registered in target app.
+[Vue warn]: Component "TsSlider" has already been registered in target app.
+[Vue warn]: Component "TsSpace" has already been registered in target app.
+[Vue warn]: Component "TsSpace" has already been registered in target app.
+[Vue warn]: Component "TsSplitter" has already been registered in target app.
+[Vue warn]: Component "TsSplitterPane" has already been registered in target app.
+[Vue warn]: Component "TsStatistic" has already been registered in target app.
+[Vue warn]: Component "TsSteps" has already been registered in target app.
+[Vue warn]: Component "TsStep" has already been registered in target app.
+[Vue warn]: Component "TsSteps" has already been registered in target app.
+[Vue warn]: Component "TsStep" has already been registered in target app.
+[Vue warn]: Component "TsSwitch" has already been registered in target app.
+[Vue warn]: Component "TsSwitch" has already been registered in target app.
+[Vue warn]: Component "TsTableV2" has already been registered in target app.
+[Vue warn]: Component "TsTable" has already been registered in target app.
+[Vue warn]: Component "TsTable" has already been registered in target app.
+[Vue warn]: Component "TsTabs" has already been registered in target app.
+[Vue warn]: Component "TsTabPane" has already been registered in target app.
+[Vue warn]: Component "TsTabs" has already been registered in target app.
+[Vue warn]: Component "TsTabPane" has already been registered in target app.
+[Vue warn]: Component "TsTag" has already been registered in target app.
+[Vue warn]: Component "TsTag" has already been registered in target app.
+[Vue warn]: Component "TsTimePicker" has already been registered in target app.
+[Vue warn]: Component "TsTimePicker" has already been registered in target app.
+[Vue warn]: Component "TsTimeSelect" has already been registered in target app.
+[Vue warn]: Component "TsTimeline" has already been registered in target app.
+[Vue warn]: Component "TsTimelineItem" has already been registered in target app.
+[Vue warn]: Component "TsTimeline" has already been registered in target app.
+[Vue warn]: Component "TsTimelineItem" has already been registered in target app.
+[Vue warn]: Component "TsTooltip" has already been registered in target app.
+[Vue warn]: Component "TsTooltip" has already been registered in target app.
+[Vue warn]: Component "TsTour" has already been registered in target app.
+[Vue warn]: Component "TsTransfer" has already been registered in target app.
+[Vue warn]: Component "TsTransfer" has already been registered in target app.
+[Vue warn]: Component "TsTreeSelect" has already been registered in target app.
+[Vue warn]: Component "TsTreeSelect" has already been registered in target app.
+[Vue warn]: Component "TsTreeV2" has already been registered in target app.
+[Vue warn]: Component "TsTree" has already been registered in target app.
+[Vue warn]: Component "TsTreeItem" has already been registered in target app.
+[Vue warn]: Component "TsTree" has already been registered in target app.
+[Vue warn]: Component "TsTreeItem" has already been registered in target app.
+[Vue warn]: Component "TsTypography" has already been registered in target app.
+[Vue warn]: Component "TsText" has already been registered in target app.
+[Vue warn]: Component "TsTitle" has already been registered in target app.
+[Vue warn]: Component "TsParagraph" has already been registered in target app.
+[Vue warn]: Component "TsTypographyLink" has already been registered in target app.
+[Vue warn]: Component "TsUpload" has already been registered in target app.
+[Vue warn]: Component "TsWatermark" has already been registered in target app.
+
+
+[2m Test Files [22m [1m[32m81 passed[39m[22m[90m (81)[39m
+[2m      Tests [22m [1m[32m787 passed[39m[22m[90m (787)[39m
+[2m   Start at [22m 23:53:22
+[2m   Duration [22m 946.79s[2m (transform 12.81s, setup 36ms, collect 90.28s, tests 38.24s, environment 638.18s, prepare 93.44s)[22m
+

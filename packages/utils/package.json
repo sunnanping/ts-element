@@ -1,7 +1,27 @@
 {
   "name": "@ts-element/utils",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "TSElement - shared utilities for the TSElement Vue 3 component library",
   "type": "module",
+  "license": "MIT",
+  "author": "TSElement Team",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ts-element/ts-element.git",
+    "directory": "packages/utils"
+  },
+  "homepage": "https://github.com/ts-element/ts-element#readme",
+  "bugs": {
+    "url": "https://github.com/ts-element/ts-element/issues"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "typescript",
+    "utils",
+    "ts-element",
+    "component-library"
+  ],
   "main": "dist/index.cjs",
   "module": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -11,6 +31,17 @@
       "require": "./dist/index.cjs",
       "types": "./dist/index.d.ts"
     }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
   },
   "scripts": {
     "build": "vite build",

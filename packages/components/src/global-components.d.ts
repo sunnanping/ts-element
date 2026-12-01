@@ -19,6 +19,7 @@ import type {
   Popover, Menu, MenuItem, SubMenu, Watermark, Affix, Anchor, AnchorLink,
   Segmented, DateTimePicker, TimeSelect, Statistic, PageHeader, SelectV2,
   TreeV2, TableV2, InputTag, Tour, Splitter, SplitterPane, SplitterBar, Card, Image,
+  Mention, InputOTP,
   Typography, Text, Title, Paragraph, Border, Color, ColorPickerPanel,
   DatePickerPanel, InfiniteScroll, ResizeObserver,
 } from './index'
@@ -114,6 +115,8 @@ declare module 'vue' {
     TsTreeV2: typeof TreeV2
     TsTableV2: typeof TableV2
     TsInputTag: typeof InputTag
+    TsMention: typeof Mention
+    TsInputOTP: typeof InputOTP
     TsTour: typeof Tour
     TsSplitter: typeof Splitter
     TsSplitterPane: typeof SplitterPane

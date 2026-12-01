@@ -358,6 +358,15 @@ import { InputTag } from './input-tag'
 export { InputTag } from './input-tag'
 export type { InputTagProps, InputTagEmits } from './input-tag'
 
+// 提及输入
+import { Mention } from './mention'
+export { Mention } from './mention'
+export type { MentionProps } from './mention'
+
+// 一次性验证码输入
+import { InputOTP } from './input-otp'
+export { InputOTP } from './input-otp'
+
 // 漫游引导
 import { Tour, installTour } from './tour'
 export { Tour, installTour } from './tour'
@@ -613,6 +622,16 @@ export function install(app: App) {
   installDatePickerPanel(app)
   installInfiniteScroll(app)
   installResizeObserver(app)
+
+  // 虚拟化组件
+  app.component('TsSelectV2', SelectV2)
+  app.component('TsTreeV2', TreeV2)
+  app.component('TsTableV2', TableV2)
+
+  // 输入增强组件
+  app.component('TsInputTag', InputTag)
+  app.component('TsMention', Mention)
+  app.component('TsInputOTP', InputOTP)
 
   // 函数式 API
   app.config.globalProperties.$message = message

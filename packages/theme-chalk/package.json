@@ -1,7 +1,28 @@
 {
   "name": "@ts-element/theme-chalk",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "TSElement - CSS theme for the TSElement Vue 3 component library",
   "type": "module",
+  "license": "MIT",
+  "author": "TSElement Team",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ts-element/ts-element.git",
+    "directory": "packages/theme-chalk"
+  },
+  "homepage": "https://github.com/ts-element/ts-element#readme",
+  "bugs": {
+    "url": "https://github.com/ts-element/ts-element/issues"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "css",
+    "scss",
+    "theme",
+    "ts-element",
+    "component-library"
+  ],
   "main": "dist/index.js",
   "module": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -14,7 +35,23 @@
     "./components/*": "./dist/components/*.css",
     "./src/*": "./src/*"
   },
-  "sideEffects": ["**/*.css", "**/*.scss"],
+  "sideEffects": [
+    "**/*.css",
+    "**/*.scss"
+  ],
+  "files": [
+    "dist",
+    "dist/components",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "build": "vite build && npm run build:per-component",
     "build:per-component": "node ../../scripts/build-css-per-component.mjs",

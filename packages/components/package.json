@@ -1,11 +1,36 @@
 {
   "name": "@ts-element/components",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "TSElement - Vue 3 component implementations for the TSElement component library",
   "type": "module",
+  "license": "MIT",
+  "author": "TSElement Team",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ts-element/ts-element.git",
+    "directory": "packages/components"
+  },
+  "homepage": "https://github.com/ts-element/ts-element#readme",
+  "bugs": {
+    "url": "https://github.com/ts-element/ts-element/issues"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "typescript",
+    "ui",
+    "components",
+    "element-plus",
+    "ts-element",
+    "component-library"
+  ],
   "main": "dist/index.cjs",
   "module": "dist/index.js",
   "types": "dist/index.d.ts",
-  "sideEffects": ["**/*.css", "**/*.scss"],
+  "sideEffects": [
+    "**/*.css",
+    "**/*.scss"
+  ],
   "exports": {
     ".": {
       "import": "./dist/index.js",
@@ -13,14 +38,25 @@
       "types": "./dist/index.d.ts"
     }
   },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "peerDependencies": {
     "vue": "^3.4.0"
   },
   "dependencies": {
-    "@ts-element/utils": "*",
-    "@ts-element/theme-chalk": "*",
-    "@ts-element/locale": "*",
-    "@ts-element/hooks": "*"
+    "@ts-element/utils": "^1.0.0",
+    "@ts-element/theme-chalk": "^1.0.0",
+    "@ts-element/locale": "^1.0.0",
+    "@ts-element/hooks": "^1.0.0"
   },
   "scripts": {
     "build": "vite build"

@@ -466,13 +466,13 @@ $primary: #409eff;
 
 ## 🎯 路线图
 
-| 版本 | 目标 | 内容 |
-|------|------|------|
-| **v0.1** ✅ | 核心 75 组件 + 自研工具 | 当前版本 |
-| **v0.2** | API 完全对齐 EP | 补齐 Border/ColorPickerPanel/DatePickerPanel 6 个边缘组件 |
-| **v0.3** | 文档站上线 | VitePress + 中英双语 + API 自动生成 + playground |
-| **v0.4** | npm 发布 + CI | GitHub Actions + 版本管理 + changelog |
-| **v1.0** | 稳定版 | 单元测试 ≥ 80% coverage + E2E 测试 |
+| 版本 | 目标 | 内容 | 状态 |
+|------|------|------|------|
+| **v0.1** | 核心 75 组件 + 自研工具 | 75 组件模块 + 7 个自研 utils（零运行时第三方依赖） | ✅ 已完成 |
+| **v0.2** | API 对齐 EP（81 组件） | 补齐 6 个边缘组件，81/81 覆盖 Element Plus 组件清单 | ✅ 已完成 |
+| **v0.3** | 文档站上线 | VitePress 中英双语 + API 自动生成 + 真渲染 Playground | ✅ 已完成（36 页真渲染） |
+| **v0.4** | npm 发布 + CI | Release workflow + 版本管理 + 产物自检 | ✅ 已完成 |
+| **v1.0** | 稳定版 | 覆盖率 92.7% + E2E 25 + SSR + API 冻结 | ✅ 已完成 |
 
 ---
 
