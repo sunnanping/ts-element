@@ -1,18 +1,18 @@
 {
   "name": "@ts-element/theme-chalk",
   "version": "1.0.0",
-  "description": "TSElement - CSS theme for the TSElement Vue 3 component library",
+  "description": "ts-element - CSS theme for the ts-element Vue 3 component library",
   "type": "module",
   "license": "MIT",
-  "author": "TSElement Team",
+  "author": "ts-element Team",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ts-element/ts-element.git",
+    "url": "git+https://github.com/sunnanping/ts-element.git",
     "directory": "packages/theme-chalk"
   },
-  "homepage": "https://github.com/ts-element/ts-element#readme",
+  "homepage": "https://github.com/sunnanping/ts-element#readme",
   "bugs": {
-    "url": "https://github.com/ts-element/ts-element/issues"
+    "url": "https://github.com/sunnanping/ts-element/issues"
   },
   "keywords": [
     "vue",

@@ -1,4 +1,4 @@
-# TSElement Phase 6 持续交付总结
+# ts-element Phase 6 持续交付总结
 
 > 交付日期：2026-12-01
 > 基线：Phase 5（58 测试文件 / 452 用例 / 55.45% 覆盖率 / E2E 16）

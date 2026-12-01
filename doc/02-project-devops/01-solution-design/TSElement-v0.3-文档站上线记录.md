@@ -1,4 +1,4 @@
-# TSElement v0.3 文档站上线记录
+# ts-element v0.3 文档站上线记录
 
 > 上线日期：2026-12-01
 > 状态：✅ 已上线
@@ -9,7 +9,7 @@
 
 | 项 | 值 |
 |---|---|
-| 站点名称 | TSElement Docs |
+| 站点名称 | ts-element Docs |
 | 访问地址 | https://37n4tltdx8gu0jgoeuy.traesite.cn |
 | 可见性 | 所有人可见（public） |
 | Site ID | `37n4tltdx8gu0jgoeuy` |

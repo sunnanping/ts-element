@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to TSElement will be documented here.
+All notable changes to ts-element will be documented here.
 
 ## Unreleased
 

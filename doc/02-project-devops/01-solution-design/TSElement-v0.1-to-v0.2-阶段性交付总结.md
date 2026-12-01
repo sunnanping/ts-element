@@ -1,4 +1,4 @@
-# TSElement v0.1 → v0.2 阶段性交付总结
+# ts-element v0.1 → v0.2 阶段性交付总结
 
 > 交付时间：2026-12-01
 > 交付标准：TypeScript 严格模式零错误 + Vite 全链路 build 成功 + vitest 全过
@@ -115,7 +115,7 @@ app.use(TSElement)
 
 ## 八、与 Element Plus 完整对比
 
-| 指标 | EP v2.x | TSElement v0.2 | 优势 |
+| 指标 | EP v2.x | ts-element v0.2 | 优势 |
 |------|---------|----------------|------|
 | 组件数 | 81 | **81** | ✅ 100% 覆盖 |
 | 运行时依赖 | 15+ npm | **仅 Vue 3** | ✅ 零额外 |

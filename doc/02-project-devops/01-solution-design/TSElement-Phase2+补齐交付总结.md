@@ -1,4 +1,4 @@
-# TSElement Phase 2+ 补齐交付总结
+# ts-element Phase 2+ 补齐交付总结
 
 > 交付时间：2026-12-01
 > 迭代：v0.2 → v0.3（Phase 2+ 剩余清单全部落地）

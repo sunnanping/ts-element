@@ -2,7 +2,7 @@
 layout: home
 
 hero:
-  name: TSElement
+  name: ts-element
   text: TypeScript-first Vue 3 Component Library
   tagline: Element Plus compatible, zero runtime dependencies, 73KB gzipped
   actions:
@@ -11,7 +11,7 @@ hero:
       link: /guide/introduction
     - theme: alt
       text: View on GitHub
-      link: https://github.com/your-org/ts-element
+      link: https://github.com/sunnanping/ts-element
 
 features:
   - title: TypeScript Native
@@ -20,7 +20,7 @@ features:
 
   - title: Zero Runtime Deps
     icon: 🪶
-    details: Unlike Element Plus which bundles 15+ runtime libraries, TSElement depends only on Vue 3. Date formatting, color utilities, lodash helpers — all self-built.
+    details: Unlike Element Plus which bundles 15+ runtime libraries, ts-element depends only on Vue 3. Date formatting, color utilities, lodash helpers — all self-built.
 
   - title: 93% EP Compatible
     icon: 🔌
@@ -28,7 +28,7 @@ features:
 
   - title: 73KB Gzipped
     icon: 📦
-    details: Element Plus ships at ~800KB gzipped. TSElement is 11x smaller. Tree-shakeable by design — import only what you use.
+    details: Element Plus ships at ~800KB gzipped. ts-element is 11x smaller. Tree-shakeable by design — import only what you use.
 ---
 
 ## Live Demo
@@ -90,14 +90,14 @@ import { TsCard, TsAvatar, TsTag, TsProgress, TsSpace, TsButton } from 'ts-eleme
 ```
 :::
 
-## Why TSElement?
+## Why ts-element?
 
 Element Plus is a battle-tested library loved by thousands of Vue projects. But with ~800KB gzipped runtime weight and a complex dependency graph, it often bloats modern bundles.
 
-TSElement re-implements the same component API with three goals in mind:
+ts-element re-implements the same component API with three goals in mind:
 
 1. **Small** — zero runtime deps, 73KB gzipped for the full library.
 2. **Typed** — strict TypeScript everywhere, hand-written type definitions.
-3. **Compatible** — if Element Plus has it, TSElement probably has it too (81 components and growing).
+3. **Compatible** — if Element Plus has it, ts-element probably has it too (81 components and growing).
 
 Head over to the [Introduction](/guide/introduction) page to learn more, or jump straight to [Quick Start](/guide/quick-start) to try it out.

@@ -1,8 +1,8 @@
-# Element Plus vs TSElement 差异/遗漏清单
+# Element Plus vs ts-element 差异/遗漏清单
 
 > **生成日期**: 2026-12-01
 > **对比基准**: Element Plus v2.x 官方组件总览（81 个）
-> **TSElement 当前实现**: 48 个（v0.1）
+> **ts-element 当前实现**: 48 个（v0.1）
 
 ---
 
@@ -187,7 +187,7 @@
 
 ## 依赖收敛验证
 
-| 指标 | EP | TSElement | 目标达成 |
+| 指标 | EP | ts-element | 目标达成 |
 |------|-----|-----------|---------|
 | 运行时 npm 包 | 15+ | **仅 Vue 3** | ✅ |
 | 自研工具替代 | 0 | **7 模块** | ✅ |

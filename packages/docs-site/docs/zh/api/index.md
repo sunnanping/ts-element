@@ -4,7 +4,7 @@ title: API Overview
 
 # API 总览
 
-This page indexes every TSElement component with its **export name**, **props count**, and **emits count**. All data is auto-generated from the `packages/docs-site/api.json` source of truth.
+This page indexes every ts-element component with its **export name**, **props count**, and **emits count**. All data is auto-generated from the `packages/docs-site/api.json` source of truth.
 
 **Totals across all categories: 76 components · 668 props · 123 emits**
 
@@ -127,7 +127,7 @@ These are **imperative functions** rather than template components. They are cal
 
 ## Source of Truth
 
-All tables on this page are derived from [api.json](https://github.com/your-org/ts-element/blob/main/packages/docs-site/api.json). The script below regenerates the numbers from that file:
+All tables on this page are derived from [api.json](https://github.com/sunnanping/ts-element/blob/main/packages/docs-site/api.json). The script below regenerates the numbers from that file:
 
 ```bash
 cd packages/docs-site

@@ -1,4 +1,4 @@
-# TSElement v1.0 API 稳定性与迁移指南
+# ts-element v1.0 API 稳定性与迁移指南
 
 > 文档版本：v1.0
 > 适用版本：`ts-element@1.0.0` 及后续 `1.x`
@@ -8,7 +8,7 @@
 
 ## 一、语义化版本策略
 
-TSElement 从 v1.0 起严格遵循 [SemVer 2.0.0](https://semver.org/lang/zh-CN/)，版本号格式为 `MAJOR.MINOR.PATCH`。
+ts-element 从 v1.0 起严格遵循 [SemVer 2.0.0](https://semver.org/lang/zh-CN/)，版本号格式为 `MAJOR.MINOR.PATCH`。
 
 | 版本位 | 触发条件 | 示例 |
 |--------|----------|------|
@@ -71,7 +71,7 @@ v1.0 起，下列对外契约视为稳定，受 SemVer 保护：
 
 ### 3.1 包名映射
 
-| Element Plus | TSElement |
+| Element Plus | ts-element |
 |--------------|-----------|
 | `element-plus` | `ts-element` |
 | `element-plus/es` / `element-plus/lib` | 无需区分，统一从 `ts-element` 导入 |
@@ -96,7 +96,7 @@ v1.0 起，下列对外契约视为稳定，受 SemVer 保护：
 
 #### Basic（6）
 
-| Element Plus | TSElement | 备注 |
+| Element Plus | ts-element | 备注 |
 |--------------|-----------|------|
 | `ElButton` | `TsButton` | — |
 | `ElIcon` | `TsIcon` | 图标通过 `registerIcons` 注册 |
@@ -107,7 +107,7 @@ v1.0 起，下列对外契约视为稳定，受 SemVer 保护：
 
 #### Form（23）
 
-| Element Plus | TSElement | 备注 |
+| Element Plus | ts-element | 备注 |
 |--------------|-----------|------|
 | `ElInput` | `TsInput` | — |
 | `ElInputNumber` | `TsInputNumber` | — |
@@ -135,7 +135,7 @@ v1.0 起，下列对外契约视为稳定，受 SemVer 保护：
 
 #### Data（26）
 
-| Element Plus | TSElement | 备注 |
+| Element Plus | ts-element | 备注 |
 |--------------|-----------|------|
 | `ElTable` / `ElTableColumn` | `TsTable` | 列配置改为 `columns` 数组，不再使用 `ElTableColumn` 子组件 |
 | `ElTableV2` | `TsTableV2` | 虚拟滚动 |
@@ -166,7 +166,7 @@ v1.0 起，下列对外契约视为稳定，受 SemVer 保护：
 
 #### Navigation（8）
 
-| Element Plus | TSElement | 备注 |
+| Element Plus | ts-element | 备注 |
 |--------------|-----------|------|
 | `ElMenu` / `ElMenuItem` / `ElSubMenu` | `TsMenu` / `TsMenuItem` / `TsSubMenu` | — |
 | `ElTabs` / `ElTabPane` | `TsTabs` / `TsTabPane` | — |
@@ -179,7 +179,7 @@ v1.0 起，下列对外契约视为稳定，受 SemVer 保护：
 
 #### Feedback（9）
 
-| Element Plus | TSElement | 备注 |
+| Element Plus | ts-element | 备注 |
 |--------------|-----------|------|
 | `ElDialog` | `TsDialog` | — |
 | `ElDrawer` | `TsDrawer` | — |
@@ -193,7 +193,7 @@ v1.0 起，下列对外契约视为稳定，受 SemVer 保护：
 
 #### Others（8）
 
-| Element Plus | TSElement | 备注 |
+| Element Plus | ts-element | 备注 |
 |--------------|-----------|------|
 | `ElConfigProvider` | `TsConfigProvider` | 提供 `locale` / `size` / `zIndex` / `namespace` |
 | `ElBorder` | `TsBorder` | `experimental` |
@@ -206,7 +206,7 @@ v1.0 起，下列对外契约视为稳定，受 SemVer 保护：
 
 #### 指令（1）
 
-| Element Plus | TSElement | 备注 |
+| Element Plus | ts-element | 备注 |
 |--------------|-----------|------|
 | `v-loading`（`ElLoading`） | `v-loading`（`vLoading`） | 仅提供指令形态，无 `ElLoading.service()`；如需服务式可改用 `v-loading` 绑定布尔值 |
 
@@ -214,7 +214,7 @@ v1.0 起，下列对外契约视为稳定，受 SemVer 保护：
 
 ### 3.3 样式引入差异
 
-| Element Plus | TSElement |
+| Element Plus | ts-element |
 |--------------|-----------|
 | `import 'element-plus/dist/index.css'` | `import 'ts-element/theme-chalk/style.css'` |
 | `import 'element-plus/theme-chalk/el-button.css'` | `import 'ts-element/theme-chalk/components/button.css'` |
@@ -248,7 +248,7 @@ v1.0 起，下列对外契约视为稳定，受 SemVer 保护：
 
 #### 1）`v-loading` 指令
 
-EP 中 `ElLoading` 既是指令又是服务，TSElement **只提供指令**：
+EP 中 `ElLoading` 既是指令又是服务，ts-element **只提供指令**：
 
 ```vue
 <div v-loading="loading">内容</div>
@@ -277,7 +277,7 @@ app.directive('loading', vLoading)
 
 #### 3）locale 设置方式
 
-EP 通过 `app.use(ElementPlus, { locale: zhCn })` 注入；TSElement 的 `install()` **不接收 locale 参数**，需单独调用：
+EP 通过 `app.use(ElementPlus, { locale: zhCn })` 注入；ts-element 的 `install()` **不接收 locale 参数**，需单独调用：
 
 ```ts
 import TSElement, { installI18n, setLocale } from 'ts-element'

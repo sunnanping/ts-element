@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
-  title: 'TSElement',
+  title: 'ts-element',
   description: 'TypeScript-first Element Plus compatible Vue 3 component library',
   lang: 'en-US',
   lastUpdated: true,
@@ -18,7 +18,7 @@ export default defineConfig({
           { text: 'Guide', link: '/guide/introduction' },
           { text: 'Components', link: '/components/button' },
           { text: 'API', link: '/api/index' },
-          { text: 'GitHub', link: 'https://github.com/your-org/ts-element' },
+          { text: 'GitHub', link: 'https://github.com/sunnanping/ts-element' },
         ],
         sidebar: {
           '/guide/': [
@@ -157,7 +157,7 @@ export default defineConfig({
           { text: '指南', link: '/zh/guide/introduction' },
           { text: '组件', link: '/zh/components/button' },
           { text: 'API', link: '/zh/api/index' },
-          { text: 'GitHub', link: 'https://github.com/your-org/ts-element' },
+          { text: 'GitHub', link: 'https://github.com/sunnanping/ts-element' },
         ],
         sidebar: {
           '/zh/guide/': [
@@ -291,9 +291,9 @@ export default defineConfig({
 
   themeConfig: {
     logo: '/logo.svg',
-    socialLinks: [{ icon: 'github', link: 'https://github.com/your-org/ts-element' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/sunnanping/ts-element' }],
     search: { provider: 'local' },
-    footer: { message: 'Released under the MIT License.', copyright: 'Copyright © TSElement Team' },
+    footer: { message: 'Released under the MIT License.', copyright: 'Copyright © ts-element Team' },
   },
   head: [
     ['script', { type: 'module', src: '/playground.mjs' }],

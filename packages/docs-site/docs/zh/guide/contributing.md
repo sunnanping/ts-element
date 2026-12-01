@@ -5,7 +5,7 @@ order: 6
 
 # 贡献指南
 
-Thanks for considering a contribution to TSElement! This guide walks you through the development environment, repository layout, and the step-by-step process for adding or modifying a component.
+Thanks for considering a contribution to ts-element! This guide walks you through the development environment, repository layout, and the step-by-step process for adding or modifying a component.
 
 ## Development Environment
 
@@ -21,7 +21,7 @@ Thanks for considering a contribution to TSElement! This guide walks you through
 ### One-Time Setup
 
 ```bash
-git clone https://github.com/your-org/ts-element.git
+git clone https://github.com/sunnanping/ts-element.git
 cd ts-element
 npm install          # or: pnpm install
 ```

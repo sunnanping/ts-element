@@ -5,15 +5,15 @@ order: 1
 
 # 简介
 
-## What is TSElement?
+## What is ts-element?
 
-**TSElement** is a TypeScript-first Vue 3 component library that is API-compatible with [Element Plus](https://element-plus.org/). It re-implements the Element Plus component set from scratch with a drastically smaller footprint and a strictly typed developer experience.
+**ts-element** is a TypeScript-first Vue 3 component library that is API-compatible with [Element Plus](https://element-plus.org/). It re-implements the Element Plus component set from scratch with a drastically smaller footprint and a strictly typed developer experience.
 
-In practical terms: TSElement is what Element Plus would look like if it were built today with zero runtime dependencies and a fanatical focus on bundle size.
+In practical terms: ts-element is what Element Plus would look like if it were built today with zero runtime dependencies and a fanatical focus on bundle size.
 
 ### Relationship to Element Plus
 
-| Aspect | Element Plus | TSElement |
+| Aspect | Element Plus | ts-element |
 |---|---|---|
 | TypeScript | Auto-generated from JSDoc | Hand-written strict types |
 | Runtime deps | 15+ (async-validator, dayjs, lodash, popperjs, ...) | **0** (Vue 3 only) |
@@ -22,7 +22,7 @@ In practical terms: TSElement is what Element Plus would look like if it were bu
 | Vue version | 3.3+ | **3.4+** |
 | License | MIT | MIT |
 
-TSElement is **not** a fork. It is a clean-room re-implementation that respects the public Element Plus component API so that developers can migrate their projects with minimal code changes.
+ts-element is **not** a fork. It is a clean-room re-implementation that respects the public Element Plus component API so that developers can migrate their projects with minimal code changes.
 
 ## Key Numbers
 
@@ -37,7 +37,7 @@ TSElement is **not** a fork. It is a clean-room re-implementation that respects 
 
 ## Self-Built Modules
 
-Instead of bundling heavy third-party libraries, TSElement ships with six lightweight, purpose-built utility modules that cover the needs of all components:
+Instead of bundling heavy third-party libraries, ts-element ships with six lightweight, purpose-built utility modules that cover the needs of all components:
 
 | Module | Path | Replaces | Description |
 |---|---|---|---|

@@ -1,4 +1,4 @@
-# TSElement 一体化组件库 · 业务需求文档（BRD v0.1）
+# ts-element 一体化组件库 · 业务需求文档（BRD v0.1）
 
 > **变更历史**
 
@@ -31,7 +31,7 @@
 | 术语 | 定义 |
 |------|------|
 | EP | Element Plus，基于 Vue 3 的开源 UI 组件库 |
-| TSElement | 本项目，TS 重构 + 依赖收敛的一体化组件库品牌名 |
+| ts-element | 本项目，TS 重构 + 依赖收敛的一体化组件库品牌名 |
 | 技术栈收敛 | 尽可能用 TS 自研/原生能力替代第三方运行时依赖 |
 | SFC | Single File Component，Vue 单文件组件 |
 | Composition API | Vue 3 组合式 API |
@@ -115,7 +115,7 @@ Element Plus 虽然功能完备，但运行时依赖了 @floating-ui/dom、dayjs
 
 | 编号 | 角色 | 触发点 | 主路径 | 结束标志 | 涉及能力域 |
 |------|------|--------|--------|---------|-----------|
-| S1 | U1 | 启动新项目 | 安装 TSElement → 引入主题 → 用组件搭建页面 | 首屏渲染正常 | A/C/D |
+| S1 | U1 | 启动新项目 | 安装 ts-element → 引入主题 → 用组件搭建页面 | 首屏渲染正常 | A/C/D |
 | S2 | U2 | 依赖治理审计 | 统计运行时依赖 → 对比收敛策略 → 确认升级 | 依赖数 ≤ 3 | B |
 | S3 | U3 | 学习组件用法 | 打开文档站 → 浏览示例 → 复制代码 | 本地跑通示例 | E |
 | S4 | U1 | EP 项目迁移 | 改包名 import → 跑通测试 → 对比视觉 | 无 breaking change | F |
@@ -184,7 +184,7 @@ Element Plus 虽然功能完备，但运行时依赖了 @floating-ui/dom、dayjs
 
 ```mermaid
 flowchart LR
-    subgraph TSElement Core
+    subgraph ts-element Core
         U[utils 自研工具库] --> C[components 组件实现]
         L[locale 国际化] --> C
         T[theme-chalk 主题] --> C

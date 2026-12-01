@@ -1,4 +1,4 @@
-# TSElement 系统性盘点报告 · v0.2
+# ts-element 系统性盘点报告 · v0.2
 
 > 盘点日期：2026-12-01
 > 盘点范围：8 大系统维度 × 81 组件
@@ -135,7 +135,7 @@
 | **API 自动生成** | ✅ scripts/parse-api.mjs + gen-docs.mjs |
 | 版本切换 | ❌ 无 |
 | 搜索 | ✅ local search provider |
-| 暗黑模式 | ✅ VitePress 内置 + TSElement CSS 变量 |
+| 暗黑模式 | ✅ VitePress 内置 + ts-element CSS 变量 |
 
 **补齐建议**：加中文 docs（`docs/zh/`）+ 真实 VitePress :::demo Vue SFC 渲染 + 版本菜单
 

@@ -5,7 +5,7 @@ order: 5
 
 # Dark Mode
 
-TSElement ships with a production-ready dark theme out of the box. It uses CSS variables under the hood, so switching between light and dark is as simple as toggling a class on the root element.
+ts-element ships with a production-ready dark theme out of the box. It uses CSS variables under the hood, so switching between light and dark is as simple as toggling a class on the root element.
 
 ## Quick Toggle
 
@@ -66,7 +66,7 @@ if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dar
 
 ## Customizing the Dark Palette
 
-Override specific CSS variables after TSElement loads. The dark-variant variables usually share the same name as the light ones — just reassign them inside `html.dark`:
+Override specific CSS variables after ts-element loads. The dark-variant variables usually share the same name as the light ones — just reassign them inside `html.dark`:
 
 ```css
 html.dark {
@@ -81,4 +81,4 @@ For a full list of overrideable variables, inspect the generated stylesheet at `
 
 ## Tailwind / UnoCSS Users
 
-If your app already uses Tailwind or UnoCSS with `darkMode: 'class'`, TSElement's `html.dark` toggle integrates seamlessly — the selector is identical.
+If your app already uses Tailwind or UnoCSS with `darkMode: 'class'`, ts-element's `html.dark` toggle integrates seamlessly — the selector is identical.

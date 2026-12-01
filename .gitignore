@@ -43,3 +43,9 @@ docs/.vitepress/cache/
 
 # test output
 vitest-out.txt
+*.out
+
+# Playwright
+playwright-report/
+test-results/
+blob-report/

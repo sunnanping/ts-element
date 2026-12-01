@@ -34,7 +34,7 @@ yarn add ts-element
 
 ## 对等依赖
 
-TSElement has a single peer dependency — **Vue 3**.  **zero** runtime dependencies.
+ts-element has a single peer dependency — **Vue 3**.  **zero** runtime dependencies.
 
 ```jsonc
 // Your project's package.json (should already have)
@@ -47,7 +47,7 @@ TSElement has a single peer dependency — **Vue 3**.  **zero** runtime dependen
 
 ## 导入样式
 
-TSElement ships with a CSS-variable-based stylesheet compiled from SCSS. Import it once at the entry of your application:
+ts-element ships with a CSS-variable-based stylesheet compiled from SCSS. Import it once at the entry of your application:
 
 ```ts
 import 'ts-element/theme-chalk/style.css'
@@ -65,7 +65,7 @@ Or import the SCSS source directly if your build pipeline supports it:
 
 ```vue
 <template>
-  <TsButton type="primary">Hello TSElement</TsButton>
+  <TsButton type="primary">Hello ts-element</TsButton>
 </template>
 
 <script setup>
@@ -74,4 +74,4 @@ import 'ts-element/theme-chalk/style.css'
 </script>
 ```
 
-如果看到蓝色的 "你好 TSElement" 按钮，说明一切就绪。前往 [快速开始](/guide/quick-start) for the three usage patterns — global install, auto-import, and on-demand import.
+如果看到蓝色的 "你好 ts-element" 按钮，说明一切就绪。前往 [快速开始](/guide/quick-start) for the three usage patterns — global install, auto-import, and on-demand import.

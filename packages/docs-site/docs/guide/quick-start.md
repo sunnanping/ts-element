@@ -5,7 +5,7 @@ order: 3
 
 # Quick Start
 
-This page covers the three main ways to use TSElement: **global registration**, **on-demand import**, and **function-only imports**.
+This page covers the three main ways to use ts-element: **global registration**, **on-demand import**, and **function-only imports**.
 
 ## Full Import (Global Registration)
 
@@ -55,7 +55,7 @@ You can combine on-demand imports with unplugin auto-import to eliminate the imp
 
 ## Function-First API
 
-Several TSElement components are primarily called as **functions** rather than rendered in templates. They return an API object you can `await` or call `.close()` on.
+Several ts-element components are primarily called as **functions** rather than rendered in templates. They return an API object you can `await` or call `.close()` on.
 
 ### Message
 
@@ -114,7 +114,7 @@ TsTour({
 
 ## Theme CSS
 
-TSElement uses **CSS custom properties** (CSS variables) for theming. Import the default theme once:
+ts-element uses **CSS custom properties** (CSS variables) for theming. Import the default theme once:
 
 ```ts
 import 'ts-element/theme-chalk/style.css'

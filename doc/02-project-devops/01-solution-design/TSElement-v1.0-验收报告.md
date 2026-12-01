@@ -1,4 +1,4 @@
-# TSElement v1.0 验收报告
+# ts-element v1.0 验收报告
 
 > 验收版本：`ts-element@1.0.0`
 > 验收日期：2026-12-01
