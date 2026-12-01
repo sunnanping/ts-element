@@ -30,21 +30,13 @@ app.use(TSElement)
 
 ## Basic Usage
 
-:::demo
-```vue
-<template>
+<DemoBlock name="Button" source="<TsButton type='primary'>Primary</TsButton>">
   <TsButton>Default</TsButton>
   <TsButton type="primary">Primary</TsButton>
   <TsButton type="success">Success</TsButton>
   <TsButton type="warning">Warning</TsButton>
   <TsButton type="danger">Danger</TsButton>
-</template>
-
-<script setup>
-import { TsButton } from 'ts-element'
-</script>
-```
-:::
+</DemoBlock>
 
 ## Props
 

@@ -18,7 +18,7 @@ import type {
   Carousel, CarouselItem, Backtop, Calendar, Upload, Alert, Popconfirm,
   Popover, Menu, MenuItem, SubMenu, Watermark, Affix, Anchor, AnchorLink,
   Segmented, DateTimePicker, TimeSelect, Statistic, PageHeader, SelectV2,
-  TreeV2, TableV2, InputTag, Tour, Splitter, SplitterPane, SplitterBar,
+  TreeV2, TableV2, InputTag, Tour, Splitter, SplitterPane, SplitterBar, Card,
   Typography, Text, Title, Paragraph, Border, Color, ColorPickerPanel,
   DatePickerPanel, InfiniteScroll, ResizeObserver,
 } from './index'
@@ -44,6 +44,7 @@ declare module 'vue' {
     TsPagination: typeof Pagination
     TsDialog: typeof Dialog
     TsTooltip: typeof Tooltip
+    TsCard: typeof Card
     TsContainer: typeof Container
     TsHeader: typeof Header
     TsAside: typeof Aside

@@ -30,19 +30,13 @@ app.use(TSElement)
 
 ## Basic Usage
 
-:::demo
-```vue
-<template>
-  <TsTag></TsTag>
-</template>
-
-<script setup>
-import { TsTag } from 'ts-element'
-
-// 标签 — replace with real props for your use case
-</script>
-```
-:::
+<DemoBlock name="Tag" source="<TsTag type='success'>Success</TsTag>">
+  <TsTag>Default</TsTag>
+  <TsTag type="success">Success</TsTag>
+  <TsTag type="warning">Warning</TsTag>
+  <TsTag type="danger">Danger</TsTag>
+  <TsTag type="info">Info</TsTag>
+</DemoBlock>
 
 ## Props
 

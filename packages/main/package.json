@@ -14,6 +14,11 @@
     "./resolver": {
       "import": "./src/resolver.ts",
       "types": "./src/resolver.ts"
+    },
+    "./nuxt": {
+      "import": "./nuxt.ts",
+      "require": "./nuxt.ts",
+      "types": "./nuxt.ts"
     }
   },
   "sideEffects": ["**/*.css", "**/*.scss"],
@@ -41,6 +46,7 @@
     "vite": "^5.1.0",
     "vite-plugin-dts": "^3.7.0",
     "@vitejs/plugin-vue": "^5.0.0",
+    "@nuxt/kit": "^3.21.11",
     "vue": "^3.4.0",
     "unplugin-vue-components": "*"
   }

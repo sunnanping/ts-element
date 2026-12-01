@@ -9,24 +9,36 @@
   align-items: center;
   position: relative;
 
-  &__line {
+  // 线性进度条
+  &-bar {
+    flex: 1;
     width: 100%;
-    height: 14px;
+    height: 6px;
     background-color: var(--ts-fill-color);
     border-radius: 100px;
     overflow: hidden;
     position: relative;
   }
 
-  &__bar {
+  &-bar__inner {
     height: 100%;
     background-color: var(--ts-color-primary);
     border-radius: 100px;
     transition: width 0.3s;
     position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
   }
 
-  &__text {
+  &-bar__innerText {
+    font-size: $font-size-extra-small;
+    color: #fff;
+    margin: 0 5px;
+    white-space: nowrap;
+  }
+
+  &-text {
     margin-left: 10px;
     font-size: $font-size-small;
     color: var(--ts-text-color-regular);
@@ -35,7 +47,7 @@
   }
 
   // 圆形
-  &__circle {
+  &-circle {
     transform: rotate(-90deg);
 
     circle {
@@ -43,14 +55,14 @@
       stroke-width: 6;
     }
 
-    .ts-progress__track { stroke: var(--ts-fill-color); }
-    .ts-progress__path {
+    .ts-progress-circle__track { stroke: var(--ts-fill-color); }
+    .ts-progress-circle__path {
       stroke: var(--ts-color-primary);
       transition: stroke-dashoffset 0.3s;
     }
   }
 
-  &__circle-text {
+  &-circle__text {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -62,16 +74,16 @@
 
   // 仪表盘
   &--dashboard {
-    .ts-progress__circle { transform: rotate(135deg); }
+    .ts-progress-circle { transform: rotate(135deg); }
   }
 
   // 状态色
-  &--success .ts-progress__bar { background-color: var(--ts-color-success); }
-  &--success .ts-progress__path { stroke: var(--ts-color-success); }
+  &--success .ts-progress-bar__inner { background-color: var(--ts-color-success); }
+  &--success .ts-progress-circle__path { stroke: var(--ts-color-success); }
 
-  &--warning .ts-progress__bar { background-color: var(--ts-color-warning); }
-  &--warning .ts-progress__path { stroke: var(--ts-color-warning); }
+  &--warning .ts-progress-bar__inner { background-color: var(--ts-color-warning); }
+  &--warning .ts-progress-circle__path { stroke: var(--ts-color-warning); }
 
-  &--exception .ts-progress__bar { background-color: var(--ts-color-danger); }
-  &--exception .ts-progress__path { stroke: var(--ts-color-danger); }
+  &--exception .ts-progress-bar__inner { background-color: var(--ts-color-danger); }
+  &--exception .ts-progress-circle__path { stroke: var(--ts-color-danger); }
 }

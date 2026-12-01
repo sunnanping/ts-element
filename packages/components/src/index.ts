@@ -50,6 +50,11 @@ import { TreeSelect } from './tree-select'
 export { TreeSelect } from './tree-select'
 export type { TreeSelectProps, TreeSelectEmits, TreeSelectNodeData, TreeSelectPropsConfig } from './tree-select'
 
+// 卡片
+import { Card } from './card'
+export { Card } from './card'
+export type { CardProps, CardShadow } from './card'
+
 // 数据组件
 import { Table } from './table'
 export { Table } from './table'
@@ -429,6 +434,9 @@ export function install(app: App) {
   // 反馈组件
   app.component('TsDialog', Dialog)
   app.component('TsTooltip', Tooltip)
+
+  // 卡片
+  app.component('TsCard', Card)
 
   // 布局组件
   app.component('TsContainer', Container)

@@ -30,19 +30,11 @@ app.use(TSElement)
 
 ## Basic Usage
 
-:::demo
-```vue
-<template>
-  <TsProgress></TsProgress>
-</template>
-
-<script setup>
-import { TsProgress } from 'ts-element'
-
-// 进度条 — replace with real props for your use case
-</script>
-```
-:::
+<DemoBlock name="Progress" source="<TsProgress :percentage='60' />">
+  <TsProgress :percentage="60" />
+  <TsProgress :percentage="80" status="success" />
+  <TsProgress :percentage="40" type="circle" />
+</DemoBlock>
 
 ## Props
 

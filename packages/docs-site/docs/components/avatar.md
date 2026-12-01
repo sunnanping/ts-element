@@ -30,19 +30,11 @@ app.use(TSElement)
 
 ## Basic Usage
 
-:::demo
-```vue
-<template>
-  <TsAvatar></TsAvatar>
-</template>
-
-<script setup>
-import { TsAvatar } from 'ts-element'
-
-// 头像 — replace with real props for your use case
-</script>
-```
-:::
+<DemoBlock name="Avatar" source="<TsAvatar>TS</TsAvatar>">
+  <TsAvatar size="large">TS</TsAvatar>
+  <TsAvatar shape="square">TS</TsAvatar>
+  <TsAvatar size="small">A</TsAvatar>
+</DemoBlock>
 
 ## Props
 

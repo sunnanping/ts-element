@@ -4,27 +4,25 @@
 @use 'common/var.scss' as *;
 
 .ts-switch {
+  position: relative;
   display: inline-flex;
   align-items: center;
+  width: 40px;
+  height: 20px;
+  background-color: var(--ts-border-color);
+  border-radius: 10px;
+  cursor: pointer;
   vertical-align: middle;
-
-  &__wrapper {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    width: 40px;
-    height: 20px;
-    padding: 0;
-    background-color: var(--ts-border-color);
-    border-radius: 10px;
-    cursor: pointer;
-    transition: background-color 0.2s;
-  }
+  transition: background-color 0.2s;
+  flex-shrink: 0;
 
   &__action {
     position: absolute;
     top: 2px;
     left: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     width: 16px;
     height: 16px;
     background-color: #fff;
@@ -33,18 +31,27 @@
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
   }
 
-  &__input { position: absolute; opacity: 0; width: 0; height: 0; }
+  &__label {
+    font-size: $font-size-extra-small;
+    color: var(--ts-text-color-regular);
+    white-space: nowrap;
+    pointer-events: none;
+  }
 
   &--checked {
-    .ts-switch__wrapper { background-color: var(--ts-color-primary); }
+    background-color: var(--ts-color-primary);
+
     .ts-switch__action { transform: translateX(20px); }
   }
 
   &--disabled {
-    .ts-switch__wrapper {
-      background-color: var(--ts-fill-color);
-      cursor: not-allowed;
-    }
+    background-color: var(--ts-fill-color);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &--loading {
+    cursor: wait;
   }
 
   &--active-text,

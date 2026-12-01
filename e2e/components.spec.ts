@@ -115,3 +115,92 @@ test('Alert render', async ({ page }) => {
   await expect(alert).toBeVisible()
   await expect(alert.locator('.ts-alert__title')).toBeVisible()
 })
+
+test('Switch toggle', async ({ page }) => {
+  await page.goto('/')
+  const switchEl = page.locator('.ts-switch').first()
+  await switchEl.scrollIntoViewIfNeeded()
+  await expect(switchEl).toBeVisible()
+  await switchEl.click()
+  await expect(switchEl).toHaveClass(/ts-switch--checked/)
+})
+
+test('Checkbox click', async ({ page }) => {
+  await page.goto('/')
+  const checkbox = page.locator('.ts-checkbox').nth(1)
+  await checkbox.scrollIntoViewIfNeeded()
+  await expect(checkbox).toBeVisible()
+  await checkbox.click()
+  await expect(checkbox).toHaveClass(/ts-checkbox--checked/)
+})
+
+test('Progress visible', async ({ page }) => {
+  await page.goto('/')
+  const progress = page.locator('.ts-progress').first()
+  await progress.scrollIntoViewIfNeeded()
+  await expect(progress).toBeVisible()
+  await expect(progress.locator('.ts-progress-bar')).toBeVisible()
+  await expect(progress.locator('.ts-progress-bar__inner')).toBeVisible()
+})
+
+test('Card render', async ({ page }) => {
+  await page.goto('/')
+  const card = page.locator('.ts-card').first()
+  await card.scrollIntoViewIfNeeded()
+  await expect(card).toBeVisible()
+  await expect(card.locator('.ts-card__body')).toContainText('Card body content')
+})
+
+test('InputNumber increase', async ({ page }) => {
+  await page.goto('/')
+  const inputNumber = page.locator('.ts-input-number').first()
+  await inputNumber.scrollIntoViewIfNeeded()
+  await expect(inputNumber).toBeVisible()
+  await inputNumber.locator('.ts-input-number__increase').click()
+  await expect(inputNumber.locator('.ts-input-number__input')).toHaveValue('2')
+})
+
+test('Collapse expand', async ({ page }) => {
+  await page.goto('/')
+  const item = page.locator('.ts-collapse-item').first()
+  await item.scrollIntoViewIfNeeded()
+  const header = item.locator('.ts-collapse-item__header')
+  await expect(header).toBeVisible()
+  await header.click()
+  await expect(item).toHaveClass(/ts-collapse-item--active/)
+})
+
+test('Breadcrumb renders items and separator', async ({ page }) => {
+  await page.goto('/')
+  const breadcrumb = page.locator('.ts-breadcrumb').first()
+  await breadcrumb.scrollIntoViewIfNeeded()
+  await expect(breadcrumb).toBeVisible()
+  await expect(breadcrumb.locator('.ts-breadcrumb__item')).toHaveCount(3)
+  await expect(breadcrumb.locator('.ts-breadcrumb__separator').first()).toBeVisible()
+})
+
+test('Statistic render value', async ({ page }) => {
+  await page.goto('/')
+  const statistic = page.locator('.ts-statistic').first()
+  await statistic.scrollIntoViewIfNeeded()
+  await expect(statistic).toBeVisible()
+  await expect(statistic.locator('.ts-statistic__content')).toHaveText('1,234')
+})
+
+test('Link render', async ({ page }) => {
+  await page.goto('/')
+  const link = page.locator('.ts-link').first()
+  await link.scrollIntoViewIfNeeded()
+  await expect(link).toBeVisible()
+  await expect(link).toContainText('Link Text')
+})
+
+test('Segmented switch selection', async ({ page }) => {
+  await page.goto('/')
+  const segmented = page.locator('.ts-segmented').first()
+  await segmented.scrollIntoViewIfNeeded()
+  await expect(segmented).toBeVisible()
+  const itemB = segmented.locator('.ts-segmented__item').filter({ hasText: 'B' }).first()
+  await itemB.click()
+  await expect(itemB).toHaveClass(/ts-segmented__item--active/)
+})

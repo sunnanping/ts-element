@@ -30,7 +30,8 @@
     import {
       Button, Input, Dialog, Table, Select, Badge, Rate, Checkbox, CheckboxGroup,
       Radio, RadioGroup, Pagination, Tabs, TabPane, Tag, Progress, Avatar,
-      Tooltip, Alert, Divider,
+      Tooltip, Alert, Divider, Switch, Card, InputNumber, Collapse, CollapseItem,
+      Breadcrumb, BreadcrumbItem, Statistic, Link, Segmented,
     } from '@ts-element/components'
 
     const app = createApp({
@@ -42,6 +43,16 @@
         const radioVal = ref('r1')
         const currentPage = ref(1)
         const selectVal = ref(undefined)
+        const inputNumberVal = ref(1)
+        const collapseActive = ref([])
+        const segmentedVal = ref('a')
+
+        const toggleCheckbox = (label, checked) => {
+          const set = new Set(checkboxVal.value)
+          if (checked) set.add(label)
+          else set.delete(label)
+          checkboxVal.value = [...set]
+        }
 
         const tableData = [
           { name: 'Alice', age: 28, role: 'Engineer' },
@@ -192,6 +203,92 @@
               h(Alert, { title: 'Warning Alert', type: 'warning', closable: false }),
               h(Alert, { title: 'Danger Alert', type: 'danger', closable: false }),
             ]),
+          ]),
+          // 16. Switch
+          h('div', { class: 'ts-section', style: 'min-height: 60px' }, [
+            h('h3', 'Switch'),
+            h(Switch, {
+              modelValue: switchVal.value,
+              'onUpdate:modelValue': v => switchVal.value = v,
+            }),
+          ]),
+          // 17. Checkbox
+          h('div', { class: 'ts-section', style: 'min-height: 60px' }, [
+            h('h3', 'Checkbox'),
+            h(CheckboxGroup, null, () => [
+              h(Checkbox, {
+                label: 'cb1',
+                modelValue: checkboxVal.value.includes('cb1'),
+                'onUpdate:modelValue': v => toggleCheckbox('cb1', v),
+              }, () => 'Checkbox 1'),
+              h(Checkbox, {
+                label: 'cb2',
+                modelValue: checkboxVal.value.includes('cb2'),
+                'onUpdate:modelValue': v => toggleCheckbox('cb2', v),
+              }, () => 'Checkbox 2'),
+            ]),
+          ]),
+          // 18. Progress
+          h('div', { class: 'ts-section', style: 'min-height: 60px' }, [
+            h('h3', 'Progress'),
+            h(Progress, { percentage: 40 }),
+          ]),
+          // 19. Card
+          h('div', { class: 'ts-section', style: 'min-height: 60px' }, [
+            h('h3', 'Card'),
+            h(Card, { header: 'Card Title' }, () => 'Card body content'),
+          ]),
+          // 20. InputNumber
+          h('div', { class: 'ts-section', style: 'min-height: 60px' }, [
+            h('h3', 'InputNumber'),
+            h(InputNumber, {
+              modelValue: inputNumberVal.value,
+              'onUpdate:modelValue': v => inputNumberVal.value = v,
+              min: 0,
+              max: 10,
+            }),
+          ]),
+          // 21. Collapse
+          h('div', { class: 'ts-section', style: 'min-height: 60px' }, [
+            h('h3', 'Collapse'),
+            h(Collapse, {
+              modelValue: collapseActive.value,
+              'onUpdate:modelValue': v => collapseActive.value = v,
+            }, () => [
+              h(CollapseItem, { name: '1', title: 'Section 1' }, () => 'Collapse content 1'),
+              h(CollapseItem, { name: '2', title: 'Section 2' }, () => 'Collapse content 2'),
+            ]),
+          ]),
+          // 22. Breadcrumb
+          h('div', { class: 'ts-section', style: 'min-height: 60px' }, [
+            h('h3', 'Breadcrumb'),
+            h(Breadcrumb, null, () => [
+              h(BreadcrumbItem, null, () => 'Home'),
+              h(BreadcrumbItem, null, () => 'List'),
+              h(BreadcrumbItem, null, () => 'Detail'),
+            ]),
+          ]),
+          // 23. Statistic
+          h('div', { class: 'ts-section', style: 'min-height: 60px' }, [
+            h('h3', 'Statistic'),
+            h(Statistic, { title: 'Users', value: 1234 }),
+          ]),
+          // 24. Link
+          h('div', { class: 'ts-section', style: 'min-height: 60px' }, [
+            h('h3', 'Link'),
+            h(Link, { href: '#', type: 'primary' }, () => 'Link Text'),
+          ]),
+          // 25. Segmented
+          h('div', { class: 'ts-section', style: 'min-height: 60px' }, [
+            h('h3', 'Segmented'),
+            h(Segmented, {
+              modelValue: segmentedVal.value,
+              'onUpdate:modelValue': v => segmentedVal.value = v,
+              options: [
+                { label: 'A', value: 'a' },
+                { label: 'B', value: 'b' },
+              ],
+            }),
           ]),
         ])
       },
