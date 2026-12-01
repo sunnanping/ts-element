@@ -93,6 +93,19 @@ import { message, confirm } from 'ts-element'
 </template>
 ```
 
+### 按需引入样式
+
+全量样式约 62 KB；只用一个组件时可只引它的样式（每个组件一个 CSS 文件，内置 `:root` 变量）：
+
+```ts
+// 全量
+import 'ts-element/theme-chalk'
+
+// 按需（button.css 约 7 KB）
+import 'ts-element/theme-chalk/components/button.css'
+import 'ts-element/theme-chalk/components/input.css'
+```
+
 ### unplugin-vue-components 自动导入
 
 不想写 import？配合 `unplugin-vue-components`，在 template 里写 `<TsButton>` 会自动按需导入：

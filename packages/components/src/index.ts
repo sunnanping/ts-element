@@ -55,6 +55,11 @@ import { Card } from './card'
 export { Card } from './card'
 export type { CardProps, CardShadow } from './card'
 
+// 图片
+import { Image } from './image'
+export { Image } from './image'
+export type { ImageProps, ImageFit, ImageEmits } from './image'
+
 // 数据组件
 import { Table } from './table'
 export { Table } from './table'
@@ -437,6 +442,9 @@ export function install(app: App) {
 
   // 卡片
   app.component('TsCard', Card)
+
+  // 图片
+  app.component('TsImage', Image)
 
   // 布局组件
   app.component('TsContainer', Container)

@@ -30,19 +30,14 @@ app.use(TSElement)
 
 ## 基础用法
 
-:::demo
-```vue
-<template>
-  <TsImage></TsImage>
-</template>
-
-<script setup>
-import { TsImage } from 'ts-element'
-
-// 图片 — replace with real props for your use case
-</script>
-```
-:::
+<DemoBlock name="Image">
+  <TsImage
+    :src="'https://picsum.photos/seed/tsimage/320/200'"
+    :preview-src-list="['https://picsum.photos/seed/tsimage/1200/750']"
+    fit="cover"
+    style="width: 320px; height: 200px;"
+  />
+</DemoBlock>
 
 ## 属性
 

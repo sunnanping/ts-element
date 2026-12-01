@@ -17,7 +17,15 @@ function pureDefineComponent(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [pureDefineComponent(), vue(), dts({ rollupTypes: true })],
+  plugins: [
+    pureDefineComponent(),
+    vue(),
+    dts({
+      outDir: 'dist',
+      rollupTypes: false, // 多文件 d.ts，构建更快
+      insertTypesEntry: true, // 自动生成入口 index.d.ts
+    }),
+  ],
   resolve: {
     alias: {
       '@ts-element/utils': resolve(__dirname, '../utils/src/index.ts'),

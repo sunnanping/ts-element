@@ -1,0 +1,4 @@
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/project/trae/ui/ts-element[39m
+
+ [32m✓[39m packages/components/__tests__/Menu.test.ts [2m ([22m[2m19 tests[22m[2m)[22m[33m 542[2mms[22m[39m
