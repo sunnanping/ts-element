@@ -30,19 +30,16 @@ app.use(TSElement)
 
 ## 基础用法
 
-:::demo
-```vue
-<template>
-  <TsSegmented></TsSegmented>
-</template>
+<DemoBlock name="Segmented" source="<TsSegmented v-model='segmentedValue' :options='options' />">
+  <TsSegmented v-model="segmentedValue" :options="options" />
+</DemoBlock>
 
 <script setup>
-import { TsSegmented } from 'ts-element'
+import { ref } from 'vue'
 
-// 分段 — replace with real props for your use case
+const options = ['日', '周', '月']
+const segmentedValue = ref('日')
 </script>
-```
-:::
 
 ## 属性
 

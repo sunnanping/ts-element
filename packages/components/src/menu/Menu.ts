@@ -1,5 +1,5 @@
 import type { App, PropType, ExtractPropTypes, InjectionKey, CSSProperties } from 'vue'
-import { defineComponent, h, ref, computed, inject, provide, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { defineComponent, h, ref, reactive, computed, inject, provide, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { computePosition } from '@ts-element/utils'
 
 export type MenuMode = 'horizontal' | 'vertical'
@@ -13,6 +13,7 @@ export interface RegisteredMenuItem {
 export interface MenuContext {
   activeIndex: string | number
   setActive: (index: string | number) => void
+  handleSelect: (index: string | number, indexPath: (string | number)[]) => void
   openedMenus: (string | number)[]
   openMenu: (index: string | number) => void
   closeMenu: (index: string | number) => void
@@ -125,6 +126,14 @@ export const Menu = defineComponent({
       activeIndex.value = index
     }
 
+    /**
+     * MenuItem 点击后由子组件调用：更新激活项并向上抛出 select
+     */
+    const handleSelect = (index: string | number, indexPath: (string | number)[]) => {
+      setActive(index)
+      emit('select', index, indexPath)
+    }
+
     const openMenu = (index: string | number) => {
       if (props.uniqueOpened) {
         openedMenus.value = [index]
@@ -158,9 +167,10 @@ export const Menu = defineComponent({
       }
     }
 
-    const context: MenuContext = {
+    const context: MenuContext = reactive({
       activeIndex: activeIndex.value,
       setActive,
+      handleSelect,
       openedMenus: openedMenus.value,
       openMenu,
       closeMenu,
@@ -177,7 +187,7 @@ export const Menu = defineComponent({
       unregisterItem,
       focusItem,
       items: registeredItems.value,
-    }
+    })
 
     provide(menuContextKey, context)
 
@@ -383,13 +393,13 @@ export const MenuItem = defineComponent({
 
     const handleClick = (e: MouseEvent) => {
       if (props.disabled) return
-      menu?.setActive(props.index)
       const path: (string | number)[] = [props.index]
       if (subMenuCtx?.parentIndex) path.unshift(subMenuCtx.parentIndex)
-      // 触发 select 事件（通过父级 emit）
+      // 通知 Menu：更新 activeIndex 并向上 emit select
+      menu?.handleSelect(props.index, path)
+      // 兼容 DOM 层监听：派发自定义事件冒泡到 .ts-menu
       const menuUl = (e.currentTarget as HTMLElement).closest('.ts-menu') as HTMLElement | null
       if (menuUl) {
-        // 通过自定义事件冒泡
         const ev = new CustomEvent('ts-menu-select', { bubbles: true, detail: { index: props.index, path } })
         menuUl.dispatchEvent(ev)
       }

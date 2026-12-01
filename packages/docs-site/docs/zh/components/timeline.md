@@ -30,19 +30,13 @@ app.use(TSElement)
 
 ## 基础用法
 
-:::demo
-```vue
-<template>
-  <TsTimeline></TsTimeline>
-</template>
-
-<script setup>
-import { TsTimeline } from 'ts-element'
-
-// 时间线 — replace with real props for your use case
-</script>
-```
-:::
+<DemoBlock name="Timeline" source="<TsTimeline><TsTimelineItem timestamp='2024-01-01'>创建账户</TsTimelineItem></TsTimeline>">
+  <TsTimeline>
+    <TsTimelineItem timestamp="2024-01-01" type="primary">创建账户</TsTimelineItem>
+    <TsTimelineItem timestamp="2024-02-14" type="success">完善资料</TsTimelineItem>
+    <TsTimelineItem timestamp="2024-03-08" type="warning">完成首笔订单</TsTimelineItem>
+  </TsTimeline>
+</DemoBlock>
 
 ## 属性
 

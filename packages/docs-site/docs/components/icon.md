@@ -30,19 +30,11 @@ app.use(TSElement)
 
 ## Basic Usage
 
-:::demo
-```vue
-<template>
-  <TsIcon></TsIcon>
-</template>
-
-<script setup>
-import { TsIcon } from 'ts-element'
-
-// 图标 — replace with real props for your use case
-</script>
-```
-:::
+<DemoBlock name="Icon" source="<TsIcon name='check' />">
+  <TsIcon name="check" :size="24" color="#67c23a" style="margin-right: 12px" />
+  <TsIcon name="close" :size="24" color="#f56c6c" style="margin-right: 12px" />
+  <TsIcon name="search" :size="24" color="#409eff" />
+</DemoBlock>
 
 ## Props
 

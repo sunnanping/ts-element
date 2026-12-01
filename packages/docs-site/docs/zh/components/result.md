@@ -30,19 +30,9 @@ app.use(TSElement)
 
 ## 基础用法
 
-:::demo
-```vue
-<template>
-  <TsResult></TsResult>
-</template>
-
-<script setup>
-import { TsResult } from 'ts-element'
-
-// 结果 — replace with real props for your use case
-</script>
-```
-:::
+<DemoBlock name="Result" source="<TsResult icon='success' title='成功' />">
+  <TsResult icon="success" title="成功" sub-title="操作已成功完成。" />
+</DemoBlock>
 
 ## 属性
 

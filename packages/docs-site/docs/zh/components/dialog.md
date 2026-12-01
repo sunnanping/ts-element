@@ -30,19 +30,20 @@ app.use(TSElement)
 
 ## 基础用法
 
-:::demo
-```vue
-<template>
-  <TsDialog></TsDialog>
-</template>
+<DemoBlock name="Dialog" source="<TsDialog v-model='dialogVisible' title='提示'><p>对话框内容</p></TsDialog>">
+  <ClientOnly>
+    <TsButton type="primary" @click="dialogVisible = true">打开对话框</TsButton>
+    <TsDialog v-model="dialogVisible" title="提示">
+      <p>这是对话框内容。</p>
+    </TsDialog>
+  </ClientOnly>
+</DemoBlock>
 
 <script setup>
-import { TsDialog } from 'ts-element'
+import { ref } from 'vue'
 
-// 对话框 — replace with real props for your use case
+const dialogVisible = ref(false)
 </script>
-```
-:::
 
 ## 属性
 

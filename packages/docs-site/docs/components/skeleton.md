@@ -30,19 +30,9 @@ app.use(TSElement)
 
 ## Basic Usage
 
-:::demo
-```vue
-<template>
-  <TsSkeleton></TsSkeleton>
-</template>
-
-<script setup>
-import { TsSkeleton } from 'ts-element'
-
-// 骨架屏 — replace with real props for your use case
-</script>
-```
-:::
+<DemoBlock name="Skeleton" source="<TsSkeleton :rows='3' />">
+  <TsSkeleton :rows="3" />
+</DemoBlock>
 
 ## Props
 

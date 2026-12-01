@@ -30,19 +30,15 @@ app.use(TSElement)
 
 ## Basic Usage
 
-:::demo
-```vue
-<template>
-  <TsRate></TsRate>
-</template>
+<DemoBlock name="Rate" source="<TsRate v-model='rateValue' />">
+  <TsRate v-model="rateValue" />
+</DemoBlock>
 
 <script setup>
-import { TsRate } from 'ts-element'
+import { ref } from 'vue'
 
-// 评分 — replace with real props for your use case
+const rateValue = ref(3)
 </script>
-```
-:::
 
 ## Props
 

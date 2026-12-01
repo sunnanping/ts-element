@@ -117,6 +117,25 @@ describe('Menu', () => {
     expect(handler).not.toHaveBeenCalled()
   })
 
+  it('emits select with index and indexPath after clicking a menu item', async () => {
+    const wrapper = makeMenu()
+    await wrapper.findAll('.ts-menu-item')[1].trigger('click')
+    const emitted = wrapper.emitted('select')
+    expect(emitted).toBeTruthy()
+    expect(emitted![0]).toEqual(['about', ['about']])
+    // 点击后 activeIndex 更新，对应项获得 active class
+    expect(wrapper.findAll('.ts-menu-item')[1].classes()).toContain('ts-menu-item--active')
+  })
+
+  it('emits select with parent index in indexPath for submenu child', async () => {
+    const wrapper = makeMenu({ defaultOpeneds: ['sub'] })
+    // items: home / about / disabled / SubMenu / child（子项内联渲染）
+    const child = wrapper.findAll('.ts-menu-item')[3]
+    await child.trigger('click')
+    const emitted = wrapper.emitted('select')
+    expect(emitted![0]).toEqual(['child', ['sub', 'child']])
+  })
+
   it('supports keyboard navigation between items', async () => {
     const wrapper = makeMenu()
     const root = wrapper.find('.ts-menu')

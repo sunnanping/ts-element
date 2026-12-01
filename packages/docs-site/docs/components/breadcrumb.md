@@ -30,19 +30,12 @@ app.use(TSElement)
 
 ## Basic Usage
 
-:::demo
-```vue
-<template>
-  <TsBreadcrumbItem></TsBreadcrumbItem>
-</template>
-
-<script setup>
-import { TsBreadcrumbItem } from 'ts-element'
-
-// 面包屑 — replace with real props for your use case
-</script>
-```
-:::
+<DemoBlock name="Breadcrumb" source="<TsBreadcrumb><TsBreadcrumbItem to='/'>Home</TsBreadcrumbItem></TsBreadcrumb>">
+  <TsBreadcrumb separator="/">
+    <TsBreadcrumbItem to="/">Home</TsBreadcrumbItem>
+    <TsBreadcrumbItem>Components</TsBreadcrumbItem>
+  </TsBreadcrumb>
+</DemoBlock>
 
 ## Props
 

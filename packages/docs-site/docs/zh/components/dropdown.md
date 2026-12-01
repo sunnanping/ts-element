@@ -30,19 +30,18 @@ app.use(TSElement)
 
 ## 基础用法
 
-:::demo
-```vue
-<template>
-  <TsDropdownItem></TsDropdownItem>
-</template>
-
-<script setup>
-import { TsDropdownItem } from 'ts-element'
-
-// 下拉菜单 — replace with real props for your use case
-</script>
-```
-:::
+<DemoBlock name="Dropdown" source="<TsDropdown trigger='click'><template #trigger><TsButton>下拉菜单</TsButton></template><TsDropdownItem command='a'>操作一</TsDropdownItem></TsDropdown>">
+  <ClientOnly>
+    <TsDropdown trigger="click">
+      <template #trigger>
+        <TsButton>下拉菜单</TsButton>
+      </template>
+      <TsDropdownItem command="a">操作一</TsDropdownItem>
+      <TsDropdownItem command="b">操作二</TsDropdownItem>
+      <TsDropdownItem command="c" divided>操作三</TsDropdownItem>
+    </TsDropdown>
+  </ClientOnly>
+</DemoBlock>
 
 ## 属性
 

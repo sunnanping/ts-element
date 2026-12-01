@@ -147,7 +147,8 @@ export const Upload = defineComponent({
     }
 
     const fileList = ref<UploadFile[]>([])
-    let activeXhrs: WeakMap<UploadFile, XMLHttpRequest> = new WeakMap()
+    // 以 uid 作为 key：fileList 中的元素是响应式代理，不能用作 WeakMap 的原始对象 key
+    const activeXhrs = new Map<number, XMLHttpRequest>()
 
     const createUploadFile = (f: File): UploadFile => {
       const uid = ++uploadUid
@@ -193,18 +194,20 @@ export const Upload = defineComponent({
           emit('progress', e, file, [...fileList.value])
         },
         onSuccess: (res) => {
+          activeXhrs.delete(file.uid)
           file.status = 'success'
           file.percent = 100
           file.response = res
           emit('success', res, file, [...fileList.value])
         },
         onError: (err) => {
+          activeXhrs.delete(file.uid)
           file.status = 'error'
           file.error = err
           emit('error', err, file, [...fileList.value])
         },
       })
-      activeXhrs.set(file, xhr)
+      activeXhrs.set(file.uid, xhr)
     }
 
     const handleInputChange = (e: Event) => {
@@ -237,10 +240,10 @@ export const Upload = defineComponent({
     }
 
     onBeforeUnmount(() => {
-      fileList.value.forEach((f) => {
-        const xhr = activeXhrs.get(f)
-        if (xhr && xhr.readyState < 4) xhr.abort()
+      activeXhrs.forEach((xhr) => {
+        if (xhr.readyState < 4) xhr.abort()
       })
+      activeXhrs.clear()
     })
 
     return () => {

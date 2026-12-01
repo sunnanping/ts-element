@@ -30,19 +30,13 @@ app.use(TSElement)
 
 ## Basic Usage
 
-:::demo
-```vue
-<template>
-  <TsDescriptions></TsDescriptions>
-</template>
-
-<script setup>
-import { TsDescriptions } from 'ts-element'
-
-// 描述列表 — replace with real props for your use case
-</script>
-```
-:::
+<DemoBlock name="Descriptions" source="<TsDescriptions :column='3' border><TsDescriptionsItem label='Username'>Alice</TsDescriptionsItem></TsDescriptions>">
+  <TsDescriptions title="User Info" :column="3" border>
+    <TsDescriptionsItem label="Username">Alice</TsDescriptionsItem>
+    <TsDescriptionsItem label="Phone">1234567890</TsDescriptionsItem>
+    <TsDescriptionsItem label="Email">alice@example.com</TsDescriptionsItem>
+  </TsDescriptions>
+</DemoBlock>
 
 ## Props
 

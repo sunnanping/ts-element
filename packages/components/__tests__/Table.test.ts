@@ -81,12 +81,34 @@ describe('Table', () => {
   it('supports selection column type', async () => {
     const selColumns = [{ type: 'selection' as const }, { prop: 'name', label: 'Name' }]
     const wrapper = mount(Table, { props: { columns: selColumns, data } })
-    const checkboxes = wrapper.findAll('input[type="checkbox"]')
+    // 表头全选框 + 每行一个复选框
+    expect(wrapper.find('.ts-table__select-all').exists()).toBe(true)
+    const checkboxes = wrapper.findAll('tbody input[type="checkbox"]')
     expect(checkboxes.length).toBe(2)
     // 点击第一个 checkbox
     await checkboxes[0].setChecked(true)
     expect(wrapper.emitted('select')).toBeTruthy()
     expect(wrapper.emitted('selection-change')).toBeTruthy()
+  })
+
+  it('selects all rows via header checkbox and emits selection-change', async () => {
+    const selColumns = [{ type: 'selection' as const }, { prop: 'name', label: 'Name' }]
+    const wrapper = mount(Table, { props: { columns: selColumns, data } })
+    const headerBox = wrapper.find('.ts-table__select-all')
+
+    await headerBox.setValue(true)
+    expect(wrapper.emitted('select-all')![0][0]).toBe(true)
+    const selectionChange = wrapper.emitted('selection-change')!
+    expect(selectionChange[0][0]).toEqual(data)
+    wrapper.findAll('tbody input[type="checkbox"]').forEach((box) => {
+      expect((box.element as HTMLInputElement).checked).toBe(true)
+    })
+
+    await headerBox.setValue(false)
+    expect(wrapper.emitted('selection-change')![1][0]).toEqual([])
+    wrapper.findAll('tbody input[type="checkbox"]').forEach((box) => {
+      expect((box.element as HTMLInputElement).checked).toBe(false)
+    })
   })
 
   it('supports sortable column', async () => {
@@ -190,7 +212,7 @@ describe('Table', () => {
   it('toggles selection checkbox on and off', async () => {
     const selColumns = [{ type: 'selection' as const }, { prop: 'name', label: 'Name' }]
     const wrapper = mount(Table, { props: { columns: selColumns, data } })
-    const checkbox = () => wrapper.findAll('input[type="checkbox"]')[0]
+    const checkbox = () => wrapper.findAll('tbody input[type="checkbox"]')[0]
     await checkbox().setValue(true)
     await checkbox().setValue(false)
     expect(wrapper.emitted('select')!.length).toBe(2)

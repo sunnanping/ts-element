@@ -30,19 +30,9 @@ app.use(TSElement)
 
 ## Basic Usage
 
-:::demo
-```vue
-<template>
-  <TsEmpty></TsEmpty>
-</template>
-
-<script setup>
-import { TsEmpty } from 'ts-element'
-
-// 空状态 — replace with real props for your use case
-</script>
-```
-:::
+<DemoBlock name="Empty" source="<TsEmpty description='No data' />">
+  <TsEmpty description="No data" />
+</DemoBlock>
 
 ## Props
 

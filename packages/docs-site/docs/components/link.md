@@ -30,19 +30,11 @@ app.use(TSElement)
 
 ## Basic Usage
 
-:::demo
-```vue
-<template>
-  <TsLink></TsLink>
-</template>
-
-<script setup>
-import { TsLink } from 'ts-element'
-
-// 链接 — replace with real props for your use case
-</script>
-```
-:::
+<DemoBlock name="Link" source="<TsLink type='primary' href='https://element-plus.org'>Primary</TsLink>">
+  <TsLink type="primary" href="https://element-plus.org" style="margin-right: 16px">Primary</TsLink>
+  <TsLink type="success" href="https://element-plus.org" style="margin-right: 16px">Success</TsLink>
+  <TsLink type="danger" href="https://element-plus.org">Danger</TsLink>
+</DemoBlock>
 
 ## Props
 

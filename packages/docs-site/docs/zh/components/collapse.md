@@ -30,19 +30,18 @@ app.use(TSElement)
 
 ## 基础用法
 
-:::demo
-```vue
-<template>
-  <TsCollapse></TsCollapse>
-</template>
+<DemoBlock name="Collapse" source="<TsCollapse v-model='activeNames'><TsCollapseItem title='一致性' name='1'>一致的内容。</TsCollapseItem></TsCollapse>">
+  <TsCollapse v-model="activeNames">
+    <TsCollapseItem title="一致性" name="1">一致的内容。</TsCollapseItem>
+    <TsCollapseItem title="反馈" name="2">反馈的内容。</TsCollapseItem>
+  </TsCollapse>
+</DemoBlock>
 
 <script setup>
-import { TsCollapse } from 'ts-element'
+import { ref } from 'vue'
 
-// collapse — replace with real props for your use case
+const activeNames = ref(['1'])
 </script>
-```
-:::
 
 ## 属性
 

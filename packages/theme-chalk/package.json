@@ -11,11 +11,13 @@
       "types": "./dist/index.d.ts"
     },
     "./style.css": "./dist/index.css",
+    "./components/*": "./dist/components/*.css",
     "./src/*": "./src/*"
   },
   "sideEffects": ["**/*.css", "**/*.scss"],
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && npm run build:per-component",
+    "build:per-component": "node ../../scripts/build-css-per-component.mjs",
     "dev": "vite build --watch"
   },
   "devDependencies": {

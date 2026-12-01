@@ -30,19 +30,13 @@ app.use(TSElement)
 
 ## Basic Usage
 
-:::demo
-```vue
-<template>
-  <TsPopover></TsPopover>
-</template>
-
-<script setup>
-import { TsPopover } from 'ts-element'
-
-// 弹出框 — replace with real props for your use case
-</script>
-```
-:::
+<DemoBlock name="Popover" source="<TsPopover title='Title' content='Popover content'><TsButton>Click me</TsButton></TsPopover>">
+  <ClientOnly>
+    <TsPopover title="Title" content="This is the popover content." trigger="click">
+      <TsButton>Click me</TsButton>
+    </TsPopover>
+  </ClientOnly>
+</DemoBlock>
 
 ## Props
 

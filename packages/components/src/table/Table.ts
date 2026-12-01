@@ -169,6 +169,11 @@ export const Table = defineComponent({
       emit('selection-change', selectedRows.value)
     }
 
+    // 表头全选框是否处于选中态
+    const isAllSelected = computed(
+      () => props.data.length > 0 && props.data.every((row) => selectedRows.value.includes(row))
+    )
+
     const handleSort = (column: TableColumn) => {
       if (!column.sortable) return
       if (column.prop) {
@@ -289,7 +294,16 @@ export const Table = defineComponent({
                           },
                           [
                             h('div', { class: 'ts-table__cell-inner' }, [
-                              col.label,
+                              col.type === 'selection'
+                                ? h('input', {
+                                    type: 'checkbox',
+                                    class: 'ts-table__select-all',
+                                    'aria-label': '全选',
+                                    checked: isAllSelected.value,
+                                    onChange: (e: Event) =>
+                                      handleSelectAll((e.target as HTMLInputElement).checked),
+                                  })
+                                : col.label,
                               col.sortable && col.prop
                                 ? h(
                                     'span',

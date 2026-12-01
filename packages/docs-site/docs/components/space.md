@@ -30,19 +30,13 @@ app.use(TSElement)
 
 ## Basic Usage
 
-:::demo
-```vue
-<template>
-  <TsSpace></TsSpace>
-</template>
-
-<script setup>
-import { TsSpace } from 'ts-element'
-
-// 间距 — replace with real props for your use case
-</script>
-```
-:::
+<DemoBlock name="Space" source="<TsSpace><TsButton>Button 1</TsButton><TsButton>Button 2</TsButton></TsSpace>">
+  <TsSpace>
+    <TsButton>Button 1</TsButton>
+    <TsButton type="primary">Button 2</TsButton>
+    <TsButton type="success">Button 3</TsButton>
+  </TsSpace>
+</DemoBlock>
 
 ## Props
 

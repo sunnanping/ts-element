@@ -30,19 +30,13 @@ app.use(TSElement)
 
 ## 基础用法
 
-:::demo
-```vue
-<template>
-  <TsMenu></TsMenu>
-</template>
-
-<script setup>
-import { TsMenu } from 'ts-element'
-
-// 菜单 — replace with real props for your use case
-</script>
-```
-:::
+<DemoBlock name="Menu" source="<TsMenu default-active='1' mode='horizontal'><TsMenuItem index='1'>首页</TsMenuItem></TsMenu>">
+  <TsMenu default-active="1" mode="horizontal" style="max-width: 480px">
+    <TsMenuItem index="1">首页</TsMenuItem>
+    <TsMenuItem index="2">组件</TsMenuItem>
+    <TsMenuItem index="3">关于</TsMenuItem>
+  </TsMenu>
+</DemoBlock>
 
 ## 属性
 

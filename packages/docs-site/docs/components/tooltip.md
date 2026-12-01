@@ -30,19 +30,11 @@ app.use(TSElement)
 
 ## Basic Usage
 
-:::demo
-```vue
-<template>
-  <TsTooltip></TsTooltip>
-</template>
-
-<script setup>
-import { TsTooltip } from 'ts-element'
-
-// 文字提示 — replace with real props for your use case
-</script>
-```
-:::
+<DemoBlock name="Tooltip" source="<TsTooltip content='tip'><TsButton>Hover me</TsButton></TsTooltip>">
+  <TsTooltip content="tip" placement="top">
+    <TsButton>Hover me</TsButton>
+  </TsTooltip>
+</DemoBlock>
 
 ## Props
 

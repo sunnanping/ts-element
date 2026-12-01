@@ -30,21 +30,20 @@ app.use(TSElement)
 
 ## 基础用法
 
-A minimal example is shown below.
-
-```vue
-<template>
-  <TsDrawer v-model="visible" title="Title">
-    Content here
-  </TsDrawer>
-</template>
+<DemoBlock name="Drawer" source="<TsDrawer v-model='drawerVisible' title='抽屉'>抽屉内容</TsDrawer>">
+  <ClientOnly>
+    <TsButton type="primary" @click="drawerVisible = true">打开抽屉</TsButton>
+    <TsDrawer v-model="drawerVisible" title="抽屉">
+      <p style="margin: 0">这是抽屉内容。</p>
+    </TsDrawer>
+  </ClientOnly>
+</DemoBlock>
 
 <script setup>
 import { ref } from 'vue'
-import { TsDrawer } from 'ts-element'
-const visible = ref(false)
+
+const drawerVisible = ref(false)
 </script>
-```
 
 ## 属性
 

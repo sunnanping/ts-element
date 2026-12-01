@@ -30,19 +30,9 @@ app.use(TSElement)
 
 ## 基础用法
 
-:::demo
-```vue
-<template>
-  <TsStatistic></TsStatistic>
-</template>
-
-<script setup>
-import { TsStatistic } from 'ts-element'
-
-// 统计数值 — replace with real props for your use case
-</script>
-```
-:::
+<DemoBlock name="Statistic" source="<TsStatistic :value='1234.56' title='活跃用户' />">
+  <TsStatistic :value="1234.56" title="活跃用户" :precision="2" />
+</DemoBlock>
 
 ## 属性
 

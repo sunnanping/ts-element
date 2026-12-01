@@ -156,6 +156,34 @@ describe('Upload', () => {
     ;(globalThis as any).XMLHttpRequest = OriginalXhr
   })
 
+  it('aborts in-flight uploads on unmount', async () => {
+    const xhrMock: any = {
+      upload: {},
+      open: vi.fn(),
+      setRequestHeader: vi.fn(),
+      send: vi.fn(),
+      abort: vi.fn(),
+      readyState: 1,
+      status: 200,
+      responseText: '',
+    }
+    const OriginalXhr = globalThis.XMLHttpRequest
+    ;(globalThis as any).XMLHttpRequest = vi.fn(() => xhrMock)
+
+    const wrapper = mount(Upload, { props: { action: '/upload' } })
+    const input = wrapper.find('input[type="file"]') as any
+    Object.defineProperty(input.element, 'files', {
+      value: [new File(['a'], 'a.txt')] as unknown as FileList,
+      configurable: true,
+    })
+    await input.trigger('change')
+    expect(xhrMock.send).toHaveBeenCalled()
+
+    wrapper.unmount()
+    expect(xhrMock.abort).toHaveBeenCalledTimes(1)
+    ;(globalThis as any).XMLHttpRequest = OriginalXhr
+  })
+
   it('cleans up on unmount without throwing', async () => {
     const xhrMock: any = {
       upload: {},

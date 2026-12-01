@@ -30,19 +30,14 @@ app.use(TSElement)
 
 ## 基础用法
 
-:::demo
-```vue
-<template>
-  <TsCard></TsCard>
-</template>
-
-<script setup>
-import { TsCard } from 'ts-element'
-
-// 卡片 — replace with real props for your use case
-</script>
-```
-:::
+<DemoBlock name="Card" source="<TsCard header='卡片标题'>卡片内容</TsCard>">
+  <TsCard shadow="hover" style="max-width: 360px">
+    <template #header>
+      <span>卡片标题</span>
+    </template>
+    <p style="margin: 0">卡片内容。</p>
+  </TsCard>
+</DemoBlock>
 
 ## 属性
 
