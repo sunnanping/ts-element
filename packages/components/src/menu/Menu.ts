@@ -4,6 +4,11 @@ import { computePosition } from '@ts-element/utils'
 
 export type MenuMode = 'horizontal' | 'vertical'
 
+export interface RegisteredMenuItem {
+  index: string | number
+  el: HTMLElement
+}
+
 export interface MenuContext {
   activeIndex: string | number
   setActive: (index: string | number) => void
@@ -18,6 +23,11 @@ export interface MenuContext {
   activeTextColor: string
   popperClass?: string
   router: boolean
+  // a11y: keyboard navigation
+  registerItem: (item: RegisteredMenuItem) => void
+  unregisterItem: (index: string | number) => void
+  focusItem: (index: string | number) => void
+  items: RegisteredMenuItem[]
 }
 
 export const menuContextKey: InjectionKey<MenuContext> = Symbol('menu')
@@ -105,6 +115,9 @@ export const Menu = defineComponent({
   setup(props, { emit, slots }) {
     const activeIndex = ref<string | number>(props.defaultActive)
     const openedMenus = ref<(string | number)[]>([...props.defaultOpeneds])
+    const registeredItems = ref<RegisteredMenuItem[]>([])
+    const focusedIndex = ref<number>(-1)
+    const rootRef = ref<HTMLElement | null>(null)
 
     const setActive = (index: string | number) => {
       activeIndex.value = index
@@ -124,6 +137,21 @@ export const Menu = defineComponent({
       emit('close', index, [index])
     }
 
+    const registerItem = (item: RegisteredMenuItem) => {
+      if (!registeredItems.value.find((i) => i.index === item.index)) {
+        registeredItems.value.push(item)
+      }
+    }
+    const unregisterItem = (index: string | number) => {
+      registeredItems.value = registeredItems.value.filter((i) => i.index !== index)
+    }
+    const focusItem = (index: string | number) => {
+      const item = registeredItems.value.find((i) => i.index === index)
+      if (item) {
+        item.el.focus()
+      }
+    }
+
     const context: MenuContext = {
       activeIndex: activeIndex.value,
       setActive,
@@ -138,6 +166,10 @@ export const Menu = defineComponent({
       activeTextColor: props.activeTextColor,
       popperClass: props.popperClass,
       router: props.router,
+      registerItem,
+      unregisterItem,
+      focusItem,
+      items: registeredItems.value,
     }
 
     provide(menuContextKey, context)
@@ -160,6 +192,67 @@ export const Menu = defineComponent({
       }
     )
 
+    /**
+     * a11y 方向键导航：ArrowDown/ArrowRight 下一项，ArrowUp/ArrowLeft 上一项
+     */
+    const handleKeydown = (e: KeyboardEvent) => {
+      const items = registeredItems.value.filter((i) => {
+        const li = i.el
+        return !li.classList.contains('ts-menu-item--disabled')
+      })
+      if (!items.length) return
+
+      if (focusedIndex.value === -1) {
+        // 首次 focus：激活 active 项或第一项
+        const activeIdx = items.findIndex((i) => i.index === activeIndex.value)
+        focusedIndex.value = activeIdx >= 0 ? activeIdx : 0
+      }
+
+      let handled = false
+      if (['ArrowDown', 'ArrowRight'].includes(e.key)) {
+        e.preventDefault()
+        focusedIndex.value = (focusedIndex.value + 1) % items.length
+        items[focusedIndex.value].el.focus()
+        handled = true
+      } else if (['ArrowUp', 'ArrowLeft'].includes(e.key)) {
+        e.preventDefault()
+        focusedIndex.value = (focusedIndex.value - 1 + items.length) % items.length
+        items[focusedIndex.value].el.focus()
+        handled = true
+      } else if (e.key === 'Enter') {
+        e.preventDefault()
+        const target = items[focusedIndex.value]
+        if (target) {
+          // 触发 click
+          target.el.click()
+        }
+        handled = true
+      } else if (e.key === 'Home') {
+        e.preventDefault()
+        focusedIndex.value = 0
+        items[0].el.focus()
+        handled = true
+      } else if (e.key === 'End') {
+        e.preventDefault()
+        focusedIndex.value = items.length - 1
+        items[items.length - 1].el.focus()
+        handled = true
+      }
+      if (handled) {
+        e.stopPropagation()
+      }
+    }
+
+    const handleRootFocus = (e: FocusEvent) => {
+      // 当 focus 进入菜单根元素时，聚焦 active 项或第一项
+      if (e.target !== rootRef.value) return
+      const items = registeredItems.value.filter((i) => !i.el.classList.contains('ts-menu-item--disabled'))
+      if (!items.length) return
+      const activeIdx = items.findIndex((i) => i.index === activeIndex.value)
+      focusedIndex.value = activeIdx >= 0 ? activeIdx : 0
+      items[focusedIndex.value].el.focus()
+    }
+
     const rootStyle = computed<CSSProperties>(() => {
       const s: CSSProperties = {}
       if (props.backgroundColor) s.backgroundColor = props.backgroundColor
@@ -171,6 +264,7 @@ export const Menu = defineComponent({
       return h(
         'ul',
         {
+          ref: rootRef,
           class: [
             'ts-menu',
             `ts-menu--${props.mode}`,
@@ -182,6 +276,9 @@ export const Menu = defineComponent({
           ],
           style: [rootStyle.value, props.style],
           role: 'menu',
+          tabindex: 0,
+          onFocus: handleRootFocus,
+          onKeydown: handleKeydown,
         },
         slots.default?.()
       )
@@ -222,6 +319,7 @@ export const MenuItem = defineComponent({
   setup(props, { slots }) {
     const menu = inject(menuContextKey, null as MenuContext | null)
     const subMenuCtx = inject(subMenuContextKey, null as SubMenuContext | null)
+    const liRef = ref<HTMLElement | null>(null)
 
     const isActive = computed(() => menu?.activeIndex === props.index)
 
@@ -249,6 +347,17 @@ export const MenuItem = defineComponent({
       }
     }
 
+    onMounted(() => {
+      if (liRef.value && menu) {
+        menu.registerItem({ index: props.index, el: liRef.value })
+      }
+    })
+    onBeforeUnmount(() => {
+      if (menu) {
+        menu.unregisterItem(props.index)
+      }
+    })
+
     return () => {
       const classes = [
         'ts-menu-item',
@@ -263,9 +372,11 @@ export const MenuItem = defineComponent({
       return h(
         'li',
         {
+          ref: liRef,
           class: classes,
           style: [itemStyle.value, props.style],
           role: 'menuitem',
+          tabindex: props.disabled ? -1 : -1, // 非 disabled 也设 -1：由 Menu 根统一处理键盘导航
           'aria-disabled': props.disabled,
           'aria-current': isActive.value,
           onClick: handleClick,
