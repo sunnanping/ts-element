@@ -2,3 +2,12 @@
 [7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/project/trae/ui/ts-element[39m
 
  [32m✓[39m packages/components/__tests__/Menu.test.ts [2m ([22m[2m19 tests[22m[2m)[22m[33m 542[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Table.test.ts [2m ([22m[2m27 tests[22m[2m)[22m[33m 839[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Select.test.ts [2m ([22m[2m18 tests[22m[2m)[22m[33m 434[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/upload.test.ts [2m ([22m[2m14 tests[22m[2m)[22m[33m 429[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/DatePicker.test.ts [2m ([22m[2m22 tests[22m[2m)[22m[33m 531[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/TableV2.test.ts [2m ([22m[2m23 tests[22m[2m)[22m[33m 2589[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/TreeV2.test.ts [2m ([22m[2m15 tests[22m[2m)[22m[33m 1292[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/transfer.test.ts [2m ([22m[2m14 tests[22m[2m)[22m[33m 664[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/autocomplete.test.ts [2m ([22m[2m14 tests[22m[2m)[22m[33m 425[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/tour.test.ts [2m ([22m[2m10 tests[22m[2m)[22m[33m 5296[2mms[22m[39m

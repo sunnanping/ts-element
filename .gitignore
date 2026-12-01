@@ -40,3 +40,6 @@ pnpm-debug.log*
 
 # Doc site
 docs/.vitepress/cache/
+
+# test output
+vitest-out.txt
