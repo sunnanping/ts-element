@@ -2,12 +2,22 @@
   "name": "@ts-element/theme-chalk",
   "version": "0.1.0",
   "type": "module",
-  "main": "src/index.scss",
+  "main": "dist/index.css",
+  "module": "dist/index.css",
   "exports": {
-    ".": "./src/index.scss",
+    ".": {
+      "import": "./dist/index.css",
+      "default": "./dist/index.css"
+    },
     "./src/*": "./src/*"
   },
+  "sideEffects": ["**/*.css", "**/*.scss"],
   "scripts": {
-    "build": "echo 'SCSS - import directly'"
+    "build": "vite build",
+    "dev": "vite build --watch"
+  },
+  "devDependencies": {
+    "vite": "^5.1.0",
+    "sass": "^1.75.0"
   }
 }

@@ -1,0 +1,36 @@
+{
+  "name": "ts-element",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "sideEffects": ["**/*.css", "**/*.scss"],
+  "peerDependencies": {
+    "vue": "^3.4.0"
+  },
+  "dependencies": {
+    "@ts-element/components": "*",
+    "@ts-element/theme-chalk": "*",
+    "@ts-element/utils": "*",
+    "@ts-element/locale": "*",
+    "@ts-element/hooks": "*"
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch"
+  },
+  "devDependencies": {
+    "vite": "^5.1.0",
+    "vite-plugin-dts": "^3.7.0",
+    "@vitejs/plugin-vue": "^5.0.0",
+    "vue": "^3.4.0"
+  }
+}

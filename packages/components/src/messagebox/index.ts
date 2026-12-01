@@ -1,6 +1,6 @@
 import type { App, VNode, PropType, ExtractPropTypes } from 'vue'
 import { defineComponent, h, ref, reactive, onMounted } from 'vue'
-import { createElement, appendToBody, nextFrame } from '@ts-element/utils'
+import { createElement, appendToBody, nextFrame, isClient } from '@ts-element/utils'
 
 export type MessageBoxType = 'alert' | 'confirm' | 'prompt'
 export type MessageBoxIconType = 'success' | 'warning' | 'info' | 'error'
@@ -343,6 +343,7 @@ let containerEl: HTMLElement | null = null
 let containerMounted = false
 
 function ensureContainer() {
+  if (!isClient) return
   if (!containerEl) {
     containerEl = createElement('div', 'ts-message-box-wrapper')
     appendToBody(containerEl)
@@ -360,6 +361,9 @@ function showMessageBox(
   options: MessageBoxOptions | string,
   typeExplicit?: MessageBoxType
 ): Promise<MessageBoxResult> {
+  if (!isClient) {
+    return Promise.resolve('cancel') as Promise<MessageBoxResult>
+  }
   ensureContainer()
 
   const opts: MessageBoxOptions = typeof options === 'string'

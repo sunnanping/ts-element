@@ -1,6 +1,6 @@
 import type { VNode, App, AppContext } from 'vue'
 import { defineComponent, h, ref, reactive, onMounted } from 'vue'
-import { createElement, appendToBody, nextFrame } from '@ts-element/utils'
+import { createElement, appendToBody, nextFrame, isClient } from '@ts-element/utils'
 
 export type MessageType = 'success' | 'warning' | 'info' | 'error'
 export type MessagePosition = 'top' | 'bottom'
@@ -164,6 +164,7 @@ let containerEl: HTMLElement | null = null
 let containerMounted = false
 
 function ensureContainer() {
+  if (!isClient) return
   if (!containerEl) {
     containerEl = createElement('div', 'ts-message-wrapper')
     appendToBody(containerEl)
@@ -181,6 +182,9 @@ function ensureContainer() {
  * 主调用函数
  */
 export function showMessage(options: MessageOptions | string): MessageHandler {
+  if (!isClient) {
+    return { close: () => void 0 }
+  }
   ensureContainer()
 
   const opts: MessageOptions = typeof options === 'string' ? { message: options } : options

@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes, CSSProperties } from 'vue'
 import { defineComponent, h, ref, computed, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
-import { nextFrame } from '@ts-element/utils'
+import { nextFrame, isClient } from '@ts-element/utils'
 
 export const affixProps = {
   offsetTop: {
@@ -59,6 +59,10 @@ export const Affix = defineComponent({
   props: affixProps,
   emits: affixEmits,
   setup(props, { emit, slots }) {
+    // SSR 守卫：setup 顶层不能访问 window
+    if (!isClient) {
+      return () => h('div', { class: ['ts-affix-wrapper', props.class], style: props.style }, slots.default?.())
+    }
     const wrapperRef = ref<HTMLElement | null>(null)
     const contentRef = ref<HTMLElement | null>(null)
     const fixed = ref(false)

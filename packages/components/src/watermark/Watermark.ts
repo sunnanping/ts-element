@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes, CSSProperties } from 'vue'
 import { defineComponent, h, ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
-import { createElement, appendToBody } from '@ts-element/utils'
+import { createElement, appendToBody, isClient } from '@ts-element/utils'
 
 export interface WatermarkFont {
   color?: string
@@ -75,6 +75,11 @@ export const Watermark = defineComponent({
   name: 'TsWatermark',
   props: watermarkProps,
   setup(props, { slots }) {
+    // SSR 守卫：canvas/MutationObserver 仅浏览器端可用
+    if (!isClient) {
+      return () =>
+        h('div', { class: ['ts-watermark', props.class], style: props.style }, slots.default?.())
+    }
     const containerRef = ref<HTMLElement | null>(null)
     const watermarkEl = ref<HTMLElement | null>(null)
     let observer: MutationObserver | null = null

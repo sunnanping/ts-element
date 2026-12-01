@@ -1,5 +1,6 @@
 import type { App, PropType, ExtractPropTypes } from 'vue'
 import { defineComponent, h, ref, computed, watch } from 'vue'
+import { isClient } from '@ts-element/utils'
 
 export type NotificationType = 'success' | 'warning' | 'info' | 'error'
 export type NotificationPosition = 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'
@@ -43,6 +44,9 @@ const items: NotificationItem[] = []
  * Notification 组件 - 函数式调用
  */
 export function showNotification(options: NotificationOptions | string): { close: () => void } {
+  if (!isClient) {
+    return { close: () => void 0 }
+  }
   const opts: NotificationOptions = typeof options === 'string' ? { message: options } : options
 
   const id = ++notifId

@@ -17,8 +17,8 @@ export default defineConfig({
     lib: {
       entry: resolve(__dirname, 'src/index.ts'),
       name: 'TsElementComponents',
-      formats: ['es'],
-      fileName: () => 'index.js',
+      formats: ['es', 'cjs'],
+      fileName: (format) => format === 'es' ? 'index.js' : 'index.cjs',
     },
     rollupOptions: {
       external: ['vue', '@ts-element/utils', '@ts-element/theme-chalk', '@ts-element/locale', '@ts-element/hooks'],

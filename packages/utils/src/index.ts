@@ -47,5 +47,8 @@ export type { RGB, HSL, HSV } from './color'
 export { createVirtual, createFixedVirtual } from './virtual'
 export type { VirtualOptions, VirtualResult } from './virtual'
 
+// SSR-safe 环境工具
+export { isClient, isServer, onClient } from './env'
+
 // DOM 工具
 export * from './dom'

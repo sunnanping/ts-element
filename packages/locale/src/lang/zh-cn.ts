@@ -91,6 +91,16 @@ export default {
     },
   },
 
+  // DateTimePicker
+  dateTimePicker: {
+    placeholder: '请选择日期时间',
+  },
+
+  // TimePicker
+  timePicker: {
+    placeholder: '请选择时间',
+  },
+
   // Form
   form: {
     required: '必填项',
@@ -114,6 +124,20 @@ export default {
   // Message
   message: {
     close: '关闭',
+  },
+
+  // Notification
+  notification: {
+    title: '通知',
+    close: '关闭',
+  },
+
+  // MessageBox
+  messagebox: {
+    confirm: '确定',
+    cancel: '取消',
+    close: '关闭',
+    alertTitle: '提示',
   },
 
   // Tree

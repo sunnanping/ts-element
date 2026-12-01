@@ -84,6 +84,14 @@ export default {
     },
   },
 
+  dateTimePicker: {
+    placeholder: 'Select date time',
+  },
+
+  timePicker: {
+    placeholder: 'Select time',
+  },
+
   form: {
     required: 'Required',
   },
@@ -102,6 +110,18 @@ export default {
 
   message: {
     close: 'Close',
+  },
+
+  notification: {
+    title: 'Notification',
+    close: 'Close',
+  },
+
+  messagebox: {
+    confirm: 'OK',
+    cancel: 'Cancel',
+    close: 'Close',
+    alertTitle: 'Warning',
   },
 
   tree: {

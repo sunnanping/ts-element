@@ -11,8 +11,14 @@ interface LocaleContext {
 
 const LocaleKey: InjectionKey<LocaleContext> = Symbol('TSElementLocale')
 
+// 所有注册的语言包（内置 + 用户自定义）
+const messages: Record<string, Locale> = {
+  'zh-cn': zhCn as unknown as Locale,
+  en: en as unknown as Locale,
+}
+
 const defaultContext: LocaleContext = reactive({
-  locale: zhCn,
+  locale: messages['zh-cn'],
   lang: 'zh-cn',
 })
 
@@ -30,19 +36,40 @@ export function installI18n(app: App, lang: string = 'zh-cn') {
  * 获取语言包
  */
 export function getLocale(lang: string): Locale {
-  const locales: Record<string, Locale> = {
-    'zh-cn': zhCn,
-    en,
-  }
-  return locales[lang.toLowerCase()] ?? zhCn
+  return messages[lang.toLowerCase()] ?? messages['zh-cn']
 }
 
 /**
- * 运行时切换语言
+ * 运行时切换语言 / 注入自定义语言包
+ * @param lang 语言标识，如 'zh-cn' / 'en' / 'ja'
+ * @param msgs 可选：自定义语言包。传入即注册并切换，不传则仅切换到已注册的语言
  */
-export function setLocale(lang: string) {
-  defaultContext.locale = getLocale(lang)
-  defaultContext.lang = lang
+export function setLocale(lang: string, msgs?: Locale) {
+  if (msgs) {
+    messages[lang.toLowerCase()] = msgs
+  }
+  const target = messages[lang.toLowerCase()]
+  if (target) {
+    defaultContext.locale = target
+    defaultContext.lang = lang.toLowerCase()
+  } else {
+    // 未找到目标语言包，保留当前语言并打印警告（不抛错）
+    console.warn(`[TSElement] setLocale: unknown locale "${lang}", falling back to default`)
+  }
+}
+
+/**
+ * 获取当前运行时语言标识
+ */
+export function getCurrentLang(): string {
+  return defaultContext.lang
+}
+
+/**
+ * 注册自定义语言包（不切换当前语言）
+ */
+export function registerLocale(lang: string, msgs: Locale) {
+  messages[lang.toLowerCase()] = msgs
 }
 
 /**

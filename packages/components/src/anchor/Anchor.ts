@@ -1,5 +1,6 @@
 import type { App, PropType, ExtractPropTypes, InjectionKey, CSSProperties } from 'vue'
 import { defineComponent, h, ref, computed, inject, provide, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
+import { isClient } from '@ts-element/utils'
 
 export interface AnchorContext {
   activeLink: string
@@ -62,6 +63,10 @@ export const Anchor = defineComponent({
   props: anchorProps,
   emits: anchorEmits,
   setup(props, { emit, slots }) {
+    // SSR 守卫：setup 顶层不能访问 window
+    if (!isClient) {
+      return () => h('div', { class: ['ts-anchor', props.class], style: props.style }, slots.default?.())
+    }
     const activeLink = ref('')
     const links = ref<Set<string>>(new Set())
     const scrollContainer = ref<HTMLElement | Window>(window)
