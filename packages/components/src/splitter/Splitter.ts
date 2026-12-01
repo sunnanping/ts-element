@@ -1,5 +1,6 @@
 import type { App, PropType, ExtractPropTypes, CSSProperties } from 'vue'
 import { defineComponent, h, ref, computed, provide, inject, onBeforeUnmount } from 'vue'
+import { isClient } from '@ts-element/utils'
 
 export type SplitterLayout = 'horizontal' | 'vertical'
 export type SplitterSizePattern = 'percent' | 'pixel'
@@ -66,6 +67,11 @@ export const Splitter = defineComponent({
   props: splitterProps,
   emits: splitterEmits,
   setup(props, { emit, slots }) {
+    // SSR 守卫：window/document 只能在客户端使用
+    if (!isClient) {
+      return () => null
+    }
+
     const panes = ref<SplitterPaneContext[]>([])
     const dragging = ref(false)
     const containerRef = ref<HTMLElement | null>(null)

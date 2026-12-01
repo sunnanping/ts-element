@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes, CSSProperties } from 'vue'
 import { defineComponent, h, ref, computed, watch, onBeforeUnmount } from 'vue'
-import { clamp } from '@ts-element/utils'
+import { clamp, isClient } from '@ts-element/utils'
 
 export interface SliderMark {
   style?: CSSProperties
@@ -99,6 +99,11 @@ export const Slider = defineComponent({
   props: sliderProps,
   emits: sliderEmits,
   setup(props, { emit }) {
+    // SSR 守卫：window/document 只能在客户端使用
+    if (!isClient) {
+      return () => null
+    }
+
     const sliderRef = ref<HTMLElement | null>(null)
     const isDragging = ref(false)
     const draggingIndex = ref<0 | 1>(0)

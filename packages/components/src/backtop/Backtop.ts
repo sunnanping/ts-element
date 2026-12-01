@@ -1,5 +1,6 @@
 import type { App, PropType, ExtractPropTypes, CSSProperties } from 'vue'
 import { defineComponent, computed, ref, h, onMounted, onBeforeUnmount } from 'vue'
+import { isClient } from '@ts-element/utils'
 
 export const backtopProps = {
   visibilityHeight: {
@@ -45,6 +46,11 @@ export const Backtop = defineComponent({
   props: backtopProps,
   emits: backtopEmits,
   setup(props, { emit, slots }) {
+    // SSR 守卫：window/document 只能在客户端使用
+    if (!isClient) {
+      return () => null
+    }
+
     const visible = ref(false)
     let targetEl: Window | HTMLElement = window
     let scrollContainer: HTMLElement | null = null

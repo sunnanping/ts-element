@@ -2,13 +2,15 @@
   "name": "@ts-element/theme-chalk",
   "version": "0.1.0",
   "type": "module",
-  "main": "dist/index.css",
-  "module": "dist/index.css",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/index.css",
-      "default": "./dist/index.css"
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
     },
+    "./style.css": "./dist/index.css",
     "./src/*": "./src/*"
   },
   "sideEffects": ["**/*.css", "**/*.scss"],
@@ -18,6 +20,7 @@
   },
   "devDependencies": {
     "vite": "^5.1.0",
+    "vite-plugin-dts": "^3.7.0",
     "sass": "^1.75.0"
   }
 }

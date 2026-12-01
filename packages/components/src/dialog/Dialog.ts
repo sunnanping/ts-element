@@ -1,5 +1,6 @@
 import type { App, PropType, ExtractPropTypes, VNode } from 'vue'
-import { defineComponent, h, computed, ref, watch } from 'vue'
+import { defineComponent, h, computed, ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { isClient } from '@ts-element/utils'
 
 export type DialogSize = 'large' | 'default' | 'small' | string
 
@@ -111,10 +112,42 @@ export const Dialog = defineComponent({
   props: dialogProps,
   emits: dialogEmits,
   setup(props, { emit, slots }) {
+    // SSR 守卫：window/document 只能在客户端使用
+    if (!isClient) {
+      return () => null
+    }
+
     const isVisible = ref(false)
     const isClosing = ref(false)
     const displayContent = ref(true)
     const zIndex = ref(props.zIndex ?? 2000)
+    const dialogRef = ref<HTMLElement | null>(null)
+
+    const trapFocus = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab') return
+      const el = dialogRef.value
+      if (!el) return
+      const focusables = el.querySelectorAll(
+        'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+      if (focusables.length === 0) return
+      const first = focusables[0] as HTMLElement
+      const last = focusables[focusables.length - 1] as HTMLElement
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+    }
+
+    onMounted(async () => {
+      await nextTick()
+      if (dialogRef.value) {
+        dialogRef.value.focus()
+        dialogRef.value.addEventListener('keydown', trapFocus)
+      }
+    })
+
+    onBeforeUnmount(() => {
+      dialogRef.value?.removeEventListener('keydown', trapFocus)
+    })
 
     const sizeWidthMap: Record<string, string> = {
       large: '80%',
@@ -199,6 +232,7 @@ export const Dialog = defineComponent({
         h(
           'div',
           {
+            ref: dialogRef,
             class: [
               'ts-dialog',
               {
@@ -215,14 +249,17 @@ export const Dialog = defineComponent({
             },
             role: 'dialog',
             'aria-modal': props.modal ? 'true' : 'false',
+            'aria-labelledby': 'ts-dialog-title',
+            'aria-describedby': 'ts-dialog-body',
+            tabindex: -1,
           },
           [
             // Header
             h('div', { class: 'ts-dialog__header' }, [
               slots.title
-                ? h('div', { class: 'ts-dialog__title' }, slots.title())
+                ? h('div', { id: 'ts-dialog-title', class: 'ts-dialog__title' }, slots.title())
                 : props.title
-                ? h('div', { class: 'ts-dialog__title' }, props.title)
+                ? h('div', { id: 'ts-dialog-title', class: 'ts-dialog__title' }, props.title)
                 : null,
               props.showClose
                 ? h(
@@ -238,7 +275,7 @@ export const Dialog = defineComponent({
                 : null,
             ]),
             // Body
-            h('div', { class: 'ts-dialog__body' }, slots.default?.()),
+            h('div', { id: 'ts-dialog-body', class: 'ts-dialog__body' }, slots.default?.()),
             // Footer
             slots.footer ? h('div', { class: 'ts-dialog__footer' }, slots.footer()) : null,
           ]

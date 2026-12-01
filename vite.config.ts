@@ -26,5 +26,11 @@ export default defineConfig({
     environment: 'jsdom',
     include: ['packages/**/*.test.ts', 'packages/**/*.spec.ts'],
     testTimeout: 10000,
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'json', 'html'],
+      include: ['packages/components/src/**/*.ts'],
+      exclude: ['**/*.d.ts', '**/__tests__/**'],
+    },
   },
 })

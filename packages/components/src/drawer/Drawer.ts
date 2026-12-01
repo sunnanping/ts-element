@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes, CSSProperties } from 'vue'
-import { defineComponent, h, computed, ref, watch, onMounted } from 'vue'
-import { nextFrame } from '@ts-element/utils'
+import { defineComponent, h, computed, ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { nextFrame, isClient } from '@ts-element/utils'
 
 export type DrawerDirection = 'rtl' | 'ltr' | 'ttb' | 'btt'
 export type DrawerSize = '30%' | '50%' | number | string
@@ -95,11 +95,31 @@ export const Drawer = defineComponent({
   props: drawerProps,
   emits: drawerEmits,
   setup(props, { emit, slots }) {
+    // SSR 守卫：window/document 只能在客户端使用
+    if (!isClient) {
+      return () => null
+    }
+
     const isVisible = ref(false)
     const isClosing = ref(false)
     const displayContent = ref(true)
     const zIndex = ref(props.zIndex ?? 2000)
     const animating = ref(false)
+    const drawerRef = ref<HTMLElement | null>(null)
+
+    const trapFocus = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab') return
+      const el = drawerRef.value
+      if (!el) return
+      const focusables = el.querySelectorAll(
+        'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+      if (focusables.length === 0) return
+      const first = focusables[0] as HTMLElement
+      const last = focusables[focusables.length - 1] as HTMLElement
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+    }
 
     const sizeStyle = computed<CSSProperties>(() => {
       const s = typeof props.size === 'number' ? `${props.size}px` : props.size
@@ -177,11 +197,20 @@ export const Drawer = defineComponent({
       }
     )
 
-    onMounted(() => {
+    onMounted(async () => {
       if (props.modelValue) {
         isVisible.value = true
         animating.value = true
       }
+      await nextTick()
+      if (drawerRef.value) {
+        drawerRef.value.focus()
+        drawerRef.value.addEventListener('keydown', trapFocus)
+      }
+    })
+
+    onBeforeUnmount(() => {
+      drawerRef.value?.removeEventListener('keydown', trapFocus)
     })
 
     return () => {
@@ -208,6 +237,7 @@ export const Drawer = defineComponent({
         h(
           'div',
           {
+            ref: drawerRef,
             class: [
               'ts-drawer',
               `ts-drawer--${props.direction}`,
@@ -216,14 +246,17 @@ export const Drawer = defineComponent({
             style: panelStyle,
             role: 'dialog',
             'aria-modal': props.modal ? 'true' : 'false',
+            'aria-labelledby': 'ts-drawer-title',
+            'aria-describedby': 'ts-drawer-body',
+            tabindex: -1,
           },
           [
             // Header
             h('div', { class: 'ts-drawer__header' }, [
               slots.title
-                ? h('div', { class: 'ts-drawer__title' }, slots.title())
+                ? h('div', { id: 'ts-drawer-title', class: 'ts-drawer__title' }, slots.title())
                 : props.title
-                ? h('div', { class: 'ts-drawer__title' }, props.title)
+                ? h('div', { id: 'ts-drawer-title', class: 'ts-drawer__title' }, props.title)
                 : null,
               props.showClose
                 ? h(
@@ -239,7 +272,7 @@ export const Drawer = defineComponent({
                 : null,
             ]),
             // Body
-            h('div', { class: 'ts-drawer__body' }, slots.default?.()),
+            h('div', { id: 'ts-drawer-body', class: 'ts-drawer__body' }, slots.default?.()),
             // Footer
             slots.footer ? h('div', { class: 'ts-drawer__footer' }, slots.footer()) : null,
           ]

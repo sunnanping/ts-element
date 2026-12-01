@@ -65,9 +65,11 @@ export const TabPane = defineComponent({
       return h(
         'div',
         {
+          id: `ts-tabpanel-${props.name}`,
           class: ['ts-tab-pane', { 'ts-tab-pane--active': active }],
           role: 'tabpanel',
           'aria-hidden': !active,
+          'aria-labelledby': `ts-tab-${props.name}`,
           style: { display: active ? undefined : 'none' },
         },
         slots.default?.()
@@ -203,6 +205,9 @@ export const Tabs = defineComponent({
             ],
             role: 'tab',
             'aria-selected': isActive,
+            'aria-controls': `ts-tabpanel-${pane.name}`,
+            id: `ts-tab-${pane.name}`,
+            tabindex: pane.disabled ? -1 : isActive ? 0 : -1,
             onClick: () => handleTabClick(pane),
           },
           [
@@ -234,7 +239,7 @@ export const Tabs = defineComponent({
           h(
             'div',
             { class: 'ts-tabs__nav-wrap' },
-            h('div', { class: 'ts-tabs__nav' }, [
+            h('div', { class: 'ts-tabs__nav', role: 'tablist', 'aria-label': 'Tab navigation' }, [
               ...navItems,
               props.addable
                 ? h(

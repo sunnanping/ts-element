@@ -10,7 +10,7 @@ import {
   provide,
   nextTick,
 } from 'vue'
-import { computePosition, createAutoUpdate } from '@ts-element/utils'
+import { computePosition, createAutoUpdate, isClient } from '@ts-element/utils'
 
 export type DropdownTrigger = 'hover' | 'click'
 export type DropdownPlacement =
@@ -134,6 +134,11 @@ export const Dropdown = defineComponent({
   props: dropdownProps,
   emits: dropdownEmits,
   setup(props, { emit, slots, expose }) {
+    // SSR 守卫：window/document 只能在客户端使用
+    if (!isClient) {
+      return () => null
+    }
+
     const visible = ref(false)
     const triggerRef = ref<HTMLElement | null>(null)
     const popperRef = ref<HTMLElement | null>(null)

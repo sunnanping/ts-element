@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes } from 'vue'
 import { defineComponent, h, ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
-import { computePosition, createAutoUpdate } from '@ts-element/utils'
+import { computePosition, createAutoUpdate, isClient } from '@ts-element/utils'
 
 export type PopoverPlacement =
   | 'top' | 'top-start' | 'top-end'
@@ -97,6 +97,11 @@ export const Popover = defineComponent({
   props: popoverProps,
   emits: popoverEmits,
   setup(props, { emit, slots }) {
+    // SSR 守卫：window/document 只能在客户端使用
+    if (!isClient) {
+      return () => null
+    }
+
     const localVisible = ref(false)
     const popoverRef = ref<HTMLElement | null>(null)
     const triggerRef = ref<HTMLElement | null>(null)

@@ -10,11 +10,21 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs",
       "types": "./dist/index.d.ts"
+    },
+    "./resolver": {
+      "import": "./src/resolver.ts",
+      "types": "./src/resolver.ts"
     }
   },
   "sideEffects": ["**/*.css", "**/*.scss"],
   "peerDependencies": {
-    "vue": "^3.4.0"
+    "vue": "^3.4.0",
+    "unplugin-vue-components": "*"
+  },
+  "peerDependenciesMeta": {
+    "unplugin-vue-components": {
+      "optional": true
+    }
   },
   "dependencies": {
     "@ts-element/components": "*",
@@ -31,6 +41,7 @@
     "vite": "^5.1.0",
     "vite-plugin-dts": "^3.7.0",
     "@vitejs/plugin-vue": "^5.0.0",
-    "vue": "^3.4.0"
+    "vue": "^3.4.0",
+    "unplugin-vue-components": "*"
   }
 }

@@ -1,5 +1,6 @@
 import type { App, PropType, ExtractPropTypes, CSSProperties } from 'vue'
 import { defineComponent, h, ref, computed, watch, onBeforeUnmount, nextTick } from 'vue'
+import { isClient } from '@ts-element/utils'
 
 export interface AutocompleteSuggestion {
   value: string
@@ -103,6 +104,11 @@ export const Autocomplete = defineComponent({
   props: autocompleteProps,
   emits: autocompleteEmits,
   setup(props, { emit, slots }) {
+    // SSR 守卫：window/document 只能在客户端使用
+    if (!isClient) {
+      return () => null
+    }
+
     const wrapperRef = ref<HTMLElement | null>(null)
     const inputRef = ref<HTMLInputElement | null>(null)
     const popperRef = ref<HTMLElement | null>(null)

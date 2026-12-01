@@ -9,6 +9,7 @@ import {
   nextTick,
   watch,
 } from 'vue'
+import { isClient } from '@ts-element/utils'
 
 export const scrollbarProps = {
   height: {
@@ -47,6 +48,11 @@ export const Scrollbar = defineComponent({
   name: 'TsScrollbar',
   props: scrollbarProps,
   setup(props, { slots }) {
+    // SSR 守卫：window/document 只能在客户端使用
+    if (!isClient) {
+      return () => null
+    }
+
     const wrapRef = ref<HTMLElement | null>(null)
     const viewRef = ref<HTMLElement | null>(null)
     const thumbRef = ref<HTMLElement | null>(null)

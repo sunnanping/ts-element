@@ -1,5 +1,6 @@
 import type { App, PropType, ExtractPropTypes, VNode } from 'vue'
 import { defineComponent, h, ref, computed, watch, onMounted, nextTick } from 'vue'
+import { isClient } from '@ts-element/utils'
 
 export interface SelectOption {
   label: string
@@ -135,6 +136,11 @@ export const Select = defineComponent({
   props: selectProps,
   emits: selectEmits,
   setup(props, { emit, slots }) {
+    // SSR 守卫：window/document 只能在客户端使用
+    if (!isClient) {
+      return () => null
+    }
+
     const visible = ref(false)
     const isFocused = ref(false)
     const query = ref('')
@@ -142,6 +148,7 @@ export const Select = defineComponent({
     const popperRef = ref<HTMLElement | null>(null)
     const wrapperRef = ref<HTMLElement | null>(null)
     const selectedLabel = ref('')
+    const activeIndex = ref(-1)
 
     const innerValue = computed(() => {
       if (props.multiple) {
@@ -283,6 +290,47 @@ export const Select = defineComponent({
       }
     }
 
+    const handleKeydown = (e: KeyboardEvent) => {
+      if (props.disabled) return
+      if (e.key === 'ArrowDown') {
+        e.preventDefault()
+        if (!visible.value) {
+          visible.value = true
+          emit('visibleChange', true)
+        }
+        const opts = filteredOptions.value.filter(o => !o.disabled)
+        if (opts.length === 0) return
+        activeIndex.value = Math.min(activeIndex.value + 1, opts.length - 1)
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault()
+        if (!visible.value) {
+          visible.value = true
+          emit('visibleChange', true)
+        }
+        const opts = filteredOptions.value.filter(o => !o.disabled)
+        if (opts.length === 0) return
+        activeIndex.value = Math.max(activeIndex.value - 1, 0)
+      } else if (e.key === 'Enter') {
+        if (visible.value && activeIndex.value >= 0) {
+          e.preventDefault()
+          const opts = filteredOptions.value.filter(o => !o.disabled)
+          const opt = opts[activeIndex.value]
+          if (opt) handleSelect(opt)
+        }
+      } else if (e.key === 'Escape') {
+        if (visible.value) {
+          e.preventDefault()
+          closeDropdown()
+        }
+      }
+    }
+
+    // 监听 visible 变化重置 activeIndex
+    watch(visible, (v) => {
+      if (v) activeIndex.value = 0
+      else activeIndex.value = -1
+    })
+
     onMounted(() => {
       document.addEventListener('click', handleClickOutside)
     })
@@ -298,6 +346,12 @@ export const Select = defineComponent({
           {
             class: 'ts-select__wrapper',
             onClick: toggleDropdown,
+            role: 'combobox',
+            'aria-expanded': visible.value,
+            'aria-haspopup': 'listbox',
+            'aria-disabled': props.disabled,
+            tabindex: props.disabled ? -1 : 0,
+            onKeydown: handleKeydown,
           },
           [
             props.multiple

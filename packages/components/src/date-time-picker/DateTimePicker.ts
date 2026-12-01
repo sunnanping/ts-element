@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes } from 'vue'
 import { defineComponent, h, ref, computed, watch, onMounted } from 'vue'
-import { createDate, formatDate, isValidDate } from '@ts-element/utils'
+import { createDate, formatDate, isValidDate, isClient } from '@ts-element/utils'
 
 export const dateTimePickerProps = {
   /** 绑定值 */
@@ -67,6 +67,11 @@ export const DateTimePicker = defineComponent({
   props: dateTimePickerProps,
   emits: dateTimePickerEmits,
   setup(props, { emit }) {
+    // SSR 守卫：window/document 只能在客户端使用
+    if (!isClient) {
+      return () => null
+    }
+
     const visible = ref(false)
     const wrapperRef = ref<HTMLElement | null>(null)
     const popperRef = ref<HTMLElement | null>(null)

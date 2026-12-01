@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes, CSSProperties } from 'vue'
 import { defineComponent, h, ref, reactive, computed, onMounted, onBeforeUnmount, watch } from 'vue'
-import { createElement, appendToBody } from '@ts-element/utils'
+import { createElement, appendToBody, isClient } from '@ts-element/utils'
 
 export type TourPlacement = 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'
 
@@ -75,6 +75,10 @@ function notify() {
 export const Tour = defineComponent({
   name: 'TsTour',
   setup() {
+    // SSR 守卫：window/document 只能在客户端使用
+    if (!isClient) {
+      return () => null
+    }
     const state = ref<TourState>({ visible: false, current: 0 })
 
     // 订阅全局状态变化

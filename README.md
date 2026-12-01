@@ -93,6 +93,48 @@ import { message, confirm } from 'ts-element'
 </template>
 ```
 
+### unplugin-vue-components 自动导入
+
+不想写 import？配合 `unplugin-vue-components`，在 template 里写 `<TsButton>` 会自动按需导入：
+
+```ts
+// vite.config.ts
+import Components from 'unplugin-vue-components/vite'
+import { TSElementResolver } from 'ts-element/resolver'
+
+export default defineConfig({
+  plugins: [
+    Components({ resolvers: [TSElementResolver()] }),
+  ],
+})
+```
+
+安装依赖：
+
+```bash
+npm install -D unplugin-vue-components
+```
+
+### 主题预设一键切换
+
+内置 5 套业界流行配色，一行代码切换：
+
+```ts
+import { applyTheme, themes } from 'ts-element'
+
+// 方式 1：按名称切换
+applyTheme('ant')        // Ant Design #1677ff
+applyTheme('element')    // Element Plus 默认 #409eff
+applyTheme('vuetify')    // Vuetify #1976d2
+applyTheme('tailwind')   // Tailwind Blue #3b82f6
+applyTheme('naive')      // Naive UI #18a058
+
+// 方式 2：选择预设对象
+applyTheme(themes.find(t => t.name === 'ant')!)
+```
+
+所有预设通过 `document.documentElement.style.setProperty` 覆盖 CSS 变量，运行时即时生效。
+
 ### 国际化
 
 ```ts

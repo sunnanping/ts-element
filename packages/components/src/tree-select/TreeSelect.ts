@@ -1,5 +1,6 @@
 import type { App, PropType, ExtractPropTypes, CSSProperties } from 'vue'
 import { defineComponent, h, ref, computed, watch, onBeforeUnmount, nextTick } from 'vue'
+import { isClient } from '@ts-element/utils'
 
 export interface TreeSelectNodeData {
   id?: string | number
@@ -177,6 +178,11 @@ export const TreeSelect = defineComponent({
   props: treeSelectProps,
   emits: treeSelectEmits,
   setup(props, { emit }) {
+    // SSR 守卫：window/document 只能在客户端使用
+    if (!isClient) {
+      return () => null
+    }
+
     const wrapperRef = ref<HTMLElement | null>(null)
     const popperRef = ref<HTMLElement | null>(null)
     const visible = ref(false)

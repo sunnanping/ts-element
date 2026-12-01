@@ -5,3 +5,10 @@ export * from '@ts-element/hooks'
 export * from '@ts-element/locale'
 // CSS 导入（sideEffects: true）
 import '@ts-element/theme-chalk'
+
+// 主题预设包
+export { themes, applyTheme } from '@ts-element/theme-chalk'
+export type { ThemePreset } from '@ts-element/theme-chalk'
+
+// unplugin-vue-components resolver
+export { TSElementResolver } from './resolver'

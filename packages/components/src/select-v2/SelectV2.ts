@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes } from 'vue'
 import { defineComponent, h, ref, computed, nextTick, onMounted } from 'vue'
-import { createFixedVirtual } from '@ts-element/utils'
+import { createFixedVirtual, isClient } from '@ts-element/utils'
 import { selectProps, selectEmits } from '../select/Select'
 import type { SelectOption } from '../select/Select'
 
@@ -30,6 +30,11 @@ export const SelectV2 = defineComponent({
   props: selectV2Props,
   emits: selectEmits,
   setup(props, { emit }) {
+    // SSR 守卫：window/document 只能在客户端使用
+    if (!isClient) {
+      return () => null
+    }
+
     const visible = ref(false)
     const query = ref('')
     const scrollOffset = ref(0)

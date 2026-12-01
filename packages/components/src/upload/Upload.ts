@@ -1,5 +1,6 @@
 import type { App, PropType, ExtractPropTypes } from 'vue'
 import { defineComponent, ref, h, onBeforeUnmount } from 'vue'
+import { isClient } from '@ts-element/utils'
 
 export interface UploadFile {
   uid: number
@@ -140,6 +141,11 @@ export const Upload = defineComponent({
   props: uploadProps,
   emits: uploadEmits,
   setup(props, { emit, slots }) {
+    // SSR 守卫：window/document 只能在客户端使用
+    if (!isClient) {
+      return () => null
+    }
+
     const fileList = ref<UploadFile[]>([])
     let activeXhrs: WeakMap<UploadFile, XMLHttpRequest> = new WeakMap()
 

@@ -1,0 +1,89 @@
+---
+page: TsImage
+title: 图片
+prev: /guide/quick-start
+---
+
+# 图片 · TsImage
+
+> TypeScript 原生实现 of Element Plus `TsImage`.
+
+## 特性
+
+- ✅ 完整 TypeScript 支持
+- ✅ 零运行时依赖 (except Vue 3)
+- ✅ API compatible with Element Plus
+- ✅ 支持暗黑模式
+
+## 安装
+
+```ts
+import { TsImage } from 'ts-element'
+```
+
+Or register globally:
+
+```ts
+import TSElement from 'ts-element'
+app.use(TSElement)
+```
+
+## 基础用法
+
+:::demo
+```vue
+<template>
+  <TsImage></TsImage>
+</template>
+
+<script setup>
+import { TsImage } from 'ts-element'
+
+// 图片 — replace with real props for your use case
+</script>
+```
+:::
+
+## 属性
+
+| Name | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `src` | `String` | '' | — | 图片地址 */ |
+| `fit` | `PropType<ImageFit>` | 'cover' | — | 图片适应方式 */ |
+| `alt` | `String` | '' | — | 原生 alt 属性 */ |
+| `width` | `[String` | '' | — | 图片宽度 */ |
+| `height` | `[String` | '' | — | 图片高度 */ |
+| `previewSrcList` | `Array as PropType<string[]>` | () => [] | — | 是否可预览 */ |
+| `initialIndex` | `Number` | 0 | — | 初始预览索引 */ |
+| `hideOnClickModal` | `Boolean` | true | — | 点击遮罩层是否可关闭 */ |
+| `teleported` | `Boolean` | true | — | 是否将预览层插入 body */ |
+| `class` | `[String` | '' | — | 自定义类名 */ |
+| `style` | `[String` | '' | — | 自定义样式 */ |
+
+## 事件
+
+| Name | Description |
+|------|-------------|
+| `load` |  |
+| `error` |  |
+| `close` |  |
+| `show` |  |
+
+## 插槽
+
+| Name | Description |
+|------|-------------|
+| `default` | Default content slot |
+
+## 样式定制
+
+All components use CSS variables for theming. Override via:
+
+```css
+:root { --ts-color-primary: #3b82f6; }
+html.dark { --ts-color-primary: #60a5fa; }
+```
+
+## API 兼容性
+
+本组件实现了 Element Plus 的 `TsImage` API. 详见 [Element Plus docs](https://element-plus.org/en-US/component/image.html) for upstream reference.

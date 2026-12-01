@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes } from 'vue'
 import { defineComponent, h, ref, computed, watch, onMounted } from 'vue'
-import { Color } from '@ts-element/utils'
+import { Color, isClient } from '@ts-element/utils'
 
 export type ColorPickerSize = 'large' | 'default' | 'small'
 export type ColorFormat = 'hex' | 'rgb' | 'rgba' | 'hsl'
@@ -64,6 +64,11 @@ export const ColorPicker = defineComponent({
   props: colorPickerProps,
   emits: colorPickerEmits,
   setup(props, { emit }) {
+    // SSR 守卫：window/document 只能在客户端使用
+    if (!isClient) {
+      return () => null
+    }
+
     const visible = ref(false)
     const refEl = ref<HTMLElement | null>(null)
     const popperEl = ref<HTMLElement | null>(null)

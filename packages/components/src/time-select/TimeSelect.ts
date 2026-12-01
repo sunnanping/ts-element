@@ -1,5 +1,6 @@
 import type { App, PropType, ExtractPropTypes } from 'vue'
 import { defineComponent, h, ref, computed, watch, onMounted } from 'vue'
+import { isClient } from '@ts-element/utils'
 
 export const timeSelectProps = {
   /** 绑定值，格式 HH:mm */
@@ -95,6 +96,11 @@ export const TimeSelect = defineComponent({
   props: timeSelectProps,
   emits: timeSelectEmits,
   setup(props, { emit }) {
+    // SSR 守卫：window/document 只能在客户端使用
+    if (!isClient) {
+      return () => null
+    }
+
     const visible = ref(false)
     const wrapperRef = ref<HTMLElement | null>(null)
     const popperRef = ref<HTMLElement | null>(null)
