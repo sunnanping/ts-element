@@ -211,6 +211,18 @@ export const Dialog = defineComponent({
             }
             document.addEventListener('keydown', escHandler)
           }
+          // 锁定滚动
+          if (props.lockScroll) {
+            document.body.style.overflow = 'hidden'
+          }
+        } else {
+          // 关闭：恢复 body 样式
+          if (props.lockScroll && isClient) {
+            document.body.style.overflow = ''
+            document.body.style.paddingRight = ''
+          }
+          isVisible.value = false
+          emit('close')
         }
       }
     )

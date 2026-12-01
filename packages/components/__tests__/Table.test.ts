@@ -1,0 +1,176 @@
+import { describe, it, expect } from 'vitest'
+import { mount } from '@vue/test-utils'
+import { h } from 'vue'
+import { Table } from '../src/table/Table'
+
+describe('Table', () => {
+  const columns = [
+    { prop: 'name', label: 'Name' },
+    { prop: 'age', label: 'Age' },
+  ]
+  const data = [
+    { name: 'Alice', age: 28 },
+    { name: 'Bob', age: 32 },
+  ]
+
+  it('renders table rows from data', () => {
+    const wrapper = mount(Table, { props: { columns, data } })
+    const rows = wrapper.findAll('.ts-table__row')
+    expect(rows.length).toBe(2)
+  })
+
+  it('renders header cells from columns', () => {
+    const wrapper = mount(Table, { props: { columns, data } })
+    const headers = wrapper.findAll('th')
+    expect(headers.length).toBe(2)
+    expect(headers[0].text()).toContain('Name')
+    expect(headers[1].text()).toContain('Age')
+  })
+
+  it('supports border prop', () => {
+    const wrapper = mount(Table, { props: { columns, data, border: true } })
+    expect(wrapper.classes()).toContain('ts-table--border')
+  })
+
+  it('supports stripe prop', () => {
+    const wrapper = mount(Table, { props: { columns, data, stripe: true } })
+    expect(wrapper.classes()).toContain('ts-table--stripe')
+  })
+
+  it('empty state when no data', () => {
+    const wrapper = mount(Table, { props: { columns, data: [] } })
+    expect(wrapper.text()).toContain('暂无数据')
+  })
+
+  it('supports custom emptyText', () => {
+    const wrapper = mount(Table, { props: { columns, data: [], emptyText: '空了' } })
+    expect(wrapper.text()).toContain('空了')
+  })
+
+  it('supports custom height (number)', () => {
+    const wrapper = mount(Table, { props: { columns, data, height: 400 } })
+    expect(wrapper.attributes('style')).toContain('400px')
+  })
+
+  it('supports custom height (string)', () => {
+    const wrapper = mount(Table, { props: { columns, data, height: '50vh' } })
+    expect(wrapper.attributes('style')).toContain('50vh')
+  })
+
+  it('supports fit prop', () => {
+    const wrapper = mount(Table, { props: { columns, data, fit: false } })
+    expect(wrapper.classes()).not.toContain('ts-table--fit')
+  })
+
+  it('supports size prop', () => {
+    const wrapper = mount(Table, { props: { columns, data, size: 'small' } })
+    expect(wrapper.classes()).toContain('ts-table--small')
+  })
+
+  it('renders loading mask when loading=true', () => {
+    const wrapper = mount(Table, { props: { columns, data, loading: true, loadingText: '加载中' } })
+    expect(wrapper.find('.ts-table__loading-mask').exists()).toBe(true)
+    expect(wrapper.text()).toContain('加载中')
+  })
+
+  it('supports showHeader=false', () => {
+    const wrapper = mount(Table, { props: { columns, data, showHeader: false } })
+    expect(wrapper.find('thead').exists()).toBe(false)
+  })
+
+  it('supports selection column type', async () => {
+    const selColumns = [{ type: 'selection' as const }, { prop: 'name', label: 'Name' }]
+    const wrapper = mount(Table, { props: { columns: selColumns, data } })
+    const checkboxes = wrapper.findAll('input[type="checkbox"]')
+    expect(checkboxes.length).toBe(2)
+    // 点击第一个 checkbox
+    await checkboxes[0].setChecked(true)
+    expect(wrapper.emitted('select')).toBeTruthy()
+    expect(wrapper.emitted('selection-change')).toBeTruthy()
+  })
+
+  it('supports sortable column', async () => {
+    const sortCols = [{ prop: 'name', label: 'Name', sortable: true }]
+    const wrapper = mount(Table, { props: { columns: sortCols, data } })
+    const header = wrapper.find('th')
+    await header.trigger('click')
+    expect(wrapper.emitted('sort-change')).toBeTruthy()
+  })
+
+  it('supports index column type', () => {
+    const idxColumns = [{ type: 'index' as const, label: '#' }, { prop: 'name', label: 'Name' }]
+    const wrapper = mount(Table, { props: { columns: idxColumns, data } })
+    const cells = wrapper.findAll('td')
+    // 第一个 row 的 index 应该是 1
+    expect(cells[0].text()).toContain('1')
+  })
+
+  it('supports expand column type', async () => {
+    const expColumns = [{ type: 'expand' as const }, { prop: 'name', label: 'Name' }]
+    const wrapper = mount(Table, {
+      props: { columns: expColumns, data },
+      slots: { expand: ({ row }: any) => h('div', `expanded: ${row.name}`) },
+    })
+    const expandIcon = wrapper.find('.ts-icon-ArrowRight')
+    await expandIcon.trigger('click')
+    expect(wrapper.emitted('expand-change')).toBeTruthy()
+    expect(wrapper.text()).toContain('expanded: Alice')
+  })
+
+  it('supports formatter in column', () => {
+    const fmtCols = [{ prop: 'name', label: 'Name', formatter: (row: any) => `Mr. ${row.name}` }]
+    const wrapper = mount(Table, { props: { columns: fmtCols, data } })
+    expect(wrapper.text()).toContain('Mr. Alice')
+  })
+
+  it('supports showSummary + summaryMethod', () => {
+    const sumCols = [
+      { prop: 'name', label: 'Name' },
+      { prop: 'age', label: 'Age' },
+    ]
+    const wrapper = mount(Table, {
+      props: {
+        columns: sumCols,
+        data,
+        showSummary: true,
+        // summaryMethod 可以返回对象格式，组件用 col.prop 取值
+        summaryMethod: () => ({ name: '合计', age: 60 }),
+      },
+    })
+    expect(wrapper.find('tfoot').exists()).toBe(true)
+    expect(wrapper.text()).toContain('合计')
+    expect(wrapper.text()).toContain('60')
+  })
+
+  it('supports highlightCurrentRow + row click', async () => {
+    const wrapper = mount(Table, { props: { columns, data, highlightCurrentRow: true } })
+    const row = wrapper.find('.ts-table__row')
+    await row.trigger('click')
+    expect(wrapper.emitted('row-click')).toBeTruthy()
+    expect(wrapper.emitted('current-change')).toBeTruthy()
+  })
+
+  it('supports rowKey as string', () => {
+    const wrapper = mount(Table, { props: { columns, data, rowKey: 'name' } })
+    expect(wrapper.find('.ts-table').exists()).toBe(true)
+  })
+
+  it('supports rowKey as function', () => {
+    const wrapper = mount(Table, { props: { columns, data, rowKey: (row: any) => row.name } })
+    expect(wrapper.find('.ts-table').exists()).toBe(true)
+  })
+
+  it('supports rowStyle', () => {
+    const wrapper = mount(Table, { props: { columns, data, rowStyle: { backgroundColor: 'rgb(255, 0, 0)' } } })
+    const row = wrapper.find('.ts-table__row')
+    expect(row.attributes('style')).toContain('background-color')
+  })
+
+  it('supports rowClass function', () => {
+    const wrapper = mount(Table, {
+      props: { columns, data, rowClass: (_row: any, index: number) => index === 0 ? 'first-row' : '' },
+    })
+    const firstRow = wrapper.find('.ts-table__row')
+    expect(firstRow.classes()).toContain('first-row')
+  })
+})

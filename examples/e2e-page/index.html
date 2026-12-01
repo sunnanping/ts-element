@@ -27,12 +27,22 @@
   
   <script type="module">
     import { createApp, h, ref } from 'vue'
-    import { Button, Input, Dialog, Table } from '@ts-element/components'
-    
+    import {
+      Button, Input, Dialog, Table, Select, Badge, Rate, Checkbox, CheckboxGroup,
+      Radio, RadioGroup, Pagination, Tabs, TabPane, Tag, Progress, Avatar,
+      Tooltip, Alert, Divider,
+    } from '@ts-element/components'
+
     const app = createApp({
       setup() {
         const dialogVisible = ref(false)
         const inputVal = ref('hello')
+        const switchVal = ref(false)
+        const checkboxVal = ref(['cb1'])
+        const radioVal = ref('r1')
+        const currentPage = ref(1)
+        const selectVal = ref(undefined)
+
         const tableData = [
           { name: 'Alice', age: 28, role: 'Engineer' },
           { name: 'Bob', age: 32, role: 'Designer' },
@@ -42,6 +52,12 @@
           { prop: 'name', label: 'Name' },
           { prop: 'age', label: 'Age' },
           { prop: 'role', label: 'Role' },
+        ]
+
+        const selectOptions = [
+          { label: 'Option 1', value: 'a' },
+          { label: 'Option 2', value: 'b' },
+          { label: 'Option 3', value: 'c' },
         ]
         
         return () => h('div', [
@@ -79,6 +95,103 @@
           h('div', { class: 'ts-section' }, [
             h('h3', 'Table'),
             h(Table, { columns: tableColumns, data: tableData, border: true }),
+          ]),
+          // 5. Select
+          h('div', { class: 'ts-section' }, [
+            h('h3', 'Select'),
+            h(Select, {
+              modelValue: selectVal.value,
+              'onUpdate:modelValue': v => selectVal.value = v,
+              options: selectOptions,
+              placeholder: 'Please select',
+              style: 'width: 200px',
+            }),
+          ]),
+          // 6. Badge
+          h('div', { class: 'ts-section' }, [
+            h('h3', 'Badge'),
+            h('div', { class: 'e2e-row' }, [
+              h(Badge, { value: 5 }, () => h(Button, { type: 'primary' }, () => 'Messages')),
+              h(Badge, { value: 99, max: 99 }, () => h(Button, { type: 'success' }, () => 'Notifications')),
+            ]),
+          ]),
+          // 7. Rate
+          h('div', { class: 'ts-section' }, [
+            h('h3', 'Rate'),
+            h(Rate, { modelValue: 3, 'onUpdate:modelValue': v => {} }),
+          ]),
+          // 8. Radio
+          h('div', { class: 'ts-section' }, [
+            h('h3', 'Radio'),
+            h(RadioGroup, {
+              modelValue: radioVal.value,
+              'onUpdate:modelValue': v => radioVal.value = v,
+            }, () => [
+              h(Radio, { label: 'r1' }, () => 'Radio 1'),
+              h(Radio, { label: 'r2' }, () => 'Radio 2'),
+              h(Radio, { label: 'r3' }, () => 'Radio 3'),
+            ]),
+          ]),
+          // 9. Pagination
+          h('div', { class: 'ts-section' }, [
+            h('h3', 'Pagination'),
+            h(Pagination, {
+              total: 100,
+              pageSize: 10,
+              currentPage: currentPage.value,
+              'onUpdate:currentPage': v => currentPage.value = v,
+            }),
+          ]),
+          // 10. Tabs
+          h('div', { class: 'ts-section' }, [
+            h('h3', 'Tabs'),
+            h(Tabs, { modelValue: 'tab1' }, () => [
+              h(TabPane, { name: 'tab1', label: 'Tab 1' }, () => 'Content 1'),
+              h(TabPane, { name: 'tab2', label: 'Tab 2' }, () => 'Content 2'),
+              h(TabPane, { name: 'tab3', label: 'Tab 3' }, () => 'Content 3'),
+            ]),
+          ]),
+          // 11. Tag
+          h('div', { class: 'ts-section' }, [
+            h('h3', 'Tag'),
+            h('div', { class: 'e2e-row' }, [
+              h(Tag, { type: 'primary' }, () => 'Primary'),
+              h(Tag, { type: 'success' }, () => 'Success'),
+              h(Tag, { type: 'warning' }, () => 'Warning'),
+              h(Tag, { type: 'danger' }, () => 'Danger'),
+              h(Tag, { type: 'info' }, () => 'Info'),
+            ]),
+          ]),
+          // 12. Divider
+          h('div', { class: 'ts-section' }, [
+            h('h3', 'Divider'),
+            h('div', { style: 'padding: 10px 0' }, [
+              h('span', 'Above line'),
+              h(Divider, null, () => 'Center Text'),
+              h('span', 'Below line'),
+            ]),
+          ]),
+          // 13. Avatar
+          h('div', { class: 'ts-section' }, [
+            h('h3', 'Avatar'),
+            h('div', { class: 'e2e-row' }, [
+              h(Avatar, null, () => 'TS'),
+              h(Avatar, { size: 'small' }, () => 'AB'),
+            ]),
+          ]),
+          // 14. Tooltip
+          h('div', { class: 'ts-section' }, [
+            h('h3', 'Tooltip'),
+            h(Tooltip, { content: 'This is a tooltip content' }, () => h(Button, { class: 'ts-tooltip-trigger' }, () => 'Hover me')),
+          ]),
+          // 15. Alert
+          h('div', { class: 'ts-section' }, [
+            h('h3', 'Alert'),
+            h('div', { class: 'e2e-row' }, [
+              h(Alert, { title: 'Success Alert', type: 'success', closable: false }),
+              h(Alert, { title: 'Warning Alert', type: 'warning', closable: false }),
+              h(Alert, { title: 'Danger Alert', type: 'danger', closable: false }),
+            ]),
           ]),
         ])
       },

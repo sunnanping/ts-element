@@ -1,0 +1,189 @@
+
+Running 1 test using 1 worker
+
+=== PAGE CONTENT (first 1000 chars) ===
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <title>TSElement E2E Test Page</title>
+  <link rel="stylesheet" href="/packages/theme-chalk/dist/index.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "vue": "https://unpkg.com/vue@3.4.38/dist/vue.esm-browser.prod.js",
+      "@ts-element/utils": "/packages/utils/dist/index.js",
+      "@ts-element/hooks": "/packages/hooks/dist/index.js",
+      "@ts-element/locale": "/packages/locale/dist/index.js",
+      "@ts-element/theme-chalk": "/packages/theme-chalk/dist/index.js",
+      "@ts-element/components": "/packages/components/dist/index.js"
+    }
+  }
+  </script>
+  <style>
+    body { padding: 40px; font-family: -apple-system, sans-serif; }
+    .ts-section { margin-bottom: 40px; padding: 20px; border: 1px solid #eee; border-radius: 8px; }
+    .e2e-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  
+  <script type="module">
+    import { createApp,
+=== ERRORS ===
+PAGEERR: The requested module '@ts-element/components' does not provide an export named 'Card'
+
+  ✘  1 [chromium] › e2e\debug.spec.ts:3:1 › DEBUG page loads (9.7s)
+=== PAGE CONTENT (first 1000 chars) ===
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <title>TSElement E2E Test Page</title>
+  <link rel="stylesheet" href="/packages/theme-chalk/dist/index.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "vue": "https://unpkg.com/vue@3.4.38/dist/vue.esm-browser.prod.js",
+      "@ts-element/utils": "/packages/utils/dist/index.js",
+      "@ts-element/hooks": "/packages/hooks/dist/index.js",
+      "@ts-element/locale": "/packages/locale/dist/index.js",
+      "@ts-element/theme-chalk": "/packages/theme-chalk/dist/index.js",
+      "@ts-element/components": "/packages/components/dist/index.js"
+    }
+  }
+  </script>
+  <style>
+    body { padding: 40px; font-family: -apple-system, sans-serif; }
+    .ts-section { margin-bottom: 40px; padding: 20px; border: 1px solid #eee; border-radius: 8px; }
+    .e2e-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  
+  <script type="module">
+    import { createApp,
+=== ERRORS ===
+PAGEERR: The requested module '@ts-element/components' does not provide an export named 'Card'
+
+  ✘  2 [chromium] › e2e\debug.spec.ts:3:1 › DEBUG page loads (retry #1) (13.4s)
+=== PAGE CONTENT (first 1000 chars) ===
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <title>TSElement E2E Test Page</title>
+  <link rel="stylesheet" href="/packages/theme-chalk/dist/index.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "vue": "https://unpkg.com/vue@3.4.38/dist/vue.esm-browser.prod.js",
+      "@ts-element/utils": "/packages/utils/dist/index.js",
+      "@ts-element/hooks": "/packages/hooks/dist/index.js",
+      "@ts-element/locale": "/packages/locale/dist/index.js",
+      "@ts-element/theme-chalk": "/packages/theme-chalk/dist/index.js",
+      "@ts-element/components": "/packages/components/dist/index.js"
+    }
+  }
+  </script>
+  <style>
+    body { padding: 40px; font-family: -apple-system, sans-serif; }
+    .ts-section { margin-bottom: 40px; padding: 20px; border: 1px solid #eee; border-radius: 8px; }
+    .e2e-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  
+  <script type="module">
+    import { createApp,
+=== ERRORS ===
+PAGEERR: The requested module '@ts-element/components' does not provide an export named 'Card'
+
+  ✘  3 [chromium] › e2e\debug.spec.ts:3:1 › DEBUG page loads (retry #2) (12.7s)
+
+
+  1) [chromium] › e2e\debug.spec.ts:3:1 › DEBUG page loads ─────────────────────────────────────────
+
+    Error: expect(locator).not.toHaveText(expected) failed
+
+    Locator:  locator('#app')
+    Expected: not ""
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "not toHaveText" locator('#app') with timeout 5000ms
+      - waiting for locator('#app')
+        13 × locator resolved to <div id="app"></div>
+           - unexpected value ""
+
+
+      20 |   console.log(errors.join('\n') || '(no errors)')
+      21 |   
+    > 22 |   await expect(page.locator('#app')).not.toHaveText('', { timeout: 5000 })
+         |                                          ^
+      23 | })
+      24 |
+        at D:\project\trae\ui\ts-element\e2e\debug.spec.ts:22:42
+
+    Error Context: test-results\debug-DEBUG-page-loads-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).not.toHaveText(expected) failed
+
+    Locator:  locator('#app')
+    Expected: not ""
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "not toHaveText" locator('#app') with timeout 5000ms
+      - waiting for locator('#app')
+        13 × locator resolved to <div id="app"></div>
+           - unexpected value ""
+
+
+      20 |   console.log(errors.join('\n') || '(no errors)')
+      21 |   
+    > 22 |   await expect(page.locator('#app')).not.toHaveText('', { timeout: 5000 })
+         |                                          ^
+      23 | })
+      24 |
+        at D:\project\trae\ui\ts-element\e2e\debug.spec.ts:22:42
+
+    Error Context: test-results\debug-DEBUG-page-loads-chromium-retry1\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\debug-DEBUG-page-loads-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\debug-DEBUG-page-loads-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).not.toHaveText(expected) failed
+
+    Locator:  locator('#app')
+    Expected: not ""
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "not toHaveText" locator('#app') with timeout 5000ms
+      - waiting for locator('#app')
+        12 × locator resolved to <div id="app"></div>
+           - unexpected value ""
+
+
+      20 |   console.log(errors.join('\n') || '(no errors)')
+      21 |   
+    > 22 |   await expect(page.locator('#app')).not.toHaveText('', { timeout: 5000 })
+         |                                          ^
+      23 | })
+      24 |
+        at D:\project\trae\ui\ts-element\e2e\debug.spec.ts:22:42
+
+    Error Context: test-results\debug-DEBUG-page-loads-chromium-retry2\error-context.md
+
+  1 failed
+    [chromium] › e2e\debug.spec.ts:3:1 › DEBUG page loads ──────────────────────────────────────────

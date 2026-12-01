@@ -190,9 +190,11 @@ export const Drawer = defineComponent({
             document.body.style.overflow = 'hidden'
           }
         } else {
-          if (props.lockScroll) {
+          if (props.lockScroll && isClient) {
             document.body.style.overflow = ''
+            document.body.style.paddingRight = ''
           }
+          isVisible.value = false
         }
       }
     )

@@ -17,7 +17,7 @@ export default defineConfig({
   webServer: {
     command: 'node examples/dev-server.mjs',
     url: 'http://localhost:3456',
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: true,
     timeout: 30000,
   },
 })

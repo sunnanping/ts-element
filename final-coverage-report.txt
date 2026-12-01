@@ -1,0 +1,387 @@
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/project/trae/ui/ts-element[39m
+[2m      Coverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m packages/components/__tests__/Tabs.test.ts [2m ([22m[2m9 tests[22m[2m)[22m[33m 722[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/DatePicker.test.ts [2m ([22m[2m17 tests[22m[2m)[22m[33m 685[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/TreeV2.test.ts [2m ([22m[2m15 tests[22m[2m)[22m[33m 940[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Timeline.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[33m 558[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Notification.test.ts [2m ([22m[2m9 tests[22m[2m)[22m[90m 106[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/TimePicker.test.ts [2m ([22m[2m11 tests[22m[2m)[22m[33m 1455[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Table.test.ts [2m ([22m[2m23 tests[22m[2m)[22m[33m 3806[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/TableV2.test.ts [2m ([22m[2m18 tests[22m[2m)[22m[33m 7757[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Calendar.test.ts [2m ([22m[2m12 tests[22m[2m)[22m[33m 5570[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Steps.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[33m 750[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Carousel.test.ts [2m ([22m[2m7 tests[22m[2m)[22m[33m 1468[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/popconfirm.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[33m 390[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Tooltip.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[33m 1639[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Pagination.test.ts [2m ([22m[2m9 tests[22m[2m)[22m[33m 1707[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/page-header.test.ts [2m ([22m[2m7 tests[22m[2m)[22m[33m 624[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Menu.test.ts [2m ([22m[2m7 tests[22m[2m)[22m[33m 1083[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Descriptions.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[33m 1727[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/tree.test.ts [2m ([22m[2m7 tests[22m[2m)[22m[33m 758[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/splitter.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[33m 378[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Message.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[33m 1462[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Dropdown.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[33m 1972[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Space.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[33m 410[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Result.test.ts [2m ([22m[2m11 tests[22m[2m)[22m[33m 1593[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Skeleton.test.ts [2m ([22m[2m11 tests[22m[2m)[22m[33m 2782[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Empty.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[33m 569[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Select.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[33m 788[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/CheckboxGroup.test.ts [2m ([22m[2m7 tests[22m[2m)[22m[33m 1886[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Icon.test.ts [2m ([22m[2m10 tests[22m[2m)[22m[33m 403[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Alert.test.ts [2m ([22m[2m10 tests[22m[2m)[22m[33m 359[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/transfer.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[33m 1806[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/popover.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[33m 1711[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/input-tag.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[33m 1465[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Card.test.ts [2m ([22m[2m7 tests[22m[2m)[22m[33m 418[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/cascader.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[33m 1001[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/MessageBox.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[33m 340[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/rate.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[33m 1517[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/RadioGroup.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[33m 1719[2mms[22m[39m
+stderr | packages/components/__tests__/Progress.test.ts > Progress > clamps percentage to 0-100
+[Vue warn]: Invalid prop: custom validator check failed for prop "percentage". 
+  at <TsProgress percentage=150 ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+ [32m✓[39m packages/components/__tests__/Progress.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[90m 259[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Dialog.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[33m 456[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/color-picker.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[33m 5440[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/upload.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[33m 355[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Checkbox.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[33m 438[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Divider.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[33m 1095[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/input-otp.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[33m 1713[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Badge.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[33m 568[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Radio.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[33m 384[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Tag.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[33m 1055[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/infinite-scroll.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[33m 1777[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Button.test.ts [2m ([22m[2m7 tests[22m[2m)[22m[33m 462[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Avatar.test.ts [2m ([22m[2m7 tests[22m[2m)[22m[33m 1313[2mms[22m[39m
+stderr | packages/components/__tests__/watermark.test.ts > Watermark > renders container with slot content
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\living\nodes\HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\living\generated\HTMLCanvasElement.js:131:58)
+    at generateWatermark (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:90:26)
+    at createWatermarkEl (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:157:23)
+    at mountWatermark (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:206:29)
+    at D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:267:7
+    at D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:3288:40
+    at callWithErrorHandling (D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:200:19)
+    at callWithAsyncErrorHandling (D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:207:17) undefined
+
+stderr | packages/components/__tests__/watermark.test.ts > Watermark > renders with custom content prop
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\living\nodes\HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\living\generated\HTMLCanvasElement.js:131:58)
+    at generateWatermark (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:90:26)
+    at createWatermarkEl (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:157:23)
+    at mountWatermark (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:206:29)
+    at D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:267:7
+    at D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:3288:40
+    at callWithErrorHandling (D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:200:19)
+    at callWithAsyncErrorHandling (D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:207:17) undefined
+
+stderr | packages/components/__tests__/watermark.test.ts > Watermark > applies rotate prop to watermark generation
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\living\nodes\HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\living\generated\HTMLCanvasElement.js:131:58)
+    at generateWatermark (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:90:26)
+    at createWatermarkEl (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:157:23)
+    at mountWatermark (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:206:29)
+    at D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:267:7
+    at D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:3288:40
+    at callWithErrorHandling (D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:200:19)
+    at callWithAsyncErrorHandling (D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:207:17) undefined
+
+stderr | packages/components/__tests__/watermark.test.ts > Watermark > supports font configuration
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\living\nodes\HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\living\generated\HTMLCanvasElement.js:131:58)
+    at generateWatermark (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:90:26)
+    at createWatermarkEl (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:157:23)
+    at mountWatermark (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:206:29)
+    at D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:267:7
+    at D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:3288:40
+    at callWithErrorHandling (D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:200:19)
+    at callWithAsyncErrorHandling (D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:207:17) undefined
+
+stderr | packages/components/__tests__/watermark.test.ts > Watermark > supports custom width and height
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\living\nodes\HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (D:\project\trae\ui\ts-element\node_modules\jsdom\lib\jsdom\living\generated\HTMLCanvasElement.js:131:58)
+    at generateWatermark (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:90:26)
+    at createWatermarkEl (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:157:23)
+    at mountWatermark (D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:206:29)
+    at D:\project\trae\ui\ts-element\packages\components\src\watermark\Watermark.ts:267:7
+    at D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:3288:40
+    at callWithErrorHandling (D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:200:19)
+    at callWithAsyncErrorHandling (D:\project\trae\ui\ts-element\node_modules\@vue\runtime-core\dist\runtime-core.cjs.js:207:17) undefined
+
+ [32m✓[39m packages/components/__tests__/watermark.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[33m 1072[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Form.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[33m 2498[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Input.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[33m 397[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Scrollbar.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[33m 2051[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/mention.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[90m 265[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Switch.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[33m 640[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/Slider.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[33m 1232[2mms[22m[39m
+ [32m✓[39m packages/components/__tests__/tour.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[90m 138[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m58 passed[39m[22m[90m (58)[39m
+[2m      Tests [22m [1m[32m452 passed[39m[22m[90m (452)[39m
+[2m   Start at [22m 17:25:21
+[2m   Duration [22m 406.95s[2m (transform 92.92s, setup 106ms, collect 305.77s, tests 77.93s, environment 1613.88s, prepare 392.82s)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   55.45 |     69.4 |   48.65 |   55.45 |                   
+ src               |       0 |        0 |       0 |       0 |                   
+  index.ts         |       0 |        0 |       0 |       0 | 1-612             
+ src/affix         |       0 |        0 |       0 |       0 |                   
+  Affix.ts         |       0 |        0 |       0 |       0 | 1-240             
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/alert         |   92.39 |     87.5 |      60 |   92.39 |                   
+  Alert.ts         |   98.75 |     91.3 |      75 |   98.75 | 157-158           
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/anchor        |       0 |        0 |       0 |       0 |                   
+  Anchor.ts        |       0 |        0 |       0 |       0 | 1-360             
+  index.ts         |       0 |        0 |       0 |       0 | 1-13              
+ src/autocomplete  |       0 |        0 |       0 |       0 |                   
+  Autocomplete.ts  |       0 |        0 |       0 |       0 | 1-385             
+  index.ts         |       0 |        0 |       0 |       0 | 1-16              
+ src/avatar        |   86.95 |     87.5 |      25 |   86.95 |                   
+  Avatar.ts        |   96.15 |    93.33 |   33.33 |   96.15 | 53-54,101-102     
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/backtop       |       0 |        0 |       0 |       0 |                   
+  Backtop.ts       |       0 |        0 |       0 |       0 | 1-121             
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/badge         |      86 |     91.3 |   33.33 |      86 |                   
+  Badge.ts         |   96.62 |    95.45 |      50 |   96.62 | 47,86-87          
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/border        |       0 |        0 |       0 |       0 |                   
+  Border.ts        |       0 |        0 |       0 |       0 | 1-126             
+  index.ts         |       0 |        0 |       0 |       0 | 1-16              
+ src/breadcrumb    |       0 |        0 |       0 |       0 |                   
+  Breadcrumb.ts    |       0 |        0 |       0 |       0 | 1-97              
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/button        |   91.12 |       75 |      60 |   91.12 |                   
+  Button.ts        |   97.46 |    81.81 |      75 |   97.46 | 127-128,155-156   
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/calendar      |   91.42 |    89.65 |   72.72 |   91.42 |                   
+  Calendar.ts      |   96.48 |    92.85 |      80 |   96.48 | ...31-133,196-197 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/card          |   86.71 |    82.35 |      20 |   86.71 |                   
+  Card.ts          |   94.87 |     87.5 |      25 |   94.87 | ...,65-66,114-115 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/carousel      |   89.86 |       85 |   58.82 |   89.86 |                   
+  Carousel.ts      |   93.22 |    87.17 |    62.5 |   93.22 | ...18,252,291-293 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/cascader      |   82.13 |    73.43 |   38.09 |   82.13 |                   
+  Cascader.ts      |   84.43 |     74.6 |      40 |   84.43 | ...78-283,389-390 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/checkbox      |    89.7 |    85.18 |   66.66 |    89.7 |                   
+  Checkbox.ts      |   95.31 |    88.46 |      75 |   95.31 | ...73-175,190-192 
+  index.ts         |       0 |        0 |       0 |       0 | 1-12              
+ src/collapse      |       0 |        0 |       0 |       0 |                   
+  Collapse.ts      |       0 |        0 |       0 |       0 | 1-225             
+  index.ts         |       0 |        0 |       0 |       0 | 1-12              
+ src/color         |       0 |        0 |       0 |       0 |                   
+  Color.ts         |       0 |        0 |       0 |       0 | 1-116             
+  index.ts         |       0 |        0 |       0 |       0 | 1-16              
+ src/color-picker  |   82.72 |    75.86 |      55 |   82.72 |                   
+  ColorPicker.ts   |   85.57 |    78.57 |   57.89 |   85.57 | ...53-254,316-317 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ ...r-picker-panel |       0 |        0 |       0 |       0 |                   
+  ...ickerPanel.ts |       0 |        0 |       0 |       0 | 1-152             
+  index.ts         |       0 |        0 |       0 |       0 | 1-20              
+ ...onfig-provider |       0 |        0 |       0 |       0 |                   
+  ...igProvider.ts |       0 |        0 |       0 |       0 | 1-92              
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/date-picker   |   79.25 |    68.83 |   66.66 |   79.25 |                   
+  DatePicker.ts    |   82.77 |    69.73 |      70 |   82.77 | ...57-290,357-358 
+  index.ts         |       0 |        0 |       0 |       0 | 1-16              
+ ...e-picker-panel |       0 |        0 |       0 |       0 |                   
+  ...ickerPanel.ts |       0 |        0 |       0 |       0 | 1-280             
+  index.ts         |       0 |        0 |       0 |       0 | 1-16              
+ ...te-time-picker |       0 |        0 |       0 |       0 |                   
+  ...TimePicker.ts |       0 |        0 |       0 |       0 | 1-205             
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/descriptions  |   89.88 |    62.85 |   66.66 |   89.88 |                   
+  Descriptions.ts  |   96.38 |     64.7 |      80 |   96.38 | ...,86-89,245-247 
+  index.ts         |       0 |        0 |       0 |       0 | 1-18              
+ src/dialog        |   83.17 |     62.5 |   57.14 |   83.17 |                   
+  Dialog.ts        |   86.18 |     64.1 |   61.53 |   86.18 | ...72,287,301-302 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/directives    |       0 |        0 |       0 |       0 |                   
+  index.ts         |       0 |        0 |       0 |       0 | 1-15              
+  ...ite-scroll.ts |       0 |        0 |       0 |       0 | 1-132             
+  loading.ts       |       0 |        0 |       0 |       0 | 1-143             
+ src/divider       |   81.94 |    88.88 |   33.33 |   81.94 |                   
+  Divider.ts       |   96.72 |      100 |      50 |   96.72 | 58-59             
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/drawer        |       0 |        0 |       0 |       0 |                   
+  Drawer.ts        |       0 |        0 |       0 |       0 | 1-291             
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/dropdown      |    72.2 |    68.96 |   39.13 |    72.2 |                   
+  Dropdown.ts      |   76.14 |    71.42 |    40.9 |   76.14 | ...30-331,343-346 
+  index.ts         |       0 |        0 |       0 |       0 | 1-19              
+ src/empty         |   86.11 |     82.6 |   33.33 |   86.11 |                   
+  Empty.ts         |   95.87 |    86.36 |      50 |   95.87 | 57,85,94-95       
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/form          |   78.46 |    56.25 |      35 |   78.46 |                   
+  Form.ts          |   80.95 |    58.06 |   36.84 |   80.95 | ...31-342,374-376 
+  index.ts         |       0 |        0 |       0 |       0 | 1-12              
+ src/grid          |       0 |        0 |       0 |       0 |                   
+  Grid.ts          |       0 |        0 |       0 |       0 | 1-222             
+  index.ts         |       0 |        0 |       0 |       0 | 1-20              
+ src/icon          |   89.43 |    78.57 |      60 |   89.43 |                   
+  Icon.ts          |   98.21 |    84.61 |      75 |   98.21 | 109-110           
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/image         |       0 |        0 |       0 |       0 |                   
+  Image.ts         |       0 |        0 |       0 |       0 | 1-298             
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ ...nfinite-scroll |   79.61 |    64.28 |   33.33 |   79.61 |                   
+  ...niteScroll.ts |   88.65 |    69.23 |      40 |   88.65 | ...,83-85,138-139 
+  index.ts         |       0 |        0 |       0 |       0 | 1-16              
+ src/input         |   71.12 |    45.45 |   58.82 |   71.12 |                   
+  Input.ts         |   73.27 |    46.87 |    62.5 |   73.27 | ...49-352,360-361 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/input-number  |       0 |        0 |       0 |       0 |                   
+  InputNumber.ts   |       0 |        0 |       0 |       0 | 1-308             
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/input-otp     |   78.08 |    66.66 |    37.5 |   78.08 |                   
+  InputOTP.ts      |   90.47 |       75 |   42.85 |   90.47 | 33-36,60-61       
+  index.ts         |       0 |        0 |       0 |       0 | 1-10              
+ src/input-tag     |   76.65 |    64.28 |   42.85 |   76.65 |                   
+  InputTag.ts      |   80.55 |    66.66 |      45 |   80.55 | ...00-205,213-214 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/link          |       0 |        0 |       0 |       0 |                   
+  Link.ts          |       0 |        0 |       0 |       0 | 1-106             
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/mention       |    64.1 |       80 |   42.85 |    64.1 |                   
+  Mention.ts       |   74.62 |      100 |      50 |   74.62 | 46-60,64-65       
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/menu          |   69.87 |    46.42 |   29.62 |   69.87 |                   
+  Menu.ts          |    71.4 |    47.27 |   30.76 |    71.4 | ...42-658,677-680 
+  index.ts         |       0 |        0 |       0 |       0 | 1-15              
+ src/message       |    95.2 |    70.73 |   73.33 |    95.2 |                   
+  index.ts         |    95.2 |    70.73 |   73.33 |    95.2 | ...86-187,241-242 
+ src/messagebox    |   80.96 |    65.62 |   29.16 |   80.96 |                   
+  index.ts         |   80.96 |    65.62 |   29.16 |   80.96 | ...84-485,490-494 
+ src/notification  |   96.49 |    63.63 |      80 |   96.49 |                   
+  index.ts         |   96.49 |    63.63 |      80 |   96.49 | 48-49,105-106     
+ src/page-header   |    90.4 |    71.05 |    62.5 |    90.4 |                   
+  PageHeader.ts    |   96.58 |    72.97 |   71.42 |   96.58 | ...48-151,231-232 
+  index.ts         |       0 |        0 |       0 |       0 | 1-16              
+ src/pagination    |   77.08 |    67.27 |   77.27 |   77.08 |                   
+  Pagination.ts    |   79.69 |    68.51 |   80.95 |   79.69 | ...85-302,322-323 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/popconfirm    |   75.76 |    58.62 |      50 |   75.76 |                   
+  Popconfirm.ts    |   78.72 |    60.71 |   52.94 |   78.72 | ...37,251,279-280 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/popover       |   81.75 |     57.5 |   46.66 |   81.75 |                   
+  Popover.ts       |   84.91 |    58.97 |      50 |   84.91 | ...68-270,282-283 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/progress      |   86.55 |    79.31 |      50 |   86.55 |                   
+  Progress.ts      |   90.74 |    82.14 |   66.66 |   90.74 | ...34-143,224-225 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/radio         |   88.38 |       80 |    62.5 |   88.38 |                   
+  Radio.ts         |    95.8 |    85.71 |   71.42 |    95.8 | 124-126,141-143   
+  index.ts         |       0 |        0 |       0 |       0 | 1-12              
+ src/rate          |   88.92 |    80.48 |   61.53 |   88.92 |                   
+  Rate.ts          |   92.44 |     82.5 |   66.66 |   92.44 | ...47-248,275-276 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ ...esize-observer |       0 |        0 |       0 |       0 |                   
+  ...zeObserver.ts |       0 |        0 |       0 |       0 | 1-81              
+  index.ts         |       0 |        0 |       0 |       0 | 1-16              
+ src/result        |   91.09 |    94.73 |   33.33 |   91.09 |                   
+  Result.ts        |   98.51 |      100 |      50 |   98.51 | 132-133           
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/scrollbar     |   59.21 |    55.55 |      25 |   59.21 |                   
+  Scrollbar.ts     |   61.88 |    57.69 |   28.57 |   61.88 | ...24-232,241-242 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/segmented     |       0 |        0 |       0 |       0 |                   
+  Segmented.ts     |       0 |        0 |       0 |       0 | 1-233             
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/select        |   71.99 |    62.68 |   33.33 |   71.99 |                   
+  Select.ts        |   73.67 |    63.63 |   34.78 |   73.67 | ...50,452,468-469 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/select-v2     |       0 |        0 |       0 |       0 |                   
+  SelectV2.ts      |       0 |        0 |       0 |       0 | 1-334             
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/skeleton      |   84.61 |    69.56 |      40 |   84.61 |                   
+  Skeleton.ts      |   91.08 |    72.72 |      50 |   91.08 | 41-51,153-155     
+  index.ts         |       0 |        0 |       0 |       0 | 1-12              
+ src/slider        |   76.96 |    68.62 |   38.46 |   76.96 |                   
+  Slider.ts        |   79.24 |       70 |   41.66 |   79.24 | ...79-284,368-369 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/space         |   86.86 |    78.57 |   33.33 |   86.86 |                   
+  Space.ts         |   97.72 |    84.61 |      50 |   97.72 | 85-86             
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/splitter      |   80.68 |    83.67 |   57.89 |   80.68 |                   
+  Splitter.ts      |   83.92 |    85.41 |   61.11 |   83.92 | ...84-386,444-446 
+  index.ts         |       0 |        0 |       0 |       0 | 1-18              
+ src/statistic     |       0 |        0 |       0 |       0 |                   
+  Statistic.ts     |       0 |        0 |       0 |       0 | 1-144             
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/steps         |   86.81 |       56 |   66.66 |   86.81 |                   
+  Steps.ts         |   94.08 |    58.33 |      80 |   94.08 | ...96-100,199-201 
+  index.ts         |       0 |        0 |       0 |       0 | 1-17              
+ src/switch        |   86.53 |    71.42 |      50 |   86.53 |                   
+  Switch.ts        |    93.1 |       75 |   66.66 |    93.1 | 79-85,122,142-143 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/table         |   93.34 |    74.11 |   66.66 |   93.34 |                   
+  Table.ts         |   95.68 |       75 |      70 |   95.68 | ...50,412,437-438 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/table-v2      |   91.33 |    72.82 |   55.55 |   91.33 |                   
+  TableV2.ts       |   93.62 |    73.62 |   58.82 |   93.62 | ...67-369,436-437 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/tabs          |      93 |       90 |    87.5 |      93 |                   
+  Tabs.ts          |   98.88 |     92.3 |   93.33 |   98.88 | 265-267           
+  index.ts         |       0 |        0 |       0 |       0 | 1-17              
+ src/tag           |   87.96 |     92.3 |      60 |   87.96 |                   
+  Tag.ts           |   97.93 |      100 |      75 |   97.93 | 94-95             
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/time-picker   |   89.43 |    73.33 |   55.55 |   89.43 |                   
+  TimePicker.ts    |   93.61 |    75.86 |   58.82 |   93.61 | ...11-217,232-233 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/time-select   |       0 |        0 |       0 |       0 |                   
+  TimeSelect.ts    |       0 |        0 |       0 |       0 | 1-240             
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/timeline      |   87.79 |    62.96 |      50 |   87.79 |                   
+  Timeline.ts      |   96.39 |    65.38 |   66.66 |   96.39 | ...54,158,190-192 
+  index.ts         |       0 |        0 |       0 |       0 | 1-19              
+ src/tooltip       |   79.49 |    66.66 |   45.45 |   79.49 |                   
+  Tooltip.ts       |   83.33 |    69.23 |      50 |   83.33 | ...80,192,225-226 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/tour          |   30.18 |    55.55 |    7.69 |   30.18 |                   
+  Tour.ts          |   30.88 |     62.5 |    8.33 |   30.88 | ...62-464,467-468 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/transfer      |   76.84 |    73.01 |   52.38 |   76.84 |                   
+  Transfer.ts      |   78.92 |    74.19 |      55 |   78.92 | ...66-395,405-406 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/tree          |    77.4 |    79.72 |   53.12 |    77.4 |                   
+  Tree.ts          |   80.24 |    80.82 |   54.83 |   80.24 | ...41-446,487-489 
+  index.ts         |       0 |        0 |       0 |       0 | 1-18              
+ src/tree-select   |       0 |        0 |       0 |       0 |                   
+  TreeSelect.ts    |       0 |        0 |       0 |       0 | 1-521             
+  index.ts         |       0 |        0 |       0 |       0 | 1-16              
+ src/tree-v2       |   92.01 |    82.35 |   83.87 |   92.01 |                   
+  TreeV2.ts        |   94.31 |    83.16 |   86.66 |   94.31 | ...08-310,437-438 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/typography    |       0 |        0 |       0 |       0 |                   
+  Typography.ts    |       0 |        0 |       0 |       0 | 1-396             
+  index.ts         |       0 |        0 |       0 |       0 | 1-21              
+ src/upload        |   64.35 |       50 |   33.33 |   64.35 |                   
+  Upload.ts        |   66.56 |    52.17 |      35 |   66.56 | ...94,309,317-318 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+ src/watermark     |   60.24 |    46.66 |   76.92 |   60.24 |                   
+  Watermark.ts     |   62.34 |    48.27 |   83.33 |   62.34 | ...85-294,313-314 
+  index.ts         |       0 |        0 |       0 |       0 | 1-11              
+-------------------|---------|----------|---------|---------|-------------------

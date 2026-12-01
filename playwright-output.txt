@@ -1,0 +1,20 @@
+
+Running 15 tests using 5 workers
+
+  ✓   1 [chromium] › e2e\components.spec.ts:11:1 › Input value binding (4.1s)
+  ✓   6 [chromium] › e2e\components.spec.ts:48:1 › Badge render (2.7s)
+  ✓   7 [chromium] › e2e\components.spec.ts:55:1 › Rate render (3.3s)
+  ✓   2 [chromium] › e2e\components.spec.ts:3:1 › Button renders variants (5.8s)
+  ✓   3 [chromium] › e2e\components.spec.ts:30:1 › Table renders rows (5.2s)
+  ✓   8 [chromium] › e2e\components.spec.ts:62:1 › Radio group selection (3.9s)
+  ✓   4 [chromium] › e2e\components.spec.ts:19:1 › Dialog open/close (8.0s)
+  ✓   5 [chromium] › e2e\components.spec.ts:38:1 › Select dropdown and selection (9.3s)
+  ✓   9 [chromium] › e2e\components.spec.ts:70:1 › Pagination page change (5.0s)
+  ✓  11 [chromium] › e2e\components.spec.ts:85:1 › Tag render (6.8s)
+  ✓  12 [chromium] › e2e\components.spec.ts:92:1 › Divider render (5.6s)
+  ✓  10 [chromium] › e2e\components.spec.ts:77:1 › Tabs switch (8.5s)
+  ✓  13 [chromium] › e2e\components.spec.ts:99:1 › Avatar render (5.5s)
+  ✓  15 [chromium] › e2e\components.spec.ts:112:1 › Alert render (4.4s)
+  ✓  14 [chromium] › e2e\components.spec.ts:105:1 › Tooltip hover (7.3s)
+
+  15 passed (1.0m)
