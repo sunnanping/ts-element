@@ -30,18 +30,18 @@ app.use(TSElement)
 
 ## 基础用法
 
-:::demo
-```vue
-<template>
-  <TsInput v-model="text" placeholder="Enter here..." />
-</template>
+<DemoBlock name="Input" source="<TsInput v-model='text' placeholder='请输入内容...' clearable />">
+  <TsInput v-model="text" placeholder="请输入内容..." clearable />
+  <p style="margin: 12px 0 0; font-size: 13px; color: var(--vp-c-text-2)">
+    当前值：{{ text || '空' }}
+  </p>
+</DemoBlock>
 
 <script setup>
 import { ref } from 'vue'
+
 const text = ref('')
 </script>
-```
-:::
 
 ## 属性
 

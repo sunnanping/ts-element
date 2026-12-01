@@ -30,19 +30,18 @@ app.use(TSElement)
 
 ## 基础用法
 
-:::demo
-```vue
-<template>
-  <TsTabPane></TsTabPane>
-</template>
+<DemoBlock name="Tabs" source="<TsTabs v-model='active'><TsTabPane label='标签一' name='one'>...</TsTabPane></TsTabs>">
+  <TsTabs v-model="active">
+    <TsTabPane label="标签一" name="one">第一个标签页的内容</TsTabPane>
+    <TsTabPane label="标签二" name="two">第二个标签页的内容</TsTabPane>
+  </TsTabs>
+</DemoBlock>
 
 <script setup>
-import { TsTabPane } from 'ts-element'
+import { ref } from 'vue'
 
-// 标签页 — replace with real props for your use case
+const active = ref('one')
 </script>
-```
-:::
 
 ## 属性
 

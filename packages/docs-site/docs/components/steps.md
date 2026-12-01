@@ -30,19 +30,13 @@ app.use(TSElement)
 
 ## Basic Usage
 
-:::demo
-```vue
-<template>
-  <TsStep></TsStep>
-</template>
-
-<script setup>
-import { TsStep } from 'ts-element'
-
-// 步骤条 — replace with real props for your use case
-</script>
-```
-:::
+<DemoBlock name="Steps" source="<TsSteps :active='1'><TsStep title='Step 1' /></TsSteps>">
+  <TsSteps :active="1">
+    <TsStep title="Step 1" description="Finished" />
+    <TsStep title="Step 2" description="In progress" />
+    <TsStep title="Step 3" description="Pending" />
+  </TsSteps>
+</DemoBlock>
 
 ## Props
 

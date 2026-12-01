@@ -1,10 +1,23 @@
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { resolve } from 'path'
 import dts from 'vite-plugin-dts'
 
+// 给 defineComponent 调用加 PURE 注解，使下游打包器能将未使用的组件从单 chunk 产物中摇掉
+function pureDefineComponent(): Plugin {
+  return {
+    name: 'ts-element:pure-define-component',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!/[\\/]packages[\\/]components[\\/]src[\\/]/.test(id) || !id.endsWith('.ts')) return null
+      if (!code.includes('defineComponent(')) return null
+      return code.replace(/\bdefineComponent\(/g, '/* @__PURE__ */ defineComponent(')
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [vue(), dts({ rollupTypes: true })],
+  plugins: [pureDefineComponent(), vue(), dts({ rollupTypes: true })],
   resolve: {
     alias: {
       '@ts-element/utils': resolve(__dirname, '../utils/src/index.ts'),

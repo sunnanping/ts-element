@@ -30,19 +30,10 @@ app.use(TSElement)
 
 ## 基础用法
 
-:::demo
-```vue
-<template>
-  <TsAlert></TsAlert>
-</template>
-
-<script setup>
-import { TsAlert } from 'ts-element'
-
-// 警告 — replace with real props for your use case
-</script>
-```
-:::
+<DemoBlock name="Alert" source="<TsAlert type='success' title='成功' closable />">
+  <TsAlert type="success" title="成功" description="这是一条成功提示。" closable show-icon />
+  <TsAlert type="warning" title="警告" description="这是一条警告提示。" closable show-icon style="margin-top: 12px" />
+</DemoBlock>
 
 ## 属性
 

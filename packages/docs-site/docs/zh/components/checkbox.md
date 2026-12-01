@@ -30,19 +30,19 @@ app.use(TSElement)
 
 ## 基础用法
 
-:::demo
-```vue
-<template>
-  <TsCheckbox></TsCheckbox>
-</template>
+<DemoBlock name="Checkbox" source="<TsCheckbox v-model='checked' label='apple'>苹果</TsCheckbox>">
+  <TsCheckboxGroup>
+    <TsCheckbox v-model="checked" label="apple">苹果</TsCheckbox>
+    <TsCheckbox v-model="checked" label="banana">香蕉</TsCheckbox>
+    <TsCheckbox v-model="checked" label="orange">橙子</TsCheckbox>
+  </TsCheckboxGroup>
+</DemoBlock>
 
 <script setup>
-import { TsCheckbox } from 'ts-element'
+import { ref } from 'vue'
 
-// 多选 — replace with real props for your use case
+const checked = ref(['apple'])
 </script>
-```
-:::
 
 ## 属性
 

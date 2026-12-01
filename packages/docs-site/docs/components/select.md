@@ -30,22 +30,22 @@ app.use(TSElement)
 
 ## Basic Usage
 
-:::demo
-```vue
-<template>
-  <TsSelect v-model="val" :options="options" placeholder="Select one" />
-</template>
+<ClientOnly>
+  <DemoBlock name="Select" source="<TsSelect v-model='value' :options='options' />">
+    <TsSelect v-model="value" :options="options" placeholder="Select one" />
+  </DemoBlock>
+</ClientOnly>
 
 <script setup>
 import { ref } from 'vue'
-const val = ref('')
+
+const value = ref('')
 const options = [
-  { label: 'Option 1', value: 'opt1' },
-  { label: 'Option 2', value: 'opt2' },
+  { label: 'Option 1', value: 'option1' },
+  { label: 'Option 2', value: 'option2' },
+  { label: 'Option 3', value: 'option3' },
 ]
 </script>
-```
-:::
 
 ## Props
 

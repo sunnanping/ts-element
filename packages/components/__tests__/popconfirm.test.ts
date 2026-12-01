@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { h } from 'vue'
+import { h, nextTick } from 'vue'
 import { Popconfirm } from '../src/popconfirm/Popconfirm'
 
 describe('Popconfirm', () => {
@@ -67,6 +67,60 @@ describe('Popconfirm', () => {
     const cancelBtn = wrapper.find('.ts-popconfirm__btn--cancel')
     await cancelBtn.trigger('click')
     expect(wrapper.emitted('cancel')).toBeTruthy()
+    vi.useRealTimers()
+  })
+
+  it('shows and hides with hover trigger', async () => {
+    vi.useFakeTimers()
+    const wrapper = mount(Popconfirm, {
+      props: { trigger: 'hover' },
+      slots: { default: makeTrigger() },
+    })
+    await wrapper.find('.trigger').trigger('mouseenter')
+    vi.runAllTimers()
+    expect(wrapper.find('.ts-popconfirm').exists()).toBe(true)
+    await wrapper.find('.trigger').trigger('mouseleave')
+    vi.runAllTimers()
+    await nextTick()
+    expect(wrapper.find('.ts-popconfirm').exists()).toBe(false)
+
+    // popover 上的 mouseenter 取消隐藏定时器
+    await wrapper.find('.trigger').trigger('mouseenter')
+    vi.runAllTimers()
+    await wrapper.find('.ts-popconfirm').trigger('mouseenter')
+    await wrapper.find('.ts-popconfirm').trigger('mouseleave')
+    vi.runAllTimers()
+    await nextTick()
+    expect(wrapper.find('.ts-popconfirm').exists()).toBe(false)
+    vi.useRealTimers()
+  })
+
+  it('shows and hides with focus trigger', async () => {
+    vi.useFakeTimers()
+    const wrapper = mount(Popconfirm, {
+      props: { trigger: 'focus' },
+      slots: { default: makeTrigger() },
+    })
+    await wrapper.find('.trigger').trigger('focus')
+    vi.runAllTimers()
+    expect(wrapper.find('.ts-popconfirm').exists()).toBe(true)
+    await wrapper.find('.trigger').trigger('blur')
+    vi.runAllTimers()
+    await nextTick()
+    expect(wrapper.find('.ts-popconfirm').exists()).toBe(false)
+    vi.useRealTimers()
+  })
+
+  it('closes on document click outside', async () => {
+    vi.useFakeTimers()
+    const wrapper = mount(Popconfirm, { slots: { default: makeTrigger() } })
+    await wrapper.find('.trigger').trigger('click')
+    vi.runAllTimers()
+    expect(wrapper.find('.ts-popconfirm').exists()).toBe(true)
+    document.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    vi.runAllTimers()
+    await nextTick()
+    expect(wrapper.find('.ts-popconfirm').exists()).toBe(false)
     vi.useRealTimers()
   })
 })

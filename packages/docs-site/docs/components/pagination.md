@@ -30,19 +30,15 @@ app.use(TSElement)
 
 ## Basic Usage
 
-:::demo
-```vue
-<template>
-  <TsPagination></TsPagination>
-</template>
+<DemoBlock name="Pagination" source="<TsPagination v-model:current-page='page' :total='100' />">
+  <TsPagination v-model:current-page="page" :total="100" :page-size="10" />
+</DemoBlock>
 
 <script setup>
-import { TsPagination } from 'ts-element'
+import { ref } from 'vue'
 
-// 分页 — replace with real props for your use case
+const page = ref(1)
 </script>
-```
-:::
 
 ## Props
 

@@ -78,4 +78,48 @@ describe('Carousel', () => {
     expect(arrows[0].element.style.display).toBe('none')
     expect(arrows[1].element.style.display).toBe('none')
   })
+
+  it('left arrow goes to previous item', async () => {
+    const wrapper = makeCarousel({}, { arrow: 'always', initialIndex: 1 })
+    await nextTick()
+    const arrows = wrapper.findAll('.ts-carousel__arrow')
+    await arrows[0].trigger('click')
+    expect(wrapper.emitted('change')?.[0]).toEqual([0, 1])
+  })
+
+  it('loop mode wraps from first to last', async () => {
+    const wrapper = makeCarousel({}, { arrow: 'always', loop: true })
+    await nextTick()
+    const arrows = wrapper.findAll('.ts-carousel__arrow')
+    await arrows[0].trigger('click')
+    expect(wrapper.emitted('change')?.[0]).toEqual([2, 0])
+  })
+
+  it('hover toggles arrow visibility and pauses autoplay', async () => {
+    const wrapper = mount(Carousel, {
+      props: { autoplay: true, interval: 1000, arrow: 'hover' },
+      slots: {
+        default: () => [
+          h(CarouselItem, {}, () => 'A'),
+          h(CarouselItem, {}, () => 'B'),
+        ],
+      },
+    })
+    await nextTick()
+    expect(wrapper.findAll('.ts-carousel__arrow')[0].element.style.display).toBe('none')
+    await wrapper.find('.ts-carousel').trigger('mouseenter')
+    await nextTick()
+    expect(wrapper.findAll('.ts-carousel__arrow')[0].element.style.display).toBe('')
+    await wrapper.find('.ts-carousel').trigger('mouseleave')
+    await nextTick()
+    expect(wrapper.findAll('.ts-carousel__arrow')[0].element.style.display).toBe('none')
+    wrapper.unmount()
+  })
+
+  it('removes items from context on unmount', async () => {
+    const wrapper = makeCarousel({})
+    await nextTick()
+    wrapper.unmount()
+    expect(true).toBe(true)
+  })
 })

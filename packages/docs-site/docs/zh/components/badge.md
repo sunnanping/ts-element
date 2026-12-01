@@ -30,19 +30,11 @@ app.use(TSElement)
 
 ## 基础用法
 
-:::demo
-```vue
-<template>
-  <TsBadge></TsBadge>
-</template>
-
-<script setup>
-import { TsBadge } from 'ts-element'
-
-// 徽标 — replace with real props for your use case
-</script>
-```
-:::
+<DemoBlock name="Badge" source="<TsBadge value='12'><TsButton>Messages</TsButton></TsBadge>">
+  <TsBadge value="12"><TsButton>Messages</TsButton></TsBadge>
+  <TsBadge :value="5" type="primary"><TsButton>Replies</TsButton></TsBadge>
+  <TsBadge is-dot><TsButton>Updates</TsButton></TsBadge>
+</DemoBlock>
 
 ## 属性
 

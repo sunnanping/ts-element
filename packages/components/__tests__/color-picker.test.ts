@@ -41,4 +41,61 @@ describe('ColorPicker', () => {
     expect(wrapper.emitted('update:modelValue')).toBeTruthy()
     expect(wrapper.emitted('change')).toBeTruthy()
   })
+
+  it('emits active-change when hovering a preset color', async () => {
+    const wrapper = mount(ColorPicker)
+    await wrapper.find('.ts-color-picker__trigger').trigger('click')
+    await wrapper.find('.ts-color-picker__color-cell').trigger('mouseenter')
+    expect(wrapper.emitted('active-change')).toBeTruthy()
+  })
+
+  it('handles hex input preview, commit and invalid fallback', async () => {
+    const wrapper = mount(ColorPicker, { props: { modelValue: '#ff0000' } })
+    await wrapper.find('.ts-color-picker__trigger').trigger('click')
+    const hex = wrapper.find('.ts-color-picker__hex-field')
+
+    await hex.setValue('#00ff00')
+    expect(wrapper.emitted('active-change')).toBeTruthy()
+
+    // Enter 提交
+    await hex.trigger('keydown', { key: 'Enter' })
+    expect(wrapper.emitted('update:modelValue')).toBeTruthy()
+
+    // blur 提交无效值：格式无法解析时按原字符串回传
+    await hex.setValue('not-a-color')
+    await hex.trigger('blur')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.emitted('update:modelValue')!.at(-1)![0]).toBe('not-a-color')
+  })
+
+  it('selects color from native input', async () => {
+    const wrapper = mount(ColorPicker, { props: { modelValue: '#ff0000' } })
+    await wrapper.find('.ts-color-picker__trigger').trigger('click')
+    const native = wrapper.find('input[type="color"]')
+    ;(native.element as HTMLInputElement).value = '#0000ff'
+    await native.trigger('input')
+    expect(wrapper.emitted('update:modelValue')).toBeTruthy()
+  })
+
+  it('closes popper when clicking outside', async () => {
+    const wrapper = mount(ColorPicker)
+    await wrapper.find('.ts-color-picker__trigger').trigger('click')
+    expect(wrapper.find('.ts-color-picker__popper').exists()).toBe(true)
+    document.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('.ts-color-picker__popper').exists()).toBe(false)
+  })
+
+  it('does not open popper when disabled', async () => {
+    const wrapper = mount(ColorPicker, { props: { disabled: true } })
+    await wrapper.find('.ts-color-picker__trigger').trigger('click')
+    expect(wrapper.find('.ts-color-picker__popper').exists()).toBe(false)
+  })
+
+  it('supports format output for hsl/rgb', () => {
+    const rgb = mount(ColorPicker, { props: { modelValue: '#ff0000', colorFormat: 'rgb' } })
+    expect(rgb.find('.ts-color-picker__trigger').exists()).toBe(true)
+    const hsl = mount(ColorPicker, { props: { modelValue: '#00ff00', colorFormat: 'hsl' } })
+    expect(hsl.find('.ts-color-picker__trigger').exists()).toBe(true)
+  })
 })

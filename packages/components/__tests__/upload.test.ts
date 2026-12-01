@@ -39,4 +39,146 @@ describe('Upload', () => {
     await input.trigger('change')
     expect(wrapper.emitted('change')).toBeTruthy()
   })
+
+  it('renders file list item and removes a file', async () => {
+    const wrapper = mount(Upload, { props: { autoUpload: false } })
+    const input = wrapper.find('input[type="file"]') as any
+    Object.defineProperty(input.element, 'files', {
+      value: [new File(['a'], 'a.txt')] as unknown as FileList,
+      configurable: true,
+    })
+    await input.trigger('change')
+    expect(wrapper.findAll('.ts-upload-list__item').length).toBe(1)
+    expect(wrapper.text()).toContain('a.txt')
+    await wrapper.find('.ts-upload-list__remove').trigger('click')
+    expect(wrapper.emitted('remove')).toBeTruthy()
+    expect(wrapper.findAll('.ts-upload-list__item').length).toBe(0)
+  })
+
+  it('emits exceed when limit is reached', async () => {
+    const wrapper = mount(Upload, { props: { autoUpload: false, limit: 1 } })
+    const input = wrapper.find('input[type="file"]') as any
+    Object.defineProperty(input.element, 'files', {
+      value: [new File(['a'], 'a.txt')] as unknown as FileList,
+      configurable: true,
+    })
+    await input.trigger('change')
+    Object.defineProperty(input.element, 'files', {
+      value: [new File(['b'], 'b.txt')] as unknown as FileList,
+      configurable: true,
+    })
+    await input.trigger('change')
+    expect(wrapper.emitted('exceed')).toBeTruthy()
+    expect(wrapper.findAll('.ts-upload-list__item').length).toBe(1)
+  })
+
+  it('handles drop and dragover in drag mode', async () => {
+    const wrapper = mount(Upload, { props: { drag: true, autoUpload: false } })
+    const draggerEl = wrapper.find('.ts-upload-dragger').element as HTMLElement
+    draggerEl.dispatchEvent(new Event('dragover', { bubbles: true, cancelable: true }))
+    const file = new File(['x'], 'drop.txt')
+    const dropEvent = new Event('drop', { bubbles: true, cancelable: true }) as any
+    dropEvent.dataTransfer = { files: [file] }
+    draggerEl.dispatchEvent(dropEvent)
+    await wrapper.vm.$nextTick()
+    expect(wrapper.emitted('change')).toBeTruthy()
+    expect(wrapper.text()).toContain('drop.txt')
+  })
+
+  it('clicks the hidden input when trigger is clicked', async () => {
+    const wrapper = mount(Upload, { props: { autoUpload: false }, attachTo: document.body })
+    const input = wrapper.find('input[type="file"]').element as HTMLInputElement
+    const clickSpy = vi.spyOn(input, 'click')
+    await wrapper.find('button.ts-upload-btn').trigger('click')
+    expect(clickSpy).toHaveBeenCalled()
+    wrapper.unmount()
+  })
+
+  it('uploads automatically and emits progress/success', async () => {
+    const xhrMock: any = {
+      upload: {},
+      open: vi.fn(),
+      setRequestHeader: vi.fn(),
+      send: vi.fn(),
+      abort: vi.fn(),
+      readyState: 1,
+      status: 200,
+      responseText: '{"ok":true}',
+    }
+    const OriginalXhr = globalThis.XMLHttpRequest
+    ;(globalThis as any).XMLHttpRequest = vi.fn(() => xhrMock)
+
+    const wrapper = mount(Upload, { props: { action: '/upload' } })
+    const input = wrapper.find('input[type="file"]') as any
+    Object.defineProperty(input.element, 'files', {
+      value: [new File(['a'], 'a.txt')] as unknown as FileList,
+      configurable: true,
+    })
+    await input.trigger('change')
+    expect(xhrMock.send).toHaveBeenCalled()
+
+    xhrMock.upload.onprogress({ lengthComputable: true, loaded: 50, total: 100 })
+    xhrMock.onload()
+    await wrapper.vm.$nextTick()
+    expect(wrapper.emitted('progress')).toBeTruthy()
+    expect(wrapper.emitted('success')).toBeTruthy()
+    expect(wrapper.emitted('success')?.[0][0]).toEqual({ ok: true })
+
+    ;(globalThis as any).XMLHttpRequest = OriginalXhr
+  })
+
+  it('emits error when upload fails', async () => {
+    const xhrMock: any = {
+      upload: {},
+      open: vi.fn(),
+      setRequestHeader: vi.fn(),
+      send: vi.fn(),
+      abort: vi.fn(),
+      readyState: 1,
+      status: 500,
+      responseText: '',
+    }
+    const OriginalXhr = globalThis.XMLHttpRequest
+    ;(globalThis as any).XMLHttpRequest = vi.fn(() => xhrMock)
+
+    const wrapper = mount(Upload, { props: { action: '/upload' } })
+    const input = wrapper.find('input[type="file"]') as any
+    Object.defineProperty(input.element, 'files', {
+      value: [new File(['a'], 'a.txt')] as unknown as FileList,
+      configurable: true,
+    })
+    await input.trigger('change')
+    xhrMock.onload()
+    await wrapper.vm.$nextTick()
+    expect(wrapper.emitted('error')).toBeTruthy()
+    expect((wrapper.emitted('error')?.[0][0] as Error).message).toContain('HTTP 500')
+
+    ;(globalThis as any).XMLHttpRequest = OriginalXhr
+  })
+
+  it('cleans up on unmount without throwing', async () => {
+    const xhrMock: any = {
+      upload: {},
+      open: vi.fn(),
+      setRequestHeader: vi.fn(),
+      send: vi.fn(),
+      abort: vi.fn(),
+      readyState: 1,
+      status: 200,
+      responseText: '',
+    }
+    const OriginalXhr = globalThis.XMLHttpRequest
+    ;(globalThis as any).XMLHttpRequest = vi.fn(() => xhrMock)
+
+    const wrapper = mount(Upload, { props: { action: '/upload' } })
+    const input = wrapper.find('input[type="file"]') as any
+    Object.defineProperty(input.element, 'files', {
+      value: [new File(['a'], 'a.txt')] as unknown as FileList,
+      configurable: true,
+    })
+    await input.trigger('change')
+    wrapper.unmount()
+    expect(wrapper.exists()).toBe(false)
+    ;(globalThis as any).XMLHttpRequest = OriginalXhr
+  })
 })

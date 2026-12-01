@@ -173,4 +173,26 @@ describe('Table', () => {
     const firstRow = wrapper.find('.ts-table__row')
     expect(firstRow.classes()).toContain('first-row')
   })
+
+  it('renders with default props', () => {
+    const wrapper = mount(Table)
+    expect(wrapper.find('.ts-table').exists()).toBe(true)
+    expect(wrapper.find('.ts-table__empty-text').exists()).toBe(true)
+  })
+
+  it('emits row-dblclick when double clicking a row', async () => {
+    const wrapper = mount(Table, { props: { columns, data } })
+    await wrapper.find('.ts-table__row').trigger('dblclick')
+    expect(wrapper.emitted('row-dblclick')).toBeTruthy()
+    expect(wrapper.emitted('row-dblclick')?.[0][0]).toEqual(data[0])
+  })
+
+  it('toggles selection checkbox on and off', async () => {
+    const selColumns = [{ type: 'selection' as const }, { prop: 'name', label: 'Name' }]
+    const wrapper = mount(Table, { props: { columns: selColumns, data } })
+    const checkbox = () => wrapper.findAll('input[type="checkbox"]')[0]
+    await checkbox().setValue(true)
+    await checkbox().setValue(false)
+    expect(wrapper.emitted('select')!.length).toBe(2)
+  })
 })

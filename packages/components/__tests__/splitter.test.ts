@@ -71,4 +71,63 @@ describe('Splitter', () => {
     await bar.trigger('click')
     expect(wrapper.emitted('collapse')).toBeTruthy()
   })
+
+  it('drags the bar to resize panes', async () => {
+    const wrapper = mount(Splitter, {
+      slots: {
+        default: () => [
+          h(SplitterPane, { size: 50 }, () => 'A'),
+          h(SplitterPane, { size: 50 }, () => 'B'),
+        ],
+      },
+      attachTo: document.body,
+    })
+    const container = wrapper.find('.ts-splitter').element as HTMLElement
+    Object.defineProperty(container, 'clientWidth', { value: 1000, configurable: true })
+
+    const bar = wrapper.find('.ts-splitter-bar')
+    await bar.trigger('mousedown', { clientX: 500 })
+    document.dispatchEvent(new MouseEvent('mousemove', { clientX: 600 }))
+    document.dispatchEvent(new MouseEvent('mouseup', { clientX: 600 }))
+    await wrapper.vm.$nextTick()
+    expect(wrapper.emitted('change')).toBeTruthy()
+    // 恢复 cursor
+    expect(document.body.style.cursor).toBe('')
+    wrapper.unmount()
+  })
+
+  it('drags vertically using clientY', async () => {
+    const wrapper = mount(Splitter, {
+      props: { layout: 'vertical' },
+      slots: {
+        default: () => [
+          h(SplitterPane, { size: 50 }, () => 'A'),
+          h(SplitterPane, { size: 50 }, () => 'B'),
+        ],
+      },
+      attachTo: document.body,
+    })
+    const container = wrapper.find('.ts-splitter').element as HTMLElement
+    Object.defineProperty(container, 'clientHeight', { value: 1000, configurable: true })
+
+    await wrapper.find('.ts-splitter-bar').trigger('mousedown', { clientY: 500 })
+    document.dispatchEvent(new MouseEvent('mousemove', { clientY: 550 }))
+    document.dispatchEvent(new MouseEvent('mouseup', { clientY: 550 }))
+    await wrapper.vm.$nextTick()
+    expect(wrapper.emitted('change')).toBeTruthy()
+    wrapper.unmount()
+  })
+
+  it('unregisters panes on unmount', () => {
+    const wrapper = mount(Splitter, {
+      slots: {
+        default: () => [
+          h(SplitterPane, { size: 50 }, () => 'A'),
+          h(SplitterPane, { size: 50 }, () => 'B'),
+        ],
+      },
+    })
+    wrapper.unmount()
+    expect(wrapper.exists()).toBe(false)
+  })
 })

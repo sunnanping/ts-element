@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { h } from 'vue'
+import { h, nextTick } from 'vue'
 import { Popover } from '../src/popover/Popover'
 
 describe('Popover', () => {
@@ -62,5 +62,53 @@ describe('Popover', () => {
       slots: { default: makeTrigger() },
     })
     expect(wrapper.find('.ts-popover__title').text()).toBe('My Title')
+  })
+
+  it('hides on mouseleave for hover trigger', async () => {
+    vi.useFakeTimers()
+    const wrapper = mount(Popover, {
+      props: { content: 'hover', trigger: 'hover', hideAfter: 100 },
+      slots: { default: makeTrigger() },
+    })
+    await wrapper.find('.trigger').trigger('mouseenter')
+    vi.runAllTimers()
+    expect(wrapper.find('.ts-popover').exists()).toBe(true)
+    await wrapper.find('.trigger').trigger('mouseleave')
+    vi.runAllTimers()
+    await nextTick()
+    expect(wrapper.find('.ts-popover').exists()).toBe(false)
+    vi.useRealTimers()
+  })
+
+  it('shows on focus trigger and hides on blur', async () => {
+    vi.useFakeTimers()
+    const wrapper = mount(Popover, {
+      props: { content: 'focus', trigger: 'focus', hideAfter: 100 },
+      slots: { default: makeTrigger() },
+    })
+    await wrapper.find('.trigger').trigger('focus')
+    vi.runAllTimers()
+    expect(wrapper.find('.ts-popover').exists()).toBe(true)
+    await wrapper.find('.trigger').trigger('blur')
+    vi.runAllTimers()
+    await nextTick()
+    expect(wrapper.find('.ts-popover').exists()).toBe(false)
+    vi.useRealTimers()
+  })
+
+  it('closes on document click outside', async () => {
+    vi.useFakeTimers()
+    const wrapper = mount(Popover, {
+      props: { content: 'outside' },
+      slots: { default: makeTrigger() },
+    })
+    await wrapper.find('.trigger').trigger('click')
+    vi.runAllTimers()
+    expect(wrapper.find('.ts-popover').exists()).toBe(true)
+    document.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    vi.runAllTimers()
+    await nextTick()
+    expect(wrapper.find('.ts-popover').exists()).toBe(false)
+    vi.useRealTimers()
   })
 })

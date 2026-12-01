@@ -79,4 +79,41 @@ describe('TimePicker', () => {
     const input = wrapper.find('input[type="time"]')
     expect(input.attributes('placeholder')).toBe('请选时间')
   })
+
+  it('tracks focus/blur state for single input', async () => {
+    const wrapper = mount(TimePicker)
+    const input = wrapper.find('input[type="time"]')
+    await input.trigger('focus')
+    expect(wrapper.classes()).toContain('ts-time-picker--focused')
+    await input.trigger('blur')
+    expect(wrapper.classes()).not.toContain('ts-time-picker--focused')
+  })
+
+  it('tracks focus/blur state for range inputs and clears both', async () => {
+    const wrapper = mount(TimePicker, {
+      props: { range: true, modelValue: ['10:00:00', '11:00:00'], clearable: true },
+    })
+    const inputs = wrapper.findAll('input[type="time"]')
+    await inputs[0].trigger('focus')
+    expect(wrapper.classes()).toContain('ts-time-picker--focused')
+    await inputs[0].trigger('blur')
+    expect(wrapper.classes()).not.toContain('ts-time-picker--focused')
+
+    await inputs[1].trigger('focus')
+    await inputs[1].trigger('blur')
+
+    const clear = wrapper.find('.ts-time-picker__clear')
+    expect(clear.exists()).toBe(true)
+    await clear.trigger('click')
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([['', '']])
+  })
+
+  it('emits range value when second input changes', async () => {
+    const wrapper = mount(TimePicker, { props: { range: true } })
+    const inputs = wrapper.findAll('input[type="time"]')
+    ;(inputs[1].element as HTMLInputElement).value = '12:00:00'
+    await inputs[1].trigger('input')
+    const emitted = wrapper.emitted('update:modelValue')![0][0] as string[]
+    expect(emitted[1]).toBe('12:00:00')
+  })
 })

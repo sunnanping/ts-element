@@ -41,6 +41,9 @@
     "vue": "^3.4.0",
     "vue-tsc": "^2.0.0"
   },
+  "overrides": {
+    "@microsoft/api-extractor": "7.59.4"
+  },
   "engines": {
     "node": ">=18.0.0"
   }

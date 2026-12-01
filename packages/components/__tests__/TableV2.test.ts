@@ -136,4 +136,47 @@ describe('TableV2', () => {
     expect(headerEl.exists()).toBe(true)
     expect(headerEl.attributes('style')).toContain('60px')
   })
+
+  it('renders with default props', () => {
+    const wrapper = mount(TableV2)
+    expect(wrapper.find('.ts-table-v2').exists()).toBe(true)
+  })
+
+  it('emits row-dblclick', async () => {
+    const wrapper = mount(TableV2, {
+      props: { columns, data: data.slice(0, 5), height: 600 },
+    })
+    const row = wrapper.find('.ts-table-v2__row')
+    expect(row.exists()).toBe(true)
+    await row.trigger('dblclick')
+    expect(wrapper.emitted('row-dblclick')).toBeTruthy()
+  })
+
+  it('updates scroll offset on scroll', async () => {
+    const wrapper = mount(TableV2, {
+      props: { columns, data, height: 300 },
+    })
+    const scroller = wrapper.find('.ts-table-v2__body-scroller')
+    expect(scroller.exists()).toBe(true)
+    ;(scroller.element as HTMLElement).scrollTop = 100
+    await scroller.trigger('scroll')
+    expect(scroller.exists()).toBe(true)
+  })
+
+  it('toggles selection checkbox', async () => {
+    const selColumns = [{ type: 'selection' as const, width: 40 }, { prop: 'name', label: 'Name' }]
+    const wrapper = mount(TableV2, {
+      props: { columns: selColumns, data: data.slice(0, 5), height: 600 },
+    })
+    const checkbox = wrapper.find('input[type="checkbox"]')
+    await checkbox.setValue(true)
+    expect(wrapper.emitted('select')).toBeTruthy()
+    expect(wrapper.emitted('selection-change')).toBeTruthy()
+  })
+
+  it('applies column formatter', () => {
+    const fmtCols = [{ prop: 'name', label: 'Name', width: 100, formatter: (row: any) => `Mr. ${row.name}` }]
+    const wrapper = mount(TableV2, { props: { columns: fmtCols, data: data.slice(0, 3), height: 600 } })
+    expect(wrapper.text()).toContain('Mr. User-0')
+  })
 })

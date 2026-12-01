@@ -33,4 +33,63 @@ describe('Slider', () => {
     const wrapper = mount(Slider, { props: { showStops: true, step: 20 } })
     expect(wrapper.find('.ts-slider__stops').exists()).toBe(true)
   })
+
+  it('drags single handle and emits new value', async () => {
+    const wrapper = mount(Slider, {
+      props: { modelValue: 10, tooltipVisible: true },
+      attachTo: document.body,
+    })
+    const slider = wrapper.find('.ts-slider').element as HTMLElement
+    slider.getBoundingClientRect = () =>
+      ({ left: 0, top: 0, width: 100, height: 10, right: 100, bottom: 10 }) as DOMRect
+
+    const handle = wrapper.find('.ts-slider__handle')
+    await handle.trigger('mousedown', { clientX: 10 })
+    expect(wrapper.find('.ts-slider__tooltip').exists()).toBe(true)
+    window.dispatchEvent(new MouseEvent('mousemove', { clientX: 50 }))
+    window.dispatchEvent(new MouseEvent('mouseup', { clientX: 50 }))
+
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([50])
+    expect(wrapper.emitted('input')?.[0]).toEqual([50])
+    expect(wrapper.emitted('change')).toBeTruthy()
+    wrapper.unmount()
+  })
+
+  it('drags range handles and clamps crossing values', async () => {
+    const wrapper = mount(Slider, {
+      props: { range: true, modelValue: [20, 80] },
+      attachTo: document.body,
+    })
+    const slider = wrapper.find('.ts-slider').element as HTMLElement
+    slider.getBoundingClientRect = () =>
+      ({ left: 0, top: 0, width: 100, height: 10, right: 100, bottom: 10 }) as DOMRect
+
+    const handles = wrapper.findAll('.ts-slider__handle')
+    await handles[0].trigger('mousedown', { clientX: 20 })
+    window.dispatchEvent(new MouseEvent('mousemove', { clientX: 95 }))
+    window.dispatchEvent(new MouseEvent('mouseup', { clientX: 95 }))
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([[80, 80]])
+
+    await handles[1].trigger('mousedown', { clientX: 80 })
+    window.dispatchEvent(new MouseEvent('mousemove', { clientX: 5 }))
+    window.dispatchEvent(new MouseEvent('mouseup', { clientX: 5 }))
+    const last = wrapper.emitted('update:modelValue')!.at(-1)![0] as number[]
+    expect(last[1]).toBe(last[0])
+    wrapper.unmount()
+  })
+
+  it('does not drag when disabled', async () => {
+    const wrapper = mount(Slider, { props: { disabled: true } })
+    await wrapper.find('.ts-slider__handle').trigger('mousedown', { clientX: 10 })
+    window.dispatchEvent(new MouseEvent('mousemove', { clientX: 50 }))
+    expect(wrapper.emitted('update:modelValue')).toBeFalsy()
+  })
+
+  it('applies tooltip placement and custom class', () => {
+    const wrapper = mount(Slider, {
+      props: { tooltipVisible: true, placement: 'bottom', class: 'custom-slider' },
+    })
+    expect(wrapper.classes()).toContain('custom-slider')
+    expect(wrapper.find('.ts-slider__tooltip').classes()).toContain('is-bottom')
+  })
 })

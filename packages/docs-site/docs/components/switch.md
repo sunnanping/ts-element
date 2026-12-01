@@ -30,19 +30,15 @@ app.use(TSElement)
 
 ## Basic Usage
 
-:::demo
-```vue
-<template>
-  <TsSwitch></TsSwitch>
-</template>
+<DemoBlock name="Switch" source="<TsSwitch v-model='enabled' />">
+  <TsSwitch v-model="enabled" />
+</DemoBlock>
 
 <script setup>
-import { TsSwitch } from 'ts-element'
+import { ref } from 'vue'
 
-// 开关 — replace with real props for your use case
+const enabled = ref(true)
 </script>
-```
-:::
 
 ## Props
 

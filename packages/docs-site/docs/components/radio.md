@@ -30,19 +30,19 @@ app.use(TSElement)
 
 ## Basic Usage
 
-:::demo
-```vue
-<template>
-  <TsRadio></TsRadio>
-</template>
+<DemoBlock name="Radio" source="<TsRadioGroup><TsRadio v-model='picked' label='A'>A</TsRadio></TsRadioGroup>">
+  <TsRadioGroup>
+    <TsRadio v-model="picked" label="Option A">Option A</TsRadio>
+    <TsRadio v-model="picked" label="Option B">Option B</TsRadio>
+    <TsRadio v-model="picked" label="Option C">Option C</TsRadio>
+  </TsRadioGroup>
+</DemoBlock>
 
 <script setup>
-import { TsRadio } from 'ts-element'
+import { ref } from 'vue'
 
-// 单选 — replace with real props for your use case
+const picked = ref('Option A')
 </script>
-```
-:::
 
 ## Props
 

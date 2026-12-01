@@ -30,19 +30,11 @@ app.use(TSElement)
 
 ## 基础用法
 
-:::demo
-```vue
-<template>
-  <TsDivider></TsDivider>
-</template>
-
-<script setup>
-import { TsDivider } from 'ts-element'
-
-// 分割线 — replace with real props for your use case
-</script>
-```
-:::
+<DemoBlock name="Divider" source="<TsDivider />">
+  <p style="margin: 0">分割线上方的内容</p>
+  <TsDivider />
+  <p style="margin: 0">分割线下方的内容</p>
+</DemoBlock>
 
 ## 属性
 
