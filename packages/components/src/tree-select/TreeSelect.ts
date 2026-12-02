@@ -138,26 +138,12 @@ const findNode = (
   return null
 }
 
-// 扁平化所有节点
-const flattenNodes = (
-  nodes: TreeSelectNodeData[],
-  config: TreeSelectPropsConfig,
-  acc: TreeSelectNodeData[] = []
-): TreeSelectNodeData[] => {
-  for (const node of nodes) {
-    acc.push(node)
-    flattenNodes(getChildren(node, config), config, acc)
-  }
-  return acc
-}
-
 // 过滤树
 const filterTree = (
   nodes: TreeSelectNodeData[],
   keyword: string,
   config: TreeSelectPropsConfig
 ): TreeSelectNodeData[] => {
-  if (!keyword) return nodes
   const result: TreeSelectNodeData[] = []
   for (const node of nodes) {
     const label = getLabel(node, config).toLowerCase()
@@ -203,8 +189,6 @@ export const TreeSelect = defineComponent({
     )
 
     const isMultiple = computed(() => props.multiple || props.showCheckbox)
-
-    const currentFlat = computed(() => flattenNodes(props.data, props.props))
 
     const filteredData = computed(() => {
       if (props.filterable && inputValue.value) {
@@ -296,7 +280,6 @@ export const TreeSelect = defineComponent({
     }
 
     const handleDocumentClick = (e: MouseEvent) => {
-      if (!visible.value) return
       const target = e.target as Node
       if (wrapperRef.value && !wrapperRef.value.contains(target)
           && popperRef.value && !popperRef.value.contains(target)) {
@@ -329,14 +312,10 @@ export const TreeSelect = defineComponent({
     const popperStyle = computed<CSSProperties>(() => {
       const width = props.dropdownWidth
         ? (typeof props.dropdownWidth === 'number' ? `${props.dropdownWidth}px` : props.dropdownWidth)
-        : wrapperRef.value
-          ? `${wrapperRef.value.offsetWidth}px`
-          : 'auto'
+        : `${wrapperRef.value!.offsetWidth}px`
       return {
         width,
-        maxHeight: props.dropdownHeight
-          ? (typeof props.dropdownHeight === 'number' ? `${props.dropdownHeight}px` : props.dropdownHeight)
-          : undefined,
+        maxHeight: typeof props.dropdownHeight === 'number' ? `${props.dropdownHeight}px` : props.dropdownHeight,
       }
     })
 

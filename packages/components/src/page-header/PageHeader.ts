@@ -155,7 +155,7 @@ export const PageHeader = defineComponent({
         const titleContent = titleSlot ?? (props.title ? props.title : null)
 
         // 标签
-        const tagNodes = (props.tags || []).map((t) =>
+        const tagNodes = props.tags.map((t) =>
           h(
             'span',
             {

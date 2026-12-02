@@ -106,11 +106,11 @@ export const Cascader = defineComponent({
     // query
     const query = ref('')
 
-    const labelKey = computed(() => props.props?.label || 'label')
-    const valueKey = computed(() => props.props?.value || 'value')
-    const childrenKey = computed(() => props.props?.children || 'children')
-    const disabledKey = computed(() => props.props?.disabled || 'disabled')
-    const isLeafKey = computed(() => props.props?.isLeaf || 'isLeaf')
+    const labelKey = computed(() => props.props.label || 'label')
+    const valueKey = computed(() => props.props.value || 'value')
+    const childrenKey = computed(() => props.props.children || 'children')
+    const disabledKey = computed(() => props.props.disabled || 'disabled')
+    const isLeafKey = computed(() => props.props.isLeaf || 'isLeaf')
 
     watch(
       () => props.modelValue,
@@ -196,7 +196,7 @@ export const Cascader = defineComponent({
       for (let i = 0; i < Math.max(base.length, hoverLevels.length); i++) {
         merged.push(hoverLevels[i] || base[i])
       }
-      return merged.length > 0 ? merged : [props.options]
+      return merged
     })
 
     const toggleDropdown = () => {

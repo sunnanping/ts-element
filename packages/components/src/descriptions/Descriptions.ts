@@ -58,9 +58,9 @@ export const Descriptions = defineComponent({
     /**
      * 收集所有 item
      */
-    function collectItems(slot?: Slot): VNode[] {
+    function collectItems(slot: Slot): VNode[] {
       const children: VNode[] = []
-      const raw = slot?.() || []
+      const raw = slot()
       for (const node of raw) {
         if (node.type && (node.type as any).name === 'TsDescriptionsItem') {
           children.push(node)
@@ -97,7 +97,7 @@ export const Descriptions = defineComponent({
     }
 
     return () => {
-      const items = collectItems(slots.default)
+      const items = slots.default ? collectItems(slots.default) : []
       const rows = buildRows(items, column.value)
 
       const header: any[] = []

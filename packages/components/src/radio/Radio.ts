@@ -119,12 +119,7 @@ export const RadioGroup = defineComponent({
     },
   },
   emits: ['update:modelValue', 'change'],
-  setup(props, { emit, slots }) {
-    const handleChange = (val: string | number | boolean) => {
-      emit('update:modelValue', val)
-      emit('change', val)
-    }
-
+  setup(props, { slots }) {
     return () =>
       h('div', {
         class: [

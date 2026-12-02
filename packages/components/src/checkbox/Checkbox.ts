@@ -126,7 +126,7 @@ export const Checkbox = defineComponent({
               onChange: handleChange,
             }),
           ]),
-          h('span', { class: 'ts-checkbox__label' }, slots.default?.() || String(props.label)),
+          h('span', { class: 'ts-checkbox__label' }, slots.default ? slots.default() : String(props.label)),
         ]
       )
   },
@@ -168,12 +168,7 @@ export const CheckboxGroup = defineComponent({
     },
   },
   emits: ['update:modelValue', 'change'],
-  setup(props, { emit, slots }) {
-    const handleChange = (val: unknown[]) => {
-      emit('update:modelValue', val)
-      emit('change', val)
-    }
-
+  setup(props, { slots }) {
     return () =>
       h('div', {
         class: [

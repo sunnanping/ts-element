@@ -112,8 +112,6 @@ export const Splitter = defineComponent({
       const collapsedCount = panes.value.filter(p => p.collapsed).length
       const nonCollapsed = panes.value.filter(p => !p.collapsed)
 
-      if (nonCollapsed.length === 0) return
-
       // 分配大小
       const equal = (total - collapsedCount * 0) / nonCollapsed.length
       panes.value.forEach(p => {
@@ -140,14 +138,6 @@ export const Splitter = defineComponent({
 
     provide(SplitterKey, ctx)
 
-    // 监听 layout 变化，重新计算 ctx
-    computed(() => {
-      ctx.layout = props.layout
-      ctx.dragging = dragging.value
-      ctx.barSize = props.barSize
-      return null
-    })
-
     const handleDragStart = (index: number, e: MouseEvent) => {
       dragging.value = true
       const startPos = props.layout === 'horizontal' ? e.clientX : e.clientY
@@ -157,8 +147,8 @@ export const Splitter = defineComponent({
 
       const startSizeA = paneA.size
       const containerSize = props.layout === 'horizontal'
-        ? containerRef.value?.clientWidth ?? 100
-        : containerRef.value?.clientHeight ?? 100
+        ? containerRef.value!.clientWidth
+        : containerRef.value!.clientHeight
 
       const onMove = (ev: MouseEvent) => {
         const currentPos = props.layout === 'horizontal' ? ev.clientX : ev.clientY

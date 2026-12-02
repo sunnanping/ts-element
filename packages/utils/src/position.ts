@@ -36,10 +36,12 @@ export interface PositionOptions {
 }
 
 function getRect(el: HTMLElement | Window): DOMRect {
-  if (el instanceof Window) {
-    return new DOMRect(0, 0, el.innerWidth, el.innerHeight)
+  // jsdom / 部分环境下 window 不是 Window 构造器的实例，改用能力检测
+  if (typeof (el as HTMLElement).getBoundingClientRect !== 'function') {
+    const win = el as Window
+    return new DOMRect(0, 0, win.innerWidth, win.innerHeight)
   }
-  return el.getBoundingClientRect()
+  return (el as HTMLElement).getBoundingClientRect()
 }
 
 /**
@@ -70,7 +72,8 @@ export function computePosition(options: PositionOptions): PositionResult {
 
     if (!isOverflow(pos, targetRect, boundaryRect, padding)) {
       if (autoShift) {
-        return shiftPosition(pos, targetRect, boundaryRect, padding)
+        // shiftPosition 只负责边界修正，需要保留当前实际生效的 placement
+        return { ...shiftPosition(pos, targetRect, boundaryRect, padding), placement: p }
       }
       return { top: pos.top, left: pos.left, placement: p }
     }
@@ -79,7 +82,7 @@ export function computePosition(options: PositionOptions): PositionResult {
   // 都溢出了，返回第一个尝试的结果
   const pos = tryPosition(placement, referenceRect, targetRect, offset)
   if (autoShift) {
-    return shiftPosition(pos, targetRect, boundaryRect, padding)
+    return { ...shiftPosition(pos, targetRect, boundaryRect, padding), placement }
   }
   return { top: pos.top, left: pos.left, placement }
 }

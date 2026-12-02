@@ -37,9 +37,9 @@ export const Skeleton = defineComponent({
       animated: props.animated,
     })
 
-    function collectItems(slot?: Slot): VNode[] {
+    function collectItems(slot: Slot): VNode[] {
       const children: VNode[] = []
-      const raw = slot?.() || []
+      const raw = slot()
       for (const node of raw) {
         if (node.type && (node.type as any).name === 'TsSkeletonItem') {
           children.push(node)
@@ -128,7 +128,7 @@ export const SkeletonItem = defineComponent({
       const base = VARIANT_SIZE_MAP[props.variant] || VARIANT_SIZE_MAP.p
       const styleWidth = props.width !== '' ? (typeof props.width === 'number' ? `${props.width}px` : props.width) : base.width
       const styleHeight = props.height !== '' ? (typeof props.height === 'number' ? `${props.height}px` : props.height) : base.height
-      const borderRadius = base.borderRadius || (props.variant === 'circle' ? '50%' : '4px')
+      const borderRadius = base.borderRadius || '4px'
 
       return h(
         'div',

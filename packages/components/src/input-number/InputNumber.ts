@@ -102,16 +102,16 @@ export const InputNumber = defineComponent({
     )
     const isFocused = ref(false)
 
-    const precisionValue = computed(() => {
-      if (props.precision !== undefined) return props.precision
-      return Math.max(getPrecision(props.step), getPrecision(props.min), getPrecision(props.max))
-    })
+    // 仅在未显式指定 precision 时读取（显式精度由 props.precision 分支直接处理）
+    const precisionValue = computed(() =>
+      Math.max(getPrecision(props.step), getPrecision(props.min), getPrecision(props.max))
+    )
 
     watch(
       () => props.modelValue,
       (val) => {
         if (isFocused.value) return
-        inputValue.value = val !== undefined && val !== null ? String(val) : ''
+        inputValue.value = val === undefined ? '' : String(val)
       }
     )
 

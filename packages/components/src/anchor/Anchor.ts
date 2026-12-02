@@ -216,11 +216,6 @@ export const Anchor = defineComponent({
       context.activeLink = val
     })
 
-    const handleClick = (link: string, event: MouseEvent) => {
-      emit('click', link, event)
-      scrollTo(link)
-    }
-
     onMounted(() => {
       scrollContainer.value = getContainer()
       nextTick(() => {

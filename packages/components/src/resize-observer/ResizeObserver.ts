@@ -40,7 +40,6 @@ const TsResizeObserver = defineComponent({
       const Ctor: DOMRO | undefined = (globalThis as any).ResizeObserver
       if (!Ctor) return
 
-      ro?.disconnect()
       ro = new Ctor((entries: ResizeObserverEntry[]) => {
         entries.forEach((entry) => props.onResize!(entry))
       })

@@ -1,5 +1,5 @@
 import type { App, PropType, ExtractPropTypes, InjectionKey } from 'vue'
-import { defineComponent, h, ref, computed, inject, provide, watch } from 'vue'
+import { defineComponent, h, ref, computed, inject, provide, watch, onMounted } from 'vue'
 
 export interface CollapseContext {
   activeNames: (string | number)[]
@@ -133,6 +133,9 @@ export const CollapseItem = defineComponent({
       }
     }
 
+    // 内容挂载后测量高度，用于展开动画
+    onMounted(updateHeight)
+
     // 过渡效果
     const contentStyle = computed(() => {
       if (!isActive.value) {
@@ -205,7 +208,6 @@ export const CollapseItem = defineComponent({
                 {
                   ref: contentRef,
                   class: 'ts-collapse-item__content',
-                  onMounted: updateHeight,
                 },
                 slots.default?.()
               ),

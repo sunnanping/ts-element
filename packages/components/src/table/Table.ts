@@ -1,5 +1,5 @@
 import type { App, PropType, ExtractPropTypes, VNode } from 'vue'
-import { defineComponent, h, ref, computed, watch, reactive, nextTick } from 'vue'
+import { defineComponent, h, ref, shallowRef, computed, watch, reactive, nextTick } from 'vue'
 
 export interface TableColumn {
   prop?: string
@@ -109,7 +109,7 @@ export const Table = defineComponent({
   props: tableProps,
   emits: ['select', 'select-all', 'selection-change', 'sort-change', 'row-click', 'row-dblclick', 'current-change', 'expand-change'],
   setup(props, { emit, slots }) {
-    const currentRow = ref<Record<string, unknown> | null>(null)
+    const currentRow = shallowRef<Record<string, unknown> | null>(null)
     const selectedRows = ref<Record<string, unknown>[]>([])
     const expandedRows = reactive<Set<string | number>>(new Set())
     const sortState = reactive<Record<string, 'ascending' | 'descending' | null>>({})

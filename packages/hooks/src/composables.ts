@@ -5,7 +5,7 @@
  * EP 官方没有提供等价 hooks，这是 TSElement 为提升 DX 额外提供的能力
  */
 
-import { ref, reactive, computed, provide, inject, type Ref } from 'vue'
+import { ref, reactive, computed, provide, inject, watch, type Ref } from 'vue'
 
 // ============= useDialog =============
 
@@ -83,7 +83,7 @@ export function useFormItem(options: UseFormItemOptions) {
       state.error = null
     } else {
       state.status = 'error'
-      state.error = result.errors[0]?.message ?? 'Validation failed'
+      state.error = result.errors[0].message
     }
 
     return result.valid
@@ -221,8 +221,10 @@ export function useDraggable(): UseDraggableResult {
   const onDragStart = (e: DragEvent, index: number) => {
     dragging.value = true
     sourceIndex.value = index
-    e.dataTransfer?.setData('text/plain', String(index))
-    e.dataTransfer!.effectAllowed = 'move'
+    if (e.dataTransfer) {
+      e.dataTransfer.setData('text/plain', String(index))
+      e.dataTransfer.effectAllowed = 'move'
+    }
   }
 
   const onDragOver = (e: DragEvent, index: number) => {
@@ -286,12 +288,12 @@ export interface UseFormResult {
 }
 
 export function useForm(options: UseFormOptions): UseFormResult {
-  const { validateValue } = require('@ts-element/utils') as typeof import('@ts-element/utils')
   const originalModel = JSON.parse(JSON.stringify(options.model.value))
   const isDirty = ref(false)
   const isValid = ref<boolean | null>(null)
 
   const validate = async () => {
+    const { validateValue } = await import('@ts-element/utils')
     const rules = options.rules ?? {}
     let allValid = true
 
@@ -308,6 +310,7 @@ export function useForm(options: UseFormOptions): UseFormResult {
   }
 
   const validateField = async (field: string | string[]) => {
+    const { validateValue } = await import('@ts-element/utils')
     const fields = Array.isArray(field) ? field : [field]
     const rules = options.rules ?? {}
     let allValid = true
@@ -335,15 +338,13 @@ export function useForm(options: UseFormOptions): UseFormResult {
   }
 
   // 监听 model 变化
-  import('vue').then(({ watch }) => {
-    watch(
-      () => JSON.stringify(options.model.value),
-      () => {
-        isDirty.value = JSON.stringify(options.model.value) !== JSON.stringify(originalModel)
-      },
-      { deep: true }
-    )
-  })
+  watch(
+    () => JSON.stringify(options.model.value),
+    () => {
+      isDirty.value = JSON.stringify(options.model.value) !== JSON.stringify(originalModel)
+    },
+    { deep: true }
+  )
 
   return { validate, validateField, resetFields, clearValidate, isDirty, isValid }
 }

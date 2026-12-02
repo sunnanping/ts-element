@@ -1,5 +1,5 @@
 import type { App, PropType, ExtractPropTypes, VNode } from 'vue'
-import { defineComponent, h, ref, computed, reactive } from 'vue'
+import { defineComponent, h, ref, shallowRef, computed, reactive } from 'vue'
 import { createFixedVirtual } from '@ts-element/utils'
 import type { TableColumn, TableSize } from '../table/Table'
 
@@ -91,7 +91,7 @@ export const TableV2 = defineComponent({
   props: tableV2Props,
   emits: tableV2Emits,
   setup(props, { emit, slots }) {
-    const currentRow = ref<Record<string, unknown> | null>(null)
+    const currentRow = shallowRef<Record<string, unknown> | null>(null)
     const selectedRows = ref<Record<string, unknown>[]>([])
     const sortState = reactive<Record<string, 'ascending' | 'descending' | null>>({})
     const scrollOffset = ref(0)

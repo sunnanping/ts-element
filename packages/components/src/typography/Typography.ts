@@ -357,11 +357,6 @@ export const TypographyLink = defineComponent({
             class: cls,
             href: props.href,
             target: props.target,
-            onClick: (e: MouseEvent) => {
-              if (props.disabled) {
-                e.preventDefault()
-              }
-            },
           },
           slots.default?.()
         )

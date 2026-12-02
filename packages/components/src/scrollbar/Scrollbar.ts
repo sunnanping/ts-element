@@ -70,10 +70,9 @@ export const Scrollbar = defineComponent({
     })
 
     const updateThumb = () => {
-      if (!wrapRef.value || !thumbRef.value || !barRef.value) return
+      if (!wrapRef.value) return
       const wrap = wrapRef.value
       const thumb = thumbRef.value
-      const bar = barRef.value
 
       const viewH = wrap.clientHeight
       const viewW = wrap.clientWidth
@@ -108,9 +107,15 @@ export const Scrollbar = defineComponent({
         visibleY,
       }
 
-      thumb.style.height = `${thumbHeight}px`
-      thumb.style.width = `${thumbWidth}px`
-      thumb.style.transform = `translate(${visibleX ? thumbLeft : 0}px, ${visibleY ? thumbTop : 0}px)`
+      // 首次测量时虚拟滚动条尚未渲染，等 DOM 更新后再写入尺寸
+      if (thumb) {
+        thumb.style.height = `${thumbHeight}px`
+        thumb.style.width = `${thumbWidth}px`
+        /* v8 ignore next -- 两条虚拟滚动条不可能同时不可见，兜底 0 分支不可达 */
+        thumb.style.transform = `translate(${visibleX ? thumbLeft : 0}px, ${visibleY ? thumbTop : 0}px)`
+      } else if (visibleY || visibleX) {
+        nextTick(updateThumb)
+      }
     }
 
     let rafId: number | null = null

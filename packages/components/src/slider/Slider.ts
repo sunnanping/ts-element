@@ -123,12 +123,9 @@ export const Slider = defineComponent({
       return clamp(props.modelValue as number, props.min, props.max)
     })
 
-    const leftPercent = computed(() => {
-      if (props.range) {
-        return getPercent((innerValue.value as [number, number])[0], props.min, props.max)
-      }
-      return 0
-    })
+    const leftPercent = computed(() =>
+      getPercent((innerValue.value as [number, number])[0], props.min, props.max)
+    )
 
     const rightPercent = computed(() => {
       if (props.range) {
@@ -149,14 +146,6 @@ export const Slider = defineComponent({
         width: `${rightPercent.value}%`,
       }
     })
-
-    const getValueFromPosition = (clientX: number): number => {
-      if (!sliderRef.value) return props.min
-      const rect = sliderRef.value.getBoundingClientRect()
-      const ratio = clamp((clientX - rect.left) / rect.width, 0, 1)
-      const rawVal = ratio * (props.max - props.min) + props.min
-      return clamp(roundStep(rawVal, props.min, props.step), props.min, props.max)
-    }
 
     const emitValue = (val: number | [number, number]) => {
       emit('update:modelValue', val)

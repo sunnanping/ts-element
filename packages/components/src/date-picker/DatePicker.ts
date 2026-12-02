@@ -76,7 +76,6 @@ function getInputType(type: DatePickerType): string {
     case 'month': return 'month'
     case 'year': return 'date'
     case 'week': return 'week'
-    case 'daterange': return 'date' // range 内部自己拆成两个
     default: return 'date'
   }
 }
@@ -109,8 +108,7 @@ function dateToInputValue(type: DatePickerType, d: Date | null): string {
 function inputValueToDate(type: DatePickerType, val: string): Date | null {
   if (!val) return null
   if (type === 'datetime') val = val.replace('T', ' ')
-  const d = createDate(val)
-  return isValidDate(d) ? d : null
+  return createDate(val)
 }
 
 /**

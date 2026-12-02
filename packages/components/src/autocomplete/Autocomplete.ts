@@ -205,7 +205,6 @@ export const Autocomplete = defineComponent({
 
     const handleSelect = (index: number) => {
       const item = currentSuggestions.value[index]
-      if (!item) return
       emit('update:modelValue', item.value)
       emit('select', item)
       emit('change', item.value)
@@ -250,7 +249,6 @@ export const Autocomplete = defineComponent({
 
     // 点击外部关闭
     const handleDocumentClick = (e: MouseEvent) => {
-      if (!visible.value) return
       const target = e.target as Node
       if (wrapperRef.value && !wrapperRef.value.contains(target)) {
         visible.value = false
@@ -278,12 +276,9 @@ export const Autocomplete = defineComponent({
       props.class,
     ])
 
-    const popperStyle = computed<CSSProperties>(() => {
-      if (!wrapperRef.value) return {}
-      return {
-        width: `${wrapperRef.value.offsetWidth}px`,
-      }
-    })
+    const popperStyle = computed<CSSProperties>(() => ({
+      width: `${wrapperRef.value!.offsetWidth}px`,
+    }))
 
     return () => {
       const inputChildren: any[] = []
@@ -348,10 +343,6 @@ export const Autocomplete = defineComponent({
             ),
           ])
         : null
-
-      if (isLoading.value && visible.value) {
-        listEl && null
-      }
 
       return h(
         'div',

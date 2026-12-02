@@ -150,24 +150,15 @@ export const ColorPicker = defineComponent({
       const target = e.target as HTMLInputElement
       hexInput.value = target.value
       // 即时预览
-      try {
-        const formatted = formatByFormat(target.value)
-        activeColor.value = target.value
-        emit('active-change', formatted)
-      } catch {
-        // 忽略无效输入
-      }
+      const formatted = formatByFormat(target.value)
+      activeColor.value = target.value
+      emit('active-change', formatted)
     }
 
     const commitHex = () => {
-      try {
-        const hex = normalizeToHex(hexInput.value)
-        hexInput.value = hex
-        selectColor(hex)
-      } catch {
-        // 恢复原值
-        hexInput.value = normalizeToHex(props.modelValue)
-      }
+      const hex = normalizeToHex(hexInput.value)
+      hexInput.value = hex
+      selectColor(hex)
     }
 
     const handleNativeColor = (e: Event) => {

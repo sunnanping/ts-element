@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { h } from 'vue'
 import { Upload } from '../src/upload/Upload'
 
 describe('Upload', () => {
@@ -152,6 +153,7 @@ describe('Upload', () => {
     await wrapper.vm.$nextTick()
     expect(wrapper.emitted('error')).toBeTruthy()
     expect((wrapper.emitted('error')?.[0][0] as Error).message).toContain('HTTP 500')
+    expect(wrapper.find('.ts-upload-list__icon').text()).toBe('✗')
 
     ;(globalThis as any).XMLHttpRequest = OriginalXhr
   })
@@ -208,5 +210,82 @@ describe('Upload', () => {
     wrapper.unmount()
     expect(wrapper.exists()).toBe(false)
     ;(globalThis as any).XMLHttpRequest = OriginalXhr
+  })
+
+  it('sends headers and data, tolerates non-JSON responses and renders success icons', async () => {
+    const xhrMock: any = {
+      upload: {},
+      open: vi.fn(),
+      setRequestHeader: vi.fn(),
+      send: vi.fn(),
+      abort: vi.fn(),
+      readyState: 1,
+      status: 200,
+      responseText: 'plain-text',
+    }
+    const OriginalXhr = globalThis.XMLHttpRequest
+    ;(globalThis as any).XMLHttpRequest = vi.fn(() => xhrMock)
+
+    const wrapper = mount(Upload, {
+      props: { action: '/upload', headers: { Authorization: 'token' }, data: { a: 1, b: null } },
+    })
+    const input = wrapper.find('input[type="file"]') as any
+    Object.defineProperty(input.element, 'files', {
+      value: [new File(['a'], 'a.txt')] as unknown as FileList,
+      configurable: true,
+    })
+    await input.trigger('change')
+    expect(xhrMock.setRequestHeader).toHaveBeenCalledWith('Authorization', 'token')
+
+    xhrMock.upload.onprogress({ lengthComputable: true, loaded: 40, total: 100 })
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('.ts-upload-list__percent').text()).toBe('40%')
+
+    xhrMock.onload()
+    await wrapper.vm.$nextTick()
+    expect(wrapper.emitted('success')?.[0][0]).toBe('plain-text')
+    expect(wrapper.find('.ts-upload-list__icon').text()).toBe('✓')
+    ;(globalThis as any).XMLHttpRequest = OriginalXhr
+  })
+
+  it('emits error on network failure', async () => {
+    const xhrMock: any = {
+      upload: {},
+      open: vi.fn(),
+      setRequestHeader: vi.fn(),
+      send: vi.fn(),
+      abort: vi.fn(),
+      readyState: 1,
+      status: 0,
+      responseText: '',
+    }
+    const OriginalXhr = globalThis.XMLHttpRequest
+    ;(globalThis as any).XMLHttpRequest = vi.fn(() => xhrMock)
+
+    const wrapper = mount(Upload, { props: { action: '/upload' } })
+    const input = wrapper.find('input[type="file"]') as any
+    Object.defineProperty(input.element, 'files', {
+      value: [new File(['a'], 'a.txt')] as unknown as FileList,
+      configurable: true,
+    })
+    await input.trigger('change')
+    xhrMock.onerror()
+    await wrapper.vm.$nextTick()
+    expect((wrapper.emitted('error')?.[0][0] as Error).message).toBe('Network Error')
+    ;(globalThis as any).XMLHttpRequest = OriginalXhr
+  })
+
+  it('hides the file list and renders custom trigger slots', () => {
+    const hidden = mount(Upload, { props: { showFileList: false } })
+    expect(hidden.find('.ts-upload-list').exists()).toBe(false)
+
+    const custom = mount(Upload, { slots: { default: () => h('span', 'custom') } })
+    expect(custom.find('.ts-upload-btn').text()).toBe('custom')
+
+    const dragCustom = mount(Upload, {
+      props: { drag: true },
+      slots: { default: () => h('span', 'drag-custom') },
+    })
+    expect(dragCustom.find('.ts-upload-dragger').text()).toBe('drag-custom')
   })
 })

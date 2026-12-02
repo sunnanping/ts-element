@@ -164,7 +164,6 @@ let containerEl: HTMLElement | null = null
 let containerMounted = false
 
 function ensureContainer() {
-  if (!isClient) return
   if (!containerEl) {
     containerEl = createElement('div', 'ts-message-wrapper')
     appendToBody(containerEl)

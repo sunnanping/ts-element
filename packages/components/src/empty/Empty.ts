@@ -52,11 +52,6 @@ export const Empty = defineComponent({
       return defaultSvg
     })
 
-    const imageUrl = computed(() => {
-      if (!isPreset.value) return props.image as string
-      return ''
-    })
-
     const imageSizeStyle = computed(() => {
       if (props.imageSize !== undefined) {
         return { width: typeof props.imageSize === 'number' ? `${props.imageSize}px` : props.imageSize }
@@ -73,7 +68,7 @@ export const Empty = defineComponent({
             style: imageSizeStyle.value,
             innerHTML: isPreset.value ? svgHtml.value : undefined,
           },
-          isPreset.value ? undefined : [h('img', { src: imageUrl.value })]
+          isPreset.value ? undefined : [h('img', { src: props.image as string })]
         ),
         h(
           'div',

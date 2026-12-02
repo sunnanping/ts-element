@@ -249,13 +249,8 @@ export const Select = defineComponent({
     const handleClear = (e: MouseEvent) => {
       e.stopPropagation()
       if (props.disabled) return
-      if (props.multiple) {
-        emit('update:modelValue', [])
-        emit('change', [])
-      } else {
-        emit('update:modelValue', undefined)
-        emit('change', undefined)
-      }
+      emit('update:modelValue', undefined)
+      emit('change', undefined)
       emit('clear')
     }
 

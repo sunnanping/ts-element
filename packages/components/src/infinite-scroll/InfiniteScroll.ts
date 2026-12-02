@@ -44,7 +44,6 @@ export const InfiniteScroll = defineComponent({
     const observer = ref<IntersectionObserver | null>(null)
 
     const setupObserver = () => {
-      if (!wrapperRef.value || !sentinelRef.value) return
       if (!('IntersectionObserver' in window)) return
 
       observer.value?.disconnect()
@@ -58,12 +57,12 @@ export const InfiniteScroll = defineComponent({
           })
         },
         {
-          root: wrapperRef.value,
+          root: wrapperRef.value!,
           rootMargin: `${props.distance}px 0px`,
           threshold: 0,
         }
       )
-      observer.value.observe(sentinelRef.value)
+      observer.value.observe(sentinelRef.value!)
     }
 
     const teardownObserver = () => {

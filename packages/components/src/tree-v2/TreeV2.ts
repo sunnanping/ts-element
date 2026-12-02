@@ -214,8 +214,7 @@ export const TreeV2 = defineComponent({
     /** 级联：选中节点+所有后代 */
     function checkNodeAndDescendants(nodeKey: string | number) {
       checkedKeys.add(nodeKey)
-      const node = getNodeByKey(nodeKey)
-      if (!node) return
+      const node = getNodeByKey(nodeKey)!
       const children = (node as any)[childrenKey.value] as TreeNodeData[] | undefined
       if (children?.length) {
         for (const child of children) {
@@ -230,8 +229,7 @@ export const TreeV2 = defineComponent({
     /** 级联：取消选中节点+所有后代 */
     function uncheckNodeAndDescendants(nodeKey: string | number) {
       checkedKeys.delete(nodeKey)
-      const node = getNodeByKey(nodeKey)
-      if (!node) return
+      const node = getNodeByKey(nodeKey)!
       const children = (node as any)[childrenKey.value] as TreeNodeData[] | undefined
       if (children?.length) {
         for (const child of children) {
@@ -242,9 +240,7 @@ export const TreeV2 = defineComponent({
     }
 
     function computeNodeCheckedState(nodeKey: string | number): { checked: boolean; indeterminate: boolean } {
-      const node = getNodeByKey(nodeKey)
-      if (!node) return { checked: false, indeterminate: false }
-
+      const node = getNodeByKey(nodeKey)!
       const children = (node as any)[childrenKey.value] as TreeNodeData[] | undefined
       if (!children || children.length === 0) {
         return { checked: checkedKeys.has(nodeKey), indeterminate: false }
@@ -333,8 +329,7 @@ export const TreeV2 = defineComponent({
               style: { height: `${vResult.totalHeight}px`, position: 'relative' },
             },
             visibleItems.map(vitem => {
-              const row = vitem.row
-              if (!row) return null
+              const row = vitem.row!
               const labelText = (row.node as any)[labelKey.value] || ''
               const nodeDisabled = isNodeDisabled(row.node)
               const expanded = isExpanded(row.nodeKey)

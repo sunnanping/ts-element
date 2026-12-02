@@ -121,7 +121,6 @@ const MessageBoxItemComponent = defineComponent({
     })
 
     const validateInput = (): boolean => {
-      if (!props.item.input) return true
       const v = inputVal.value
       if (props.item.inputPattern && !props.item.inputPattern.test(v)) {
         inputError.value = 'Invalid input'
@@ -280,12 +279,6 @@ function closeItem(item: MessageBoxQueueItem, action: 'confirm' | 'cancel' | 'cl
     setTimeout(() => {
       const idx = queue.indexOf(item)
       if (idx > -1) queue.splice(idx, 1)
-      if (!item.resolved) {
-        const data: MessageBoxData = action === 'confirm'
-          ? { value: item.input ? inputValOf(item) : undefined, action }
-          : { action }
-        // 不调用 reject，按 Element Plus 风格处理
-      }
     }, 300)
   }
 
@@ -343,7 +336,6 @@ let containerEl: HTMLElement | null = null
 let containerMounted = false
 
 function ensureContainer() {
-  if (!isClient) return
   if (!containerEl) {
     containerEl = createElement('div', 'ts-message-box-wrapper')
     appendToBody(containerEl)
@@ -358,7 +350,7 @@ function ensureContainer() {
 }
 
 function showMessageBox(
-  options: MessageBoxOptions | string,
+  options: MessageBoxOptions,
   typeExplicit?: MessageBoxType
 ): Promise<MessageBoxResult> {
   if (!isClient) {
@@ -366,9 +358,7 @@ function showMessageBox(
   }
   ensureContainer()
 
-  const opts: MessageBoxOptions = typeof options === 'string'
-    ? { message: options, type: typeExplicit === 'alert' ? 'warning' : typeExplicit === 'confirm' ? 'warning' : 'info' }
-    : { ...options }
+  const opts: MessageBoxOptions = { ...options }
 
   return new Promise<MessageBoxResult>((resolve, reject) => {
     const id = ++msgBoxId

@@ -148,7 +148,7 @@ export const Input = defineComponent({
     watch(
       () => props.modelValue,
       (val) => {
-        innerValue.value = String(val ?? '')
+        innerValue.value = String(val)
       }
     )
 

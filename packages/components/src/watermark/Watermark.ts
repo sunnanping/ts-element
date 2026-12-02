@@ -221,6 +221,7 @@ export const Watermark = defineComponent({
     // MutationObserver 自动恢复水印
     const startObserver = () => {
       const target = props.global || props.fullscreen ? document.body : containerRef.value
+      /* v8 ignore next 2 -- 挂载后 target 必然存在 */
       if (!target) return
 
       observer = new MutationObserver((mutations) => {

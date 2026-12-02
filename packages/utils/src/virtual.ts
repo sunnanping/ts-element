@@ -112,7 +112,10 @@ export function createFixedVirtual(
 ): VirtualResult {
   const totalHeight = count * itemHeight
   const visibleCount = Math.ceil(viewportHeight / itemHeight)
-  const startIndex = Math.max(0, Math.floor(scrollOffset / itemHeight) - overscan)
+  const startIndex = Math.min(
+    count,
+    Math.max(0, Math.floor(scrollOffset / itemHeight) - overscan)
+  )
   const endIndex = Math.min(count, startIndex + visibleCount + overscan * 2)
   const startOffset = startIndex * itemHeight
 

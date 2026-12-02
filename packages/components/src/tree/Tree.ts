@@ -206,8 +206,7 @@ export const Tree = defineComponent({
     /** 级联：选中节点+所有后代 */
     function checkNodeAndDescendants(nodeKey: string | number) {
       checkedKeys.value.add(nodeKey)
-      const node = getNodeByKey(nodeKey)
-      if (!node) return
+      const node = getNodeByKey(nodeKey)!
       const children = (node as any)[childrenKey.value] as TreeNodeData[] | undefined
       if (children?.length) {
         for (const child of children) {
@@ -222,8 +221,7 @@ export const Tree = defineComponent({
     /** 级联：取消选中节点+所有后代 */
     function uncheckNodeAndDescendants(nodeKey: string | number) {
       checkedKeys.value.delete(nodeKey)
-      const node = getNodeByKey(nodeKey)
-      if (!node) return
+      const node = getNodeByKey(nodeKey)!
       const children = (node as any)[childrenKey.value] as TreeNodeData[] | undefined
       if (children?.length) {
         for (const child of children) {
@@ -234,9 +232,7 @@ export const Tree = defineComponent({
     }
 
     function computeNodeCheckedState(nodeKey: string | number): { checked: boolean; indeterminate: boolean } {
-      const node = getNodeByKey(nodeKey)
-      if (!node) return { checked: false, indeterminate: false }
-
+      const node = getNodeByKey(nodeKey)!
       const children = (node as any)[childrenKey.value] as TreeNodeData[] | undefined
       if (!children || children.length === 0) {
         return { checked: checkedKeys.value.has(nodeKey), indeterminate: false }

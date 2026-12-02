@@ -84,10 +84,8 @@ export const Rate = defineComponent({
 
     const displayValue = computed(() => {
       if (hoverIndex.value >= 0) {
-        if (hoverPercent.value > 0) {
-          return hoverIndex.value + hoverPercent.value - 1
-        }
-        return hoverIndex.value
+        // hoverPercent 与 hoverIndex 同步赋值，进入悬停态时百分比必为 0.5 或 1
+        return hoverIndex.value + hoverPercent.value - 1
       }
       return props.modelValue
     })

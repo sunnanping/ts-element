@@ -173,10 +173,11 @@ export const Upload = defineComponent({
 
         const uf = createUploadFile(f)
         fileList.value.push(uf)
-        emit('change', uf, [...fileList.value])
+        const reactiveFile = fileList.value[fileList.value.length - 1]
+        emit('change', reactiveFile, [...fileList.value])
 
         if (props.autoUpload && props.action) {
-          doUpload(uf)
+          doUpload(reactiveFile)
         }
       })
     }

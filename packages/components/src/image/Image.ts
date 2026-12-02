@@ -98,6 +98,10 @@ export const Image = defineComponent({
       return s
     })
 
+    const previewList = computed(() =>
+      props.previewSrcList.length > 0 ? props.previewSrcList : (props.src ? [props.src] : [])
+    )
+
     const reset = () => {
       isLoading.value = true
       hasError.value = false
@@ -127,7 +131,7 @@ export const Image = defineComponent({
     }
 
     const handleClick = () => {
-      const list = props.previewSrcList.length > 0 ? props.previewSrcList : (props.src ? [props.src] : [])
+      const list = previewList.value
       if (list.length > 0 && !hasError.value) {
         previewIndex.value = props.initialIndex < list.length ? props.initialIndex : 0
         showPreview.value = true
@@ -141,14 +145,12 @@ export const Image = defineComponent({
     }
 
     const prevPreview = () => {
-      const list = props.previewSrcList.length > 0 ? props.previewSrcList : (props.src ? [props.src] : [])
-      if (list.length === 0) return
+      const list = previewList.value
       previewIndex.value = previewIndex.value <= 0 ? list.length - 1 : previewIndex.value - 1
     }
 
     const nextPreview = () => {
-      const list = props.previewSrcList.length > 0 ? props.previewSrcList : (props.src ? [props.src] : [])
-      if (list.length === 0) return
+      const list = previewList.value
       previewIndex.value = previewIndex.value >= list.length - 1 ? 0 : previewIndex.value + 1
     }
 
@@ -213,7 +215,7 @@ export const Image = defineComponent({
       )
 
       // 预览层
-      const list = props.previewSrcList.length > 0 ? props.previewSrcList : (props.src ? [props.src] : [])
+      const list = previewList.value
       if (showPreview.value && list.length > 0) {
         const currentSrc = list[previewIndex.value]
         const previewChildren: any[] = []

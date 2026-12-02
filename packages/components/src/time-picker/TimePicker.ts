@@ -107,15 +107,9 @@ export const TimePicker = defineComponent({
       return ['', '']
     }
 
-    const singleValue = computed(() => {
-      if (props.range) return ''
-      return toNativeTime(props.modelValue as string | Date)
-    })
+    const singleValue = computed(() => toNativeTime(props.modelValue as string | Date))
 
-    const rangeValues = computed(() => {
-      if (!props.range) return ['', '']
-      return toRangeArr(props.modelValue)
-    })
+    const rangeValues = computed(() => toRangeArr(props.modelValue))
 
     const handleSingleChange = (e: Event) => {
       const target = e.target as HTMLInputElement

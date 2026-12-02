@@ -104,7 +104,6 @@ export const Popconfirm = defineComponent({
     const popoverRef = ref<HTMLElement | null>(null)
     const triggerRef = ref<HTMLElement | null>(null)
     let cleanupAutoUpdate: (() => void) | null = null
-    let showTimer: ReturnType<typeof setTimeout> | null = null
     let hideTimer: ReturnType<typeof setTimeout> | null = null
 
     const scheduleShowPosition = () => {
@@ -201,7 +200,6 @@ export const Popconfirm = defineComponent({
     onMounted()
 
     onBeforeUnmount(() => {
-      if (showTimer) clearTimeout(showTimer)
       if (hideTimer) clearTimeout(hideTimer)
       if (cleanupAutoUpdate) cleanupAutoUpdate()
       if (typeof document !== 'undefined' && props.trigger === 'click') {

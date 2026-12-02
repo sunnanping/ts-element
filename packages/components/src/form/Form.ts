@@ -1,5 +1,5 @@
 import type { App, PropType, ExtractPropTypes, CSSProperties } from 'vue'
-import { defineComponent, h, computed, inject, provide, ref, reactive, watch } from 'vue'
+import { defineComponent, h, computed, inject, provide, ref, reactive, watch, onBeforeUnmount } from 'vue'
 import type { ValidationRule } from '@ts-element/utils'
 
 export type FormLabelPosition = 'left' | 'right' | 'top'
@@ -210,7 +210,7 @@ export const FormItem = defineComponent({
     },
   },
   setup(props, { slots }) {
-    const formCtx = inject<FormContext>(FormKey, {} as FormContext)
+    const formCtx = inject<FormContext | undefined>(FormKey, undefined)
     const validateStatus = ref<FormValidateStatus>('')
     const validateMessage = ref('')
 
@@ -239,7 +239,7 @@ export const FormItem = defineComponent({
         return true
       } else {
         validateStatus.value = 'error'
-        validateMessage.value = result.errors[0]?.message ?? ''
+        validateMessage.value = result.errors[0]!.message
         return false
       }
     }
@@ -266,15 +266,12 @@ export const FormItem = defineComponent({
       get validateMessage() { return validateMessage.value },
     }
 
-    // 自动触发校验（blur/change 时）
-    const runValidate = () => {
-      if (!props.prop) return
-      validate()
-    }
-
     if (formCtx && props.prop) {
       formCtx.addField(itemCtx)
     }
+    onBeforeUnmount(() => {
+      formCtx?.removeField(itemCtx)
+    })
 
     watch(
       () => props.error,
@@ -287,7 +284,7 @@ export const FormItem = defineComponent({
     )
 
     const labelWidth = computed(() => {
-      const width = props.labelWidth ?? formCtx?.props.labelWidth
+      const width = props.labelWidth || formCtx?.props.labelWidth
       if (!width) return undefined
       return typeof width === 'number' ? `${width}px` : width
     })
@@ -317,7 +314,7 @@ export const FormItem = defineComponent({
                 ],
                 style: labelWidth.value ? { width: labelWidth.value } : undefined,
               },
-              slots.label ? slots.label() : `${props.label}${props.label ? (formCtx?.props.labelSuffix ?? '') : ''}`
+              slots.label ? slots.label() : `${props.label}${formCtx ? formCtx.props.labelSuffix : ''}`
             )
           : null
 

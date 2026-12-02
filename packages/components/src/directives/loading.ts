@@ -12,9 +12,9 @@ function createMask(binding: DirectiveBinding): HTMLDivElement {
   const div = document.createElement('div')
   div.className = 'ts-loading-mask'
 
-  const value = (binding.value as LoadingBindingValue | string) || ''
+  const value = binding.value as LoadingBindingValue | string
   const opts: LoadingBindingValue =
-    typeof value === 'string' ? { text: value } : value || {}
+    typeof value === 'string' ? { text: value } : (value as LoadingBindingValue)
 
   const bg = opts.background ?? 'rgba(0, 0, 0, 0.5)'
   div.style.cssText = `
@@ -72,7 +72,7 @@ function ensureSpinStyle() {
  */
 export const vLoading: ObjectDirective<HTMLElement, LoadingBindingValue | boolean | string> = {
   mounted(el, binding) {
-    const parent = getScrollParent(el) || document.body
+    const parent = getScrollParent(el)
     // 确保父元素有 position
     const parentStyle = getComputedStyle(parent)
     if (parentStyle.position === 'static') {

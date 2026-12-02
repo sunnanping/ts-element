@@ -17,7 +17,7 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        additionalData: `@use "@ts-element/theme-chalk/src/common/var.scss" as *;`,
+        additionalData: `@use "${resolve(__dirname, 'packages/theme-chalk/src/common/var.scss').replace(/\\/g, '/')}" as *;`,
       },
     },
   },
@@ -29,8 +29,19 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],
-      include: ['packages/components/src/**/*.ts'],
-      exclude: ['**/*.d.ts', '**/__tests__/**'],
+      include: ['packages/*/src/**/*.ts'],
+      exclude: [
+        // 纯类型声明，无运行时代码
+        '**/*.d.ts',
+        // 测试代码本身
+        '**/__tests__/**',
+        // 文档站点 / 示例 / 构建脚本 / 端到端测试不属于库源码
+        'packages/docs-site/**',
+        'examples/**',
+        'scripts/**',
+        'e2e/**',
+      ],
+      thresholds: { statements: 100, branches: 100, functions: 100, lines: 100 },
     },
   },
 })

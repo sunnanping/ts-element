@@ -274,11 +274,7 @@ export const Menu = defineComponent({
         handled = true
       } else if (e.key === 'Enter') {
         e.preventDefault()
-        if (current.isSubMenu) {
-          // 理论上已在上面处理
-        } else {
-          current.el.click()
-        }
+        current.el.click()
         handled = true
       } else if (e.key === 'Home') {
         e.preventDefault()

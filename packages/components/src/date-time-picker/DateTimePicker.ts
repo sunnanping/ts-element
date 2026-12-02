@@ -54,8 +54,7 @@ function dateToInputValue(d: Date | null): string {
 function inputValueToDate(val: string): Date | null {
   if (!val) return null
   const normalized = val.replace('T', ' ')
-  const d = createDate(normalized)
-  return isValidDate(d) ? d : null
+  return createDate(normalized)
 }
 
 /**

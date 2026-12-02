@@ -80,19 +80,6 @@ export const Progress = defineComponent({
       return map[status.value] || '#409EFF'
     })
 
-    // 圆/仪表盘路径
-    const circlePath = computed(() => {
-      const r = 50
-      const c = 2 * Math.PI * r
-      if (props.type === 'dashboard') {
-        // 仪表盘：上半圆
-        const strokeDashoffset = c - (clamped.value / 100) * c * 0.5
-        return { r, c, offset: strokeDashoffset, rotate: 135, len: c * 0.75 }
-      }
-      const strokeDashoffset = c - (clamped.value / 100) * c
-      return { r, c, offset: strokeDashoffset, rotate: -90, len: c }
-    })
-
     return () => {
       const cls = [
         'ts-progress',
