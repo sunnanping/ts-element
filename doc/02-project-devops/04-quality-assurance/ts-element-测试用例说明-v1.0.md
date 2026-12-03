@@ -2,7 +2,7 @@
 
 > 文档版本：v1.0
 > 编写日期：2026-12-02
-> 适用范围：`ts-element` 组件库全量源码（`packages/*/src/**/*.ts`）
+> 适用范围：`ts-element-ui` 组件库全量源码（`packages/*/src/**/*.ts`）
 > 测试框架：Vitest 1.6.1 + jsdom + v8 coverage
 
 ## 变更历史

@@ -118,7 +118,7 @@ packages/theme-chalk/dist/
 
 用户可按需引入：
 ```ts
-import 'ts-element/theme-chalk/components/button.css'
+import 'ts-element-ui/theme-chalk/components/button.css'
 ```
 
 ---
@@ -137,7 +137,7 @@ import 'ts-element/theme-chalk/components/button.css'
 **现状**：整链约 24 分钟，瓶颈在 `utils/hooks/locale/main` 仍用 `rollupTypes: true`
 （各约 4 分钟）。后续建议这几个包也改多文件 dts，并处理跨包 `.ts` 说明符。
 
-**类型验证**：`npx tsc --noEmit` 0 错误；`import { Button, Card, ButtonProps } from 'ts-element'`
+**类型验证**：`npx tsc --noEmit` 0 错误；`import { Button, Card, ButtonProps } from 'ts-element-ui'`
 可正常解析。
 
 ---

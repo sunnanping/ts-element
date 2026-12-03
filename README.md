@@ -54,11 +54,11 @@
 ## 📦 安装
 
 ```bash
-npm install ts-element
+npm install ts-element-ui
 # 或
-pnpm add ts-element
+pnpm add ts-element-ui
 # 或
-yarn add ts-element
+yarn add ts-element-ui
 ```
 
 ### 版本要求
@@ -75,7 +75,7 @@ yarn add ts-element
 
 ```ts
 import { createApp } from 'vue'
-import TSElement from 'ts-element'
+import TSElement from 'ts-element-ui'
 import '@ts-element/theme-chalk/style.css'
 
 const app = createApp(App)
@@ -87,7 +87,7 @@ app.mount('#app')
 
 ```vue
 <script setup lang="ts">
-import { Button, Input, Form, FormItem, message } from 'ts-element'
+import { Button, Input, Form, FormItem, message } from 'ts-element-ui'
 
 const form = reactive({ username: '' })
 const rules = { username: [{ required: true, message: '请输入用户名' }] }
@@ -121,7 +121,7 @@ import '@ts-element/theme-chalk/components/input.css'
 ```ts
 // vite.config.ts
 import Components from 'unplugin-vue-components/vite'
-import { TSElementResolver } from 'ts-element/resolver'
+import { TSElementResolver } from 'ts-element-ui/resolver'
 
 export default defineConfig({
   plugins: [Components({ resolvers: [TSElementResolver()] })],
@@ -137,7 +137,7 @@ npm install -D unplugin-vue-components
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  modules: ['ts-element/nuxt'],
+  modules: ['ts-element-ui/nuxt'],
   tsElement: { importStyle: true, directives: true },
 })
 ```
@@ -145,7 +145,7 @@ export default defineNuxtConfig({
 ### 主题预设一键切换
 
 ```ts
-import { applyTheme, themes } from 'ts-element'
+import { applyTheme, themes } from 'ts-element-ui'
 
 applyTheme('ant')        // Ant Design #1677ff
 applyTheme('element')    // Element Plus 默认 #409eff
@@ -163,7 +163,7 @@ applyTheme(themes.find(t => t.name === 'ant')!)
 
 ```ts
 import { createApp } from 'vue'
-import TSElement, { installI18n, setLocale, useLocale } from 'ts-element'
+import TSElement, { installI18n, setLocale, useLocale } from 'ts-element-ui'
 
 const app = createApp(App)
 app.use(TSElement)
@@ -316,20 +316,20 @@ document.documentElement.classList.add('dark')
 
 ```ts
 // Message
-import { message } from 'ts-element'
+import { message } from 'ts-element-ui'
 message.success('保存成功')
 message({ message: '警告', type: 'warning', duration: 5000 })
 
 // Notification
-import { notification } from 'ts-element'
+import { notification } from 'ts-element-ui'
 notification.error({ title: '错误', message: '网络异常' })
 
 // MessageBox（函数式）
-import { confirm } from 'ts-element'
+import { confirm } from 'ts-element-ui'
 await confirm('确定删除？')
 
 // Tour
-import { showTour } from 'ts-element'
+import { showTour } from 'ts-element-ui'
 showTour({ steps: [{ title: '第一步', content: '欢迎使用', target: '#btn' }] })
 ```
 

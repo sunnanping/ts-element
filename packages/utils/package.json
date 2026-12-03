@@ -19,7 +19,7 @@
     "vue3",
     "typescript",
     "utils",
-    "ts-element",
+    "ts-element-ui",
     "component-library"
   ],
   "main": "dist/index.cjs",

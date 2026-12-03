@@ -21,7 +21,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, Tag, Progress, Avatar, Table, Dialog } from 'ts-element'
+import { Button, Tag, Progress, Avatar, Table, Dialog } from 'ts-element-ui'
 
 const count = ref(0)
 const show = ref(false)

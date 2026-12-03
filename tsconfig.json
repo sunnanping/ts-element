@@ -25,7 +25,7 @@
       "@ts-element/locale/*": ["packages/locale/src/*"],
       "@ts-element/hooks": ["packages/hooks/src/index.ts"],
       "@ts-element/hooks/*": ["packages/hooks/src/*"],
-      "ts-element": ["packages/main/src/index.ts"]
+      "ts-element-ui": ["packages/main/src/index.ts"]
     },
     "types": ["node", "vitest/globals"]
   },

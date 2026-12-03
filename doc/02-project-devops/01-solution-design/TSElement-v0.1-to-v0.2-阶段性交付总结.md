@@ -69,8 +69,8 @@
 
 **主入口用法**：
 ```ts
-// npm install ts-element（最终包名）
-import TSElement from 'ts-element'
+// npm install ts-element-ui（最终包名）
+import TSElement from 'ts-element-ui'
 import '@ts-element/theme-chalk'
 app.use(TSElement)
 ```
@@ -177,7 +177,7 @@ node scripts/gen-docs.mjs
 
 # 使用组件
 import { createApp } from 'vue'
-import TSElement from 'ts-element'
+import TSElement from 'ts-element-ui'
 import '@ts-element/theme-chalk'
 
 const app = createApp(App)

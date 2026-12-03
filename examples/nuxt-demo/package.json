@@ -11,6 +11,6 @@
   },
   "dependencies": {
     "nuxt": "^3.12.0",
-    "ts-element": "file:../../packages/main"
+    "ts-element-ui": "file:../../packages/main"
   }
 }

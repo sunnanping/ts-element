@@ -18,13 +18,13 @@ prev: /guide/quick-start
 ## 安装
 
 ```ts
-import { TsRate } from 'ts-element'
+import { TsRate } from 'ts-element-ui'
 ```
 
 Or register globally:
 
 ```ts
-import TSElement from 'ts-element'
+import TSElement from 'ts-element-ui'
 app.use(TSElement)
 ```
 

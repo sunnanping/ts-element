@@ -18,13 +18,13 @@ prev: /guide/quick-start
 ## Installation
 
 ```ts
-import { TsSelectV2 } from 'ts-element'
+import { TsSelectV2 } from 'ts-element-ui'
 ```
 
 Or register globally:
 
 ```ts
-import TSElement from 'ts-element'
+import TSElement from 'ts-element-ui'
 app.use(TSElement)
 ```
 
@@ -37,7 +37,7 @@ app.use(TSElement)
 </template>
 
 <script setup>
-import { TsSelectV2 } from 'ts-element'
+import { TsSelectV2 } from 'ts-element-ui'
 
 // select-v2 — replace with real props for your use case
 </script>

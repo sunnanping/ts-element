@@ -77,7 +77,7 @@ html.dark {
 }
 ```
 
-For a full list of overrideable variables, inspect the generated stylesheet at `node_modules/ts-element/theme-chalk/style.css` (search for `--ts-`).
+For a full list of overrideable variables, inspect the generated stylesheet at `node_modules/ts-element-ui/theme-chalk/style.css` (search for `--ts-`).
 
 ## Tailwind / UnoCSS Users
 

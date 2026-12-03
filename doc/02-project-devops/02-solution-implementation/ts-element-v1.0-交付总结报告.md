@@ -20,7 +20,7 @@
 
 | # | 任务 | 状态 | 结果 |
 |---|---|---|---|
-| 1 | 品牌统一：`TSElement` → `ts-element`，仓库地址改为 sunnanping | ✅ | 105 处品牌 + 25 处地址 |
+| 1 | 品牌统一：`TSElement` → `ts-element-ui`，仓库地址改为 sunnanping | ✅ | 105 处品牌 + 25 处地址 |
 | 2 | README 组件清单 API 兼容度全部 100% + 分类落地技术思路 | ✅ | 5 张表 100% + 落地方案文档 |
 | 3 | 100% 覆盖率测试，自动化执行并修复问题 | ✅ | 四维 100% / 1360 用例 / 修 5 个真实缺陷 |
 | 4 | 整理日志 | ✅ | 根目录 `*.log` = 0，日志分层归档 |
@@ -79,9 +79,9 @@
 
 ### 3.1 品牌与仓库地址统一
 
-- 文档、元数据、示例中文案 `TSElement` → `ts-element`，共 105 处
+- 文档、元数据、示例中文案 `TSElement` → `ts-element-ui`，共 105 处
 - 仓库地址统一为 `https://github.com/sunnanping/ts-element.git`，共 25 处（6 个包的 `repository` / `homepage` / `bugs`、LICENSE、docs-site 配置）
-- **代码标识符刻意保留**：`TSElementResolver`、`import TSElement from 'ts-element'`、`Ts*` 组件名前缀、`@ts-element` scope
+- **代码标识符刻意保留**：`TSElementResolver`、`import TSElement from 'ts-element-ui'`、`Ts*` 组件名前缀、`@ts-element` scope
   —— 这些是真实 API 契约，重命名会破坏编译与用户代码
 
 ### 3.2 API 100% 对齐

@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { createApp } from 'vue'
 import { themes, applyTheme } from '@ts-element/theme-chalk'
-import TsElement, { TSElementResolver } from 'ts-element'
-import * as Main from 'ts-element'
+import TsElement, { TSElementResolver } from 'ts-element-ui'
+import * as Main from 'ts-element-ui'
 
 afterEach(() => {
   document.documentElement.removeAttribute('style')
@@ -50,10 +50,10 @@ describe('TSElementResolver', () => {
   it('resolves known Ts* components', () => {
     const resolver = TSElementResolver()
     expect(resolver.type).toBe('component')
-    expect(resolver.resolve!('TsButton')).toEqual({ name: 'Button', from: 'ts-element' })
+    expect(resolver.resolve!('TsButton')).toEqual({ name: 'Button', from: 'ts-element-ui' })
     expect(resolver.resolve!('TsConfigProvider')).toEqual({
       name: 'ConfigProvider',
-      from: 'ts-element',
+      from: 'ts-element-ui',
     })
   })
 

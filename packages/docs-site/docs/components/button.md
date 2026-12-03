@@ -18,13 +18,13 @@ prev: /guide/quick-start
 ## Installation
 
 ```ts
-import { TsButton } from 'ts-element'
+import { TsButton } from 'ts-element-ui'
 ```
 
 Or register globally:
 
 ```ts
-import TSElement from 'ts-element'
+import TSElement from 'ts-element-ui'
 app.use(TSElement)
 ```
 

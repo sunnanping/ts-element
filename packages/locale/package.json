@@ -20,7 +20,7 @@
     "i18n",
     "locale",
     "internationalization",
-    "ts-element",
+    "ts-element-ui",
     "component-library"
   ],
   "main": "dist/index.cjs",

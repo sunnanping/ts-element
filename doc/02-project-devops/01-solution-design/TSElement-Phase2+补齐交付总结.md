@@ -114,7 +114,7 @@ message, notification, messagebox, affix, anchor, watermark
 ```ts
 // vite.config.ts
 import Components from 'unplugin-vue-components/vite'
-import { TSElementResolver } from 'ts-element/resolver'
+import { TSElementResolver } from 'ts-element-ui/resolver'
 
 export default defineConfig({
   plugins: [Components({ resolvers: [TSElementResolver()] })]
@@ -122,7 +122,7 @@ export default defineConfig({
 ```
 
 ### 效果
-template 里写 `<TsButton>` 自动按需导入 `import { Button } from 'ts-element'`，无需手动 import。
+template 里写 `<TsButton>` 自动按需导入 `import { Button } from 'ts-element-ui'`，无需手动 import。
 
 ---
 
@@ -143,7 +143,7 @@ template 里写 `<TsButton>` 自动按需导入 `import { Button } from 'ts-elem
 
 ### 运行时切换
 ```ts
-import { applyTheme, themes } from 'ts-element'
+import { applyTheme, themes } from 'ts-element-ui'
 
 applyTheme('ant')          // 一键切换
 applyTheme(themes[0])      // 传对象

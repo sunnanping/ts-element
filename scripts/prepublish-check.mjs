@@ -133,7 +133,7 @@ async function main() {
     }
 
     // 关键元数据
-    check(pkg.license === 'MIT', 'license = MIT', `license 缺失或非 MIT（当前: ${pkg.license}）`)
+    check(pkg.license === 'Apache-2.0', 'license = Apache-2.0', `license 缺失或非 Apache-2.0（当前: ${pkg.license}）`)
     check(
       !!pkg.repository && pkg.repository.type === 'git' && !!pkg.repository.url,
       'repository 已配置',

@@ -1,5 +1,5 @@
 {
-  "name": "ts-element",
+  "name": "ts-element-ui",
   "version": "1.0.0",
   "description": "ts-element - a TypeScript-first Element Plus compatible Vue 3 component library with minimal dependencies",
   "type": "module",
@@ -23,7 +23,7 @@
     "component-library",
     "element-plus",
     "element",
-    "ts-element"
+    "ts-element-ui"
   ],
   "main": "dist/index.cjs",
   "module": "dist/index.js",

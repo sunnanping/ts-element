@@ -20,7 +20,7 @@
     "typescript",
     "hooks",
     "composables",
-    "ts-element",
+    "ts-element-ui",
     "component-library"
   ],
   "main": "dist/index.cjs",

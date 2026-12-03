@@ -14,8 +14,8 @@ Register every component with a single `app.use()` call. Best for internal admin
 ```ts
 // main.ts
 import { createApp } from 'vue'
-import TSElement from 'ts-element'
-import 'ts-element/theme-chalk/style.css'
+import TSElement from 'ts-element-ui'
+import 'ts-element-ui/theme-chalk/style.css'
 import App from './App.vue'
 
 const app = createApp(App)
@@ -46,8 +46,8 @@ For production apps that care about bundle size, import only the components you 
 </template>
 
 <script setup>
-import { TsButton, TsDialog } from 'ts-element'
-import 'ts-element/theme-chalk/style.css'
+import { TsButton, TsDialog } from 'ts-element-ui'
+import 'ts-element-ui/theme-chalk/style.css'
 </script>
 ```
 
@@ -60,7 +60,7 @@ Several ts-element components are primarily called as **functions** rather than 
 ### Message
 
 ```ts
-import { TsMessage } from 'ts-element'
+import { TsMessage } from 'ts-element-ui'
 
 TsMessage.success('Saved!')
 TsMessage.error('Something went wrong')
@@ -73,7 +73,7 @@ TsMessage.info({
 ### Notification
 
 ```ts
-import { TsNotification } from 'ts-element'
+import { TsNotification } from 'ts-element-ui'
 
 TsNotification({
   title: 'New Comment',
@@ -85,7 +85,7 @@ TsNotification({
 ### MessageBox
 
 ```ts
-import { TsMessageBox } from 'ts-element'
+import { TsMessageBox } from 'ts-element-ui'
 
 try {
   await TsMessageBox.confirm('Delete this item?', 'Confirm', {
@@ -102,7 +102,7 @@ try {
 ### Tour
 
 ```ts
-import { TsTour } from 'ts-element'
+import { TsTour } from 'ts-element-ui'
 
 TsTour({
   targets: [
@@ -117,7 +117,7 @@ TsTour({
 ts-element uses **CSS custom properties** (CSS variables) for theming. Import the default theme once:
 
 ```ts
-import 'ts-element/theme-chalk/style.css'
+import 'ts-element-ui/theme-chalk/style.css'
 ```
 
 You can override individual variables anywhere in your CSS to customize colors, spacing, radius and more:
@@ -138,7 +138,7 @@ See the [Dark Mode](/guide/dark-mode) guide for how to switch the entire palette
 | Pattern | Use case | Example |
 |---|---|---|
 | Global `app.use(TSElement)` | Internal tools, prototypes | `app.use(TSElement)` |
-| On-demand import | Production apps | `import { TsButton } from 'ts-element'` |
+| On-demand import | Production apps | `import { TsButton } from 'ts-element-ui'` |
 | Function API | Overlays, notifications | `TsMessage.success('ok')` |
 
 Head to the [Components](/components/button) section for the full list of every component and its API.

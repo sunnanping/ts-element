@@ -17,19 +17,19 @@ Choose your favorite:
 ### npm
 
 ```bash
-npm install ts-element
+npm install ts-element-ui
 ```
 
 ### pnpm
 
 ```bash
-pnpm add ts-element
+pnpm add ts-element-ui
 ```
 
 ### yarn
 
 ```bash
-yarn add ts-element
+yarn add ts-element-ui
 ```
 
 ## 对等依赖
@@ -50,13 +50,13 @@ ts-element has a single peer dependency — **Vue 3**.  **zero** runtime depende
 ts-element ships with a CSS-variable-based stylesheet compiled from SCSS. Import it once at the entry of your application:
 
 ```ts
-import 'ts-element/theme-chalk/style.css'
+import 'ts-element-ui/theme-chalk/style.css'
 ```
 
 Or import the SCSS source directly if your build pipeline supports it:
 
 ```scss
-@import 'ts-element/theme-chalk/src/index.scss';
+@import 'ts-element-ui/theme-chalk/src/index.scss';
 ```
 
 ## 验证安装
@@ -69,8 +69,8 @@ Or import the SCSS source directly if your build pipeline supports it:
 </template>
 
 <script setup>
-import { TsButton } from 'ts-element'
-import 'ts-element/theme-chalk/style.css'
+import { TsButton } from 'ts-element-ui'
+import 'ts-element-ui/theme-chalk/style.css'
 </script>
 ```
 

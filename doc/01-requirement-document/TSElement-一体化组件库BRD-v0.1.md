@@ -228,9 +228,9 @@ sequenceDiagram
     participant Dev as 开发者
     participant Pkg as npm Registry
     participant Proj as 项目
-    Dev->>Pkg: npm install ts-element
+    Dev->>Pkg: npm install ts-element-ui
     Pkg-->>Dev: 返回包
-    Dev->>Proj: import { TSElement } from 'ts-element'
+    Dev->>Proj: import { TSElement } from 'ts-element-ui'
     Proj->>Proj: 引入主题 CSS
     Proj-->>Dev: 组件可使用
 ```

@@ -18,13 +18,13 @@ prev: /guide/quick-start
 ## 安装
 
 ```ts
-import { TsTreeV2 } from 'ts-element'
+import { TsTreeV2 } from 'ts-element-ui'
 ```
 
 Or register globally:
 
 ```ts
-import TSElement from 'ts-element'
+import TSElement from 'ts-element-ui'
 app.use(TSElement)
 ```
 
@@ -37,7 +37,7 @@ app.use(TSElement)
 </template>
 
 <script setup>
-import { TsTreeV2 } from 'ts-element'
+import { TsTreeV2 } from 'ts-element-ui'
 
 // 虚拟化树 — replace with real props for your use case
 </script>

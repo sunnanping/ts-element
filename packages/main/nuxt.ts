@@ -3,7 +3,7 @@ import { defineNuxtModule, addPlugin, createResolver } from '@nuxt/kit'
 
 export default defineNuxtModule({
   meta: {
-    name: 'ts-element',
+    name: 'ts-element-ui',
     configKey: 'tsElement',
   },
   defaults: {

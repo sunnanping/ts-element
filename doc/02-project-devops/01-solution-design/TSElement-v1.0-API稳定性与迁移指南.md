@@ -40,8 +40,8 @@ v1.0 起，下列对外契约视为稳定，受 SemVer 保护：
 | **类型导出** | `XxxProps` / `XxxEmits` 等公共类型名与字段 |
 | **函数式 API** | `message` / `notification` / `confirm` / `alert` / `prompt` 的方法签名与返回 Handler |
 | **指令** | `v-loading`、`v-infinite-scroll` 的名称与绑定值语义 |
-| **样式契约** | `--ts-*` CSS 变量名、`.ts-*` BEM 类名、`ts-element/theme-chalk/components/<name>.css` 路径 |
-| **包入口** | `ts-element`、`ts-element/theme-chalk/style.css`、`ts-element/theme-chalk/components/*`、`ts-element/resolver`、`ts-element/nuxt` |
+| **样式契约** | `--ts-*` CSS 变量名、`.ts-*` BEM 类名、`ts-element-ui/theme-chalk/components/<name>.css` 路径 |
+| **包入口** | `ts-element-ui`、`ts-element-ui/theme-chalk/style.css`、`ts-element-ui/theme-chalk/components/*`、`ts-element-ui/resolver`、`ts-element-ui/nuxt` |
 | **国际化** | `setLocale(lang, msgs?)`、`registerLocale(lang, msgs)`、`useLocale()`、内置 8 种语言标识 |
 
 ### 2.2 稳定组件
@@ -73,17 +73,17 @@ v1.0 起，下列对外契约视为稳定，受 SemVer 保护：
 
 | Element Plus | ts-element |
 |--------------|-----------|
-| `element-plus` | `ts-element` |
-| `element-plus/es` / `element-plus/lib` | 无需区分，统一从 `ts-element` 导入 |
-| `element-plus/dist/index.css` | `ts-element/theme-chalk/style.css` |
+| `element-plus` | `ts-element-ui` |
+| `element-plus/es` / `element-plus/lib` | 无需区分，统一从 `ts-element-ui` 导入 |
+| `element-plus/dist/index.css` | `ts-element-ui/theme-chalk/style.css` |
 | `@element-plus/icons-vue` | 内置图标注册：`registerIcons()` / `getIcon()`（无需额外包） |
-| `unplugin-vue-components` 的 `ElementPlusResolver` | `TSElementResolver`（可从 `ts-element/resolver` 导入） |
+| `unplugin-vue-components` 的 `ElementPlusResolver` | `TSElementResolver`（可从 `ts-element-ui/resolver` 导入） |
 
 ```diff
 - import ElementPlus from 'element-plus'
 - import 'element-plus/dist/index.css'
-+ import TSElement from 'ts-element'
-+ import 'ts-element/theme-chalk/style.css'
++ import TSElement from 'ts-element-ui'
++ import 'ts-element-ui/theme-chalk/style.css'
 
   const app = createApp(App)
 - app.use(ElementPlus)
@@ -216,12 +216,12 @@ v1.0 起，下列对外契约视为稳定，受 SemVer 保护：
 
 | Element Plus | ts-element |
 |--------------|-----------|
-| `import 'element-plus/dist/index.css'` | `import 'ts-element/theme-chalk/style.css'` |
-| `import 'element-plus/theme-chalk/el-button.css'` | `import 'ts-element/theme-chalk/components/button.css'` |
-| SCSS 定制 `@forward 'element-plus/theme-chalk/src/common/var.scss'` | 覆盖 CSS 变量 `--ts-*`，或使用 `ts-element/theme-chalk/src/index.scss` |
+| `import 'element-plus/dist/index.css'` | `import 'ts-element-ui/theme-chalk/style.css'` |
+| `import 'element-plus/theme-chalk/el-button.css'` | `import 'ts-element-ui/theme-chalk/components/button.css'` |
+| SCSS 定制 `@forward 'element-plus/theme-chalk/src/common/var.scss'` | 覆盖 CSS 变量 `--ts-*`，或使用 `ts-element-ui/theme-chalk/src/index.scss` |
 
 - **全量样式**：`style.css` 一份即可。
-- **按需样式**：共 **44 个组件级 CSS**，位于 `ts-element/theme-chalk/components/<name>.css`，配合按需导入可显著减小 CSS 体积。
+- **按需样式**：共 **44 个组件级 CSS**，位于 `ts-element-ui/theme-chalk/components/<name>.css`，配合按需导入可显著减小 CSS 体积。
 - **主题预设**：内置 `element` / `ant` / `vuetify` / `tailwind` / `naive` 5 套，通过 `applyTheme(name)` 应用；暗黑模式切换 `<html class="dark">`。
 - 类名前缀由 `el-` 变为 `ts-`，自定义样式中的 `.el-*` 选择器需同步替换为 `.ts-*`。
 
@@ -229,7 +229,7 @@ v1.0 起，下列对外契约视为稳定，受 SemVer 保护：
 
 ```diff
 - import { ElMessage, ElNotification, ElMessageBox } from 'element-plus'
-+ import { message, notification, confirm } from 'ts-element'
++ import { message, notification, confirm } from 'ts-element-ui'
 
 - ElMessage.success('保存成功')
 + message.success('保存成功')
@@ -258,7 +258,7 @@ EP 中 `ElLoading` 既是指令又是服务，ts-element **只提供指令**：
 - 按需使用时需手动注册：
 
 ```ts
-import { vLoading } from 'ts-element'
+import { vLoading } from 'ts-element-ui'
 app.directive('loading', vLoading)
 ```
 
@@ -280,7 +280,7 @@ app.directive('loading', vLoading)
 EP 通过 `app.use(ElementPlus, { locale: zhCn })` 注入；ts-element 的 `install()` **不接收 locale 参数**，需单独调用：
 
 ```ts
-import TSElement, { installI18n, setLocale } from 'ts-element'
+import TSElement, { installI18n, setLocale } from 'ts-element-ui'
 
 const app = createApp(App)
 app.use(TSElement)
@@ -307,7 +307,7 @@ setLocale('en')
 ```ts
 // vite.config.ts
 import Components from 'unplugin-vue-components/vite'
-import { TSElementResolver } from 'ts-element/resolver'
+import { TSElementResolver } from 'ts-element-ui/resolver'
 
 export default defineConfig({
   plugins: [Components({ resolvers: [TSElementResolver()] })],
@@ -317,7 +317,7 @@ export default defineConfig({
 ### 3.6 迁移步骤速查
 
 1. 卸载 `element-plus` 与 `@element-plus/icons-vue`。
-2. 安装 `ts-element`，替换全局注册与样式入口。
+2. 安装 `ts-element-ui`，替换全局注册与样式入口。
 3. 全局搜索替换 `El` 前缀组件名为 `Ts` 前缀（注意 `ElMessage` 等函数式 API 需改为小写函数）。
 4. 替换 `.el-` 样式选择器为 `.ts-`，或改用 `--ts-*` 变量。
 5. 调整 locale 注入方式与表格列写法。
@@ -335,7 +335,7 @@ export default defineConfig({
 | v0.2 | 组件总数达到 81，组件目录与 EP 清单对齐 | 新增 | 无破坏 |
 | v0.2 | `Image` 组件目录已存在但主入口未导出，v0.2/Phase 8 修复为正常导出 | 缺陷修复 | 此前 `<TsImage>` 无法解析，现可用 |
 | v0.3 | 文档站拆分为 EN / ZH 双语，组件文档自动生成 | 工具链 | 仅影响文档构建 |
-| v0.4 | 产物分包：`ts-element` 主入口 re-export `components` / `hooks` / `locale` | 构建产物 | 统一从 `ts-element` 导入；`utils` 未对外 re-export（避免与 `Color` 冲突），需从 `@ts-element/utils` 导入 |
+| v0.4 | 产物分包：`ts-element-ui` 主入口 re-export `components` / `hooks` / `locale` | 构建产物 | 统一从 `ts-element-ui` 导入；`utils` 未对外 re-export（避免与 `Color` 冲突），需从 `@ts-element/utils` 导入 |
 | v0.4 | `install()` 统一注册名称为 `Ts` 前缀 | 命名 | 模板中使用 `<TsButton>` 等名称 |
 | v1.0 | `Menu` 的 `select` 事件由「不触发」修正为「正常触发」，`indexPath` 含 SubMenu 父级索引 | 行为修正 | 监听 `select` 的代码开始收到事件，属修复而非破坏 |
 | v1.0 | `Table` 表头全选框正式挂载，触发 `select-all` / `selection-change` | 行为修正 | 此前全选不可用 |
@@ -358,7 +358,7 @@ export default defineConfig({
 
 - [ ] 已移除 `element-plus`、`@element-plus/icons-vue` 依赖
 - [ ] 已安装 `ts-element@^1.0.0`，Vue 版本 ≥ 3.4、Node ≥ 18
-- [ ] 全局注册改为 `app.use(TSElement)`，并引入 `ts-element/theme-chalk/style.css`
+- [ ] 全局注册改为 `app.use(TSElement)`，并引入 `ts-element-ui/theme-chalk/style.css`
 - [ ] 所有 `ElXxx` 组件已替换为 `TsXxx`（可全局搜索 `<El` 与 `El` 导入）
 - [ ] `ElMessage` / `ElNotification` / `ElMessageBox` 已改为 `message` / `notification` / `confirm`
 - [ ] `ElLoading.service()` 已改为 `v-loading` 指令用法

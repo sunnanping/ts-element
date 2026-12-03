@@ -41,7 +41,7 @@
 | SSR 守卫 | 弹层类组件可服务端渲染 | **26 个组件含 `isClient` 守卫**；SSR 渲染验证 **4 / 4** | ✅ |
 | 国际化 | ≥ 2 语言 | **8 种**：zh-cn / en / ja / ko / fr / de / es / ru | ✅ |
 | 主题系统 | 暗黑 + 可定制 | CSS 变量 + 暗黑模式 + **5 套预设**（element / ant / vuetify / tailwind / naive） | ✅ |
-| 按需样式 | 组件级 CSS | **44 个**：`ts-element/theme-chalk/components/<name>.css` | ✅ |
+| 按需样式 | 组件级 CSS | **44 个**：`ts-element-ui/theme-chalk/components/<name>.css` | ✅ |
 | 摇树效率 | 单组件引入占全量 < 10% | 单组件 **9.3 KB** / 全量 **350 KB** = **2.6%** | ✅ |
 | 文档站 | 中英双语 | VitePress EN / ZH；**36 页真渲染**；77 篇组件文档自动生成 | ✅ |
 | 自研工具模块 | — | **7 个**：position / date / validator / color / lodash / virtual / env | ✅ |
@@ -70,8 +70,8 @@
 | 4.1 | **构建整链耗时** | 全量 `npm run build`（utils → hooks → components → theme → locale → main）约 **24 分钟**，主要耗时在 components 的 314 KB 级 d.ts 生成 | 本地迭代与 CI 反馈慢 | CI 按包缓存；开发期使用 `vite build --watch`；按需只构建目标子包 |
 | 4.2 | **main 包 d.ts 仍为单文件** | `packages/main/vite.config.ts` 使用 `dts({ rollupTypes: true })` | 类型产物生成较慢；类型定位到大文件时体验一般 | 后续评估改为多文件输出（components 包已改为 `rollupTypes: false`） |
 | 4.3 | **文档真渲染覆盖不全** | 组件文档共 77 篇，真渲染 Playground **36 / 81** 页 | 部分组件仅有 API 表与代码示例，缺少可交互演示 | 按组件热度逐步补齐剩余页面 |
-| 4.4 | **npm 尚未真实发布** | Release workflow 与产物自检已就绪，但 `ts-element@1.0.0` 尚未推送到 npm registry | 外部用户暂无法通过 `npm install ts-element` 安装 | 完成发布前检查后执行正式发布（见 4.5） |
-| 4.5 | **补充发现：两个组件未从主入口导出** | `Mention`、`InputOTP` 的源码目录、单测与文档页齐全，`resolver` 也已映射，但 `packages/components/src/index.ts` 未 `import/export/install` 二者 | 从 `ts-element` 主入口无法导入；自动导入 `TsMention` / `TsInputOTP` 会失败 | 发布前在 components 主入口补齐导出、`install()` 注册与 `global-components.d.ts` 声明，并构建验证 |
+| 4.4 | **npm 尚未真实发布** | Release workflow 与产物自检已就绪，但 `ts-element@1.0.0` 尚未推送到 npm registry | 外部用户暂无法通过 `npm install ts-element-ui` 安装 | 完成发布前检查后执行正式发布（见 4.5） |
+| 4.5 | **补充发现：两个组件未从主入口导出** | `Mention`、`InputOTP` 的源码目录、单测与文档页齐全，`resolver` 也已映射，但 `packages/components/src/index.ts` 未 `import/export/install` 二者 | 从 `ts-element-ui` 主入口无法导入；自动导入 `TsMention` / `TsInputOTP` 会失败 | 发布前在 components 主入口补齐导出、`install()` 注册与 `global-components.d.ts` 声明，并构建验证 |
 
 ### 风险等级评估
 

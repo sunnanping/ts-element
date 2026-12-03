@@ -294,8 +294,8 @@ packages/locale/
 
 **使用方式**：
 ```ts
-import { TSElement } from 'ts-element'
-import zhCn from 'ts-element/locale/lang/zh-cn'
+import { TSElement } from 'ts-element-ui'
+import zhCn from 'ts-element-ui/locale/lang/zh-cn'
 
 app.use(TSElement, { locale: zhCn })
 ```

@@ -11,7 +11,7 @@ export default defineConfig({
       '@ts-element/theme-chalk': resolve(__dirname, 'packages/theme-chalk/src/index.ts'),
       '@ts-element/locale': resolve(__dirname, 'packages/locale/src/index.ts'),
       '@ts-element/hooks': resolve(__dirname, 'packages/hooks/src/index.ts'),
-      'ts-element': resolve(__dirname, 'packages/main/src/index.ts'),
+      'ts-element-ui': resolve(__dirname, 'packages/main/src/index.ts'),
     },
   },
   css: {

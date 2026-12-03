@@ -1,7 +1,7 @@
 import type { ComponentResolver } from 'unplugin-vue-components'
 
 // TSElement 组件名 → import 路径映射
-// 规则: 所有 TsXxx 前缀 → import { Xxx } from 'ts-element'
+// 规则: 所有 TsXxx 前缀 → import { Xxx } from 'ts-element-ui'
 const nameMap: Record<string, string> = {
   // 简单组件
   TsButton: 'Button', TsIcon: 'Icon', TsLink: 'Link', TsSpace: 'Space',
@@ -45,7 +45,7 @@ export function TSElementResolver(): ComponentResolver {
         if (mapped) {
           return {
             name: mapped,
-            from: 'ts-element',
+            from: 'ts-element-ui',
           }
         }
       }

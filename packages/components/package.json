@@ -21,7 +21,7 @@
     "ui",
     "components",
     "element-plus",
-    "ts-element",
+    "ts-element-ui",
     "component-library"
   ],
   "main": "dist/index.cjs",

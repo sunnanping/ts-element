@@ -20,7 +20,7 @@
     "css",
     "scss",
     "theme",
-    "ts-element",
+    "ts-element-ui",
     "component-library"
   ],
   "main": "dist/index.js",

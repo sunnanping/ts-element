@@ -1,5 +1,5 @@
 import { defineNuxtPlugin } from '#app'
-import TSElement, { vLoading, vInfiniteScroll } from 'ts-element'
+import TSElement, { vLoading, vInfiniteScroll } from 'ts-element-ui'
 
 export default defineNuxtPlugin((nuxtApp) => {
   nuxtApp.vueApp.use(TSElement)

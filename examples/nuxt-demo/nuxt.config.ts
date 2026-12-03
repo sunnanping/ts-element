@@ -5,7 +5,7 @@ export default defineNuxtConfig({
 
   // 方式一（推荐）：使用 TSElement Nuxt module 自动注册全部 Ts* 组件、
   // 引入样式，并注册 v-loading / v-infinite-scroll 指令。
-  modules: ['ts-element/nuxt'],
+  modules: ['ts-element-ui/nuxt'],
   tsElement: {
     importStyle: true,
     directives: true,
@@ -15,7 +15,7 @@ export default defineNuxtConfig({
   // vite: {
   //   resolve: {
   //     alias: {
-  //       'ts-element': resolve(__dirname, '../../packages/main/src/index.ts'),
+  //       'ts-element-ui': resolve(__dirname, '../../packages/main/src/index.ts'),
   //       '@ts-element/components': resolve(__dirname, '../../packages/components/src/index.ts'),
   //       '@ts-element/theme-chalk': resolve(__dirname, '../../packages/theme-chalk/src/index.ts'),
   //       '@ts-element/utils': resolve(__dirname, '../../packages/utils/src/index.ts'),
@@ -25,7 +25,7 @@ export default defineNuxtConfig({
   //   },
   //   ssr: {
   //     noExternal: [
-  //       'ts-element',
+  //       'ts-element-ui',
   //       '@ts-element/components',
   //       '@ts-element/theme-chalk',
   //       '@ts-element/utils',

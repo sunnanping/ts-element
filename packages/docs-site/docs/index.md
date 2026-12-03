@@ -63,7 +63,7 @@ Here is a quick taste of what the components look like:
 </template>
 
 <script setup>
-import { TsCard, TsAvatar, TsTag, TsProgress, TsSpace, TsButton } from 'ts-element'
+import { TsCard, TsAvatar, TsTag, TsProgress, TsSpace, TsButton } from 'ts-element-ui'
 </script>
 
 <style scoped>

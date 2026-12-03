@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
-  title: 'ts-element',
+  title: 'ts-element-ui',
   description: 'TypeScript-first Element Plus compatible Vue 3 component library',
   lang: 'en-US',
   lastUpdated: true,

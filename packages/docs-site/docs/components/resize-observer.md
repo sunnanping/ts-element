@@ -18,13 +18,13 @@ prev: /guide/quick-start
 ## Installation
 
 ```ts
-import { TsResizeObserver } from 'ts-element'
+import { TsResizeObserver } from 'ts-element-ui'
 ```
 
 Or register globally:
 
 ```ts
-import TSElement from 'ts-element'
+import TSElement from 'ts-element-ui'
 app.use(TSElement)
 ```
 
@@ -37,7 +37,7 @@ app.use(TSElement)
 </template>
 
 <script setup>
-import { TsResizeObserver } from 'ts-element'
+import { TsResizeObserver } from 'ts-element-ui'
 
 // 尺寸观察 — replace with real props for your use case
 </script>

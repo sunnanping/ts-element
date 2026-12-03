@@ -18,13 +18,13 @@ prev: /guide/quick-start
 ## Installation
 
 ```ts
-import { TsPopconfirm } from 'ts-element'
+import { TsPopconfirm } from 'ts-element-ui'
 ```
 
 Or register globally:
 
 ```ts
-import TSElement from 'ts-element'
+import TSElement from 'ts-element-ui'
 app.use(TSElement)
 ```
 
@@ -37,7 +37,7 @@ app.use(TSElement)
 </template>
 
 <script setup>
-import { TsPopconfirm } from 'ts-element'
+import { TsPopconfirm } from 'ts-element-ui'
 
 // 弹出确认 — replace with real props for your use case
 </script>

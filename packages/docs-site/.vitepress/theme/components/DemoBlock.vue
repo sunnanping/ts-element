@@ -14,7 +14,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import * as TSElement from 'ts-element'
+import * as TSElement from 'ts-element-ui'
 
 const props = defineProps<{ name: string; source?: string }>()
 const comp = computed(() => (TSElement as any)[props.name])
