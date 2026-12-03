@@ -2,6 +2,8 @@
   "name": "nuxt-demo",
   "private": true,
   "type": "module",
+  "license": "Apache-2.0",
+  "author": "sunnanping <sunnanping@126.com>",
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build",

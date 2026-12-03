@@ -38,6 +38,10 @@ pnpm-debug.log*
 .temp/
 .cache/
 .turbo/
+
+# Nuxt
+.output/
+.nuxt/
 .screenshot/
 
 # Doc site
