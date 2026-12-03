@@ -14,6 +14,7 @@ coverage/
 .vscode/*
 !.vscode/extensions.json
 .idea/
+.trae/
 .DS_Store
 *.suo
 *.ntvs*
@@ -37,6 +38,7 @@ pnpm-debug.log*
 .temp/
 .cache/
 .turbo/
+.screenshot/
 
 # Doc site
 docs/.vitepress/cache/

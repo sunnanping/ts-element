@@ -2,6 +2,8 @@
   "name": "ts-element",
   "version": "1.0.0",
   "private": true,
+  "license": "Apache-2.0",
+  "author": "sunnanping <sunnanping@126.com>",
   "type": "module",
   "description": "ts-element - A TypeScript-first Element Plus compatible Vue 3 component library with minimal dependencies",
   "workspaces": [

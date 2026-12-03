@@ -293,7 +293,7 @@ export default defineConfig({
     logo: '/logo.svg',
     socialLinks: [{ icon: 'github', link: 'https://github.com/sunnanping/ts-element' }],
     search: { provider: 'local' },
-    footer: { message: 'Released under the MIT License.', copyright: 'Copyright © ts-element Team' },
+    footer: { message: 'Released under the Apache License 2.0.', copyright: 'Copyright © 2026 sunnanping <sunnanping@126.com>' },
   },
   head: [
     ['script', { type: 'module', src: '/playground.mjs' }],

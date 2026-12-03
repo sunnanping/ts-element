@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "ts-element - shared utilities for the ts-element Vue 3 component library",
   "type": "module",
-  "license": "MIT",
-  "author": "ts-element Team",
+  "license": "Apache-2.0",
+  "author": "sunnanping <sunnanping@126.com>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/sunnanping/ts-element.git",

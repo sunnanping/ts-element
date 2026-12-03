@@ -11,7 +11,7 @@
 ![Coverage](https://img.shields.io/badge/Coverage-100%25-success)
 ![EP Compatibility](https://img.shields.io/badge/EP_Compatibility-100%25-success)
 ![Gzip](https://img.shields.io/badge/Gzip-85KB-red)
-![License](https://img.shields.io/badge/License-MIT-blue)
+![License](https://img.shields.io/badge/License-Apache--2.0-blue)
 
 **📖 在线文档**：https://37n4tltdx8gu0jgoeuy.traesite.cn ｜ **📦 仓库**：https://github.com/sunnanping/ts-element
 
@@ -632,7 +632,17 @@ $primary: #409eff;
 
 ## 📄 许可证
 
-MIT © ts-element Team
+[Apache License 2.0](./LICENSE)
+
+Copyright 2026 sunnanping
+
+| 联系方式 | 信息 |
+|------|------|
+| 开发者 | sunnanping |
+| 邮箱 | sunnanping@126.com |
+| 仓库 | https://github.com/sunnanping/ts-element |
+
+如需商业授权、定制开发或安全问题反馈，请通过上述邮箱联系。
 
 ---
 

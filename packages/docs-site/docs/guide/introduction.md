@@ -20,7 +20,7 @@ In practical terms: ts-element is what Element Plus would look like if it were b
 | Gzipped size | ~800 KB | **~73 KB** |
 | Components | 90+ | **81** and growing |
 | Vue version | 3.3+ | **3.4+** |
-| License | MIT | MIT |
+| License | MIT | Apache-2.0 |
 
 ts-element is **not** a fork. It is a clean-room re-implementation that respects the public Element Plus component API so that developers can migrate their projects with minimal code changes.
 
