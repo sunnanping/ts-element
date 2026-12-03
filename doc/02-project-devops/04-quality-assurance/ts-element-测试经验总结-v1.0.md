@@ -92,7 +92,7 @@ line.slice(startCol, endCol)
 
 ### 4.4 弹层组件
 
-- 通过 `vi.hoisted` 定义可变 mock，再用 `vi.mock('@ts-element/utils', ...)` 注入 `computePosition` 抛错，覆盖 catch 分支。
+- 通过 `vi.hoisted` 定义可变 mock，再用 `vi.mock('@ts-element-ui/utils', ...)` 注入 `computePosition` 抛错，覆盖 catch 分支。
 - 点击外部关闭：同一 tick 连续派发两次 `document` click，可在 watcher 移除监听前命中 `!visible` 早退分支（若该守卫仍保留）。
 - 定位计算依赖 `getBoundingClientRect`，用 `vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect')` 统一 mock。
 

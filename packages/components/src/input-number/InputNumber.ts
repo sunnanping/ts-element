@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes, CSSProperties } from 'vue'
 import { defineComponent, h, computed, ref, watch } from 'vue'
-import { clamp, toNumber } from '@ts-element/utils'
+import { clamp, toNumber } from '@ts-element-ui/utils'
 
 export type InputNumberControlsPosition = 'default' | 'right'
 export type InputNumberSize = 'large' | 'default' | 'small'

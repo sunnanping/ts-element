@@ -1,5 +1,5 @@
 {
-  "name": "@ts-element/hooks",
+  "name": "@ts-element-ui/hooks",
   "version": "1.0.0",
   "description": "ts-element - composable hooks for the ts-element Vue 3 component library",
   "type": "module",

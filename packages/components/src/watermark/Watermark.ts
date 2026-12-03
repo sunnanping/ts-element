@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes, CSSProperties } from 'vue'
 import { defineComponent, h, ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
-import { createElement, appendToBody, isClient } from '@ts-element/utils'
+import { createElement, appendToBody, isClient } from '@ts-element-ui/utils'
 
 export interface WatermarkFont {
   color?: string

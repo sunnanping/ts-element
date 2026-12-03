@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes, CSSProperties } from 'vue'
 import { defineComponent, h, ref, computed, watch, onBeforeUnmount, nextTick } from 'vue'
-import { isClient } from '@ts-element/utils'
+import { isClient } from '@ts-element-ui/utils'
 
 export interface AutocompleteSuggestion {
   value: string

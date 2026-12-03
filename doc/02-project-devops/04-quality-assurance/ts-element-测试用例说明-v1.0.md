@@ -98,7 +98,7 @@
 
 ### 3.2 弹层与定位
 
-- 通过 `vi.hoisted` + `vi.mock('@ts-element/utils')` 注入 `computePosition` 抛错、`createAutoUpdate`/`cleanup` 等，覆盖定位异常分支。
+- 通过 `vi.hoisted` + `vi.mock('@ts-element-ui/utils')` 注入 `computePosition` 抛错、`createAutoUpdate`/`cleanup` 等，覆盖定位异常分支。
 - 用真实的 `mouseenter` / `click` / `keydown` 驱动展开、收起、点击外部关闭。
 
 ### 3.3 键盘与焦点

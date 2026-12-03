@@ -60,18 +60,18 @@
 
 | 包 | ESM | CJS | d.ts | CSS | gzip |
 |----|-----|-----|------|-----|------|
-| @ts-element/utils | ✅ 25KB | ✅ 19KB | ✅ 14KB | — | ~6KB |
-| @ts-element/hooks | ✅ 7KB | ✅ 6KB | ✅ 6KB | — | ~4KB |
-| @ts-element/locale | ✅ 6KB | ✅ 4KB | ✅ 9KB | — | ~2KB |
-| @ts-element/theme-chalk | — | — | — | ✅ 62KB | ~12KB |
-| @ts-element/components | ✅ 349KB | ✅ 225KB | ✅ 314KB | — | ~73KB |
+| @ts-element-ui/utils | ✅ 25KB | ✅ 19KB | ✅ 14KB | — | ~6KB |
+| @ts-element-ui/hooks | ✅ 7KB | ✅ 6KB | ✅ 6KB | — | ~4KB |
+| @ts-element-ui/locale | ✅ 6KB | ✅ 4KB | ✅ 9KB | — | ~2KB |
+| @ts-element-ui/theme-chalk | — | — | — | ✅ 62KB | ~12KB |
+| @ts-element-ui/components | ✅ 349KB | ✅ 225KB | ✅ 314KB | — | ~73KB |
 | **ts-element (main)** | ✅ 0.15KB | ✅ 0.69KB | ✅ 328KB | — | ~0.1KB |
 
 **主入口用法**：
 ```ts
 // npm install ts-element-ui（最终包名）
 import TSElement from 'ts-element-ui'
-import '@ts-element/theme-chalk'
+import '@ts-element-ui/theme-chalk'
 app.use(TSElement)
 ```
 
@@ -178,7 +178,7 @@ node scripts/gen-docs.mjs
 # 使用组件
 import { createApp } from 'vue'
 import TSElement from 'ts-element-ui'
-import '@ts-element/theme-chalk'
+import '@ts-element-ui/theme-chalk'
 
 const app = createApp(App)
 app.use(TSElement)

@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes, CSSProperties } from 'vue'
 import { defineComponent, h, ref, reactive, computed, onMounted, onBeforeUnmount, watch } from 'vue'
-import { createElement, appendToBody, isClient } from '@ts-element/utils'
+import { createElement, appendToBody, isClient } from '@ts-element-ui/utils'
 
 export type TourPlacement = 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'
 

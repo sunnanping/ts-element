@@ -24,7 +24,7 @@ import {
   capitalize,
   kebabCase,
   camelCase,
-} from '@ts-element/utils'
+} from '@ts-element-ui/utils'
 
 afterEach(() => {
   vi.useRealTimers()

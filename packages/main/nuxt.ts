@@ -20,7 +20,7 @@ export default defineNuxtModule({
 
     // 2. 注入 CSS
     if (options.importStyle) {
-      nuxt.options.css.push('@ts-element/theme-chalk/style.css')
+      nuxt.options.css.push('@ts-element-ui/theme-chalk/style.css')
     }
   },
 })

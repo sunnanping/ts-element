@@ -74,7 +74,7 @@ Switch / Checkbox / Progress / Card / InputNumber / Collapse / Breadcrumb / Stat
 - `packages/main/nuxt.ts` — `defineNuxtModule`，`configKey: 'tsElement'`
 - `packages/main/runtime/plugin.ts` — `app.use(TSElement)` + 注册 `v-loading` / `v-infinite-scroll`
 - `packages/main/package.json` — 新增 `exports["./nuxt"]`
-- `packages/main/src/index.ts` — 补 `export { default } from '@ts-element/components'`
+- `packages/main/src/index.ts` — 补 `export { default } from '@ts-element-ui/components'`
   （原入口只有 named export，`import TSElement from 'ts-element-ui'` 拿不到默认导出）
 
 ### 用户用法

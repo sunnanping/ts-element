@@ -1,6 +1,6 @@
 import type { VNode, App, AppContext } from 'vue'
 import { defineComponent, h, ref, reactive, onMounted } from 'vue'
-import { createElement, appendToBody, nextFrame, isClient } from '@ts-element/utils'
+import { createElement, appendToBody, nextFrame, isClient } from '@ts-element-ui/utils'
 
 export type MessageType = 'success' | 'warning' | 'info' | 'error'
 export type MessagePosition = 'top' | 'bottom'

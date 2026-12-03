@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes, InjectionKey } from 'vue'
 import { defineComponent, provide, inject, computed, h } from 'vue'
-import type { Locale } from '@ts-element/locale'
+import type { Locale } from '@ts-element-ui/locale'
 
 export type ConfigSize = 'large' | 'default' | 'small'
 

@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes } from 'vue'
 import { defineComponent, h, ref, computed, watch, onMounted } from 'vue'
-import { isClient } from '@ts-element/utils'
+import { isClient } from '@ts-element-ui/utils'
 
 export const timeSelectProps = {
   /** 绑定值，格式 HH:mm */

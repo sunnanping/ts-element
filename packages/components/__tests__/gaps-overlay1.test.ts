@@ -9,8 +9,8 @@ const utilState = vi.hoisted(() => ({ placement: 'top', shouldThrow: false }))
 const cleanupSpy = vi.hoisted(() => vi.fn())
 const autoUpdateSpy = vi.hoisted(() => vi.fn(() => cleanupSpy))
 
-vi.mock('@ts-element/utils', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@ts-element/utils')>()
+vi.mock('@ts-element-ui/utils', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@ts-element-ui/utils')>()
   return {
     ...actual,
     computePosition: () => {

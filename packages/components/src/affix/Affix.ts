@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes, CSSProperties } from 'vue'
 import { defineComponent, h, ref, computed, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
-import { nextFrame, isClient } from '@ts-element/utils'
+import { nextFrame, isClient } from '@ts-element-ui/utils'
 
 export const affixProps = {
   offsetTop: {

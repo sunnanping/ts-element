@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { defineComponent, h, ref, nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
-import { useToggle, useClickOutside, useFocus, useTimeout } from '@ts-element/hooks'
+import { useToggle, useClickOutside, useFocus, useTimeout } from '@ts-element-ui/hooks'
 
 afterEach(() => {
   vi.useRealTimers()

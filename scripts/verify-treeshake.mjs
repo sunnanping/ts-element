@@ -19,7 +19,7 @@ async function sizeOf(entry, outName) {
       emptyOutDir: true,
       lib: { entry, formats: ['es'], fileName: () => 'out.js' },
       rollupOptions: {
-        external: ['vue', '@ts-element/utils', '@ts-element/locale', '@ts-element/hooks', '@ts-element/theme-chalk'],
+        external: ['vue', '@ts-element-ui/utils', '@ts-element-ui/locale', '@ts-element-ui/hooks', '@ts-element-ui/theme-chalk'],
       },
       minify: 'esbuild',
     },

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { createApp } from 'vue'
-import { themes, applyTheme } from '@ts-element/theme-chalk'
+import { themes, applyTheme } from '@ts-element-ui/theme-chalk'
 import TsElement, { TSElementResolver } from 'ts-element-ui'
 import * as Main from 'ts-element-ui'
 

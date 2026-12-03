@@ -72,11 +72,11 @@
     }
   },
   "dependencies": {
-    "@ts-element/components": "^1.0.0",
-    "@ts-element/theme-chalk": "^1.0.0",
-    "@ts-element/utils": "^1.0.0",
-    "@ts-element/locale": "^1.0.0",
-    "@ts-element/hooks": "^1.0.0"
+    "@ts-element-ui/components": "^1.0.0",
+    "@ts-element-ui/theme-chalk": "^1.0.0",
+    "@ts-element-ui/utils": "^1.0.0",
+    "@ts-element-ui/locale": "^1.0.0",
+    "@ts-element-ui/hooks": "^1.0.0"
   },
   "scripts": {
     "build": "vite build",

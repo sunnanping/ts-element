@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes, VNode } from 'vue'
 import { defineComponent, h, ref, computed, watch, onMounted, nextTick } from 'vue'
-import { isClient } from '@ts-element/utils'
+import { isClient } from '@ts-element-ui/utils'
 
 export interface SelectOption {
   label: string

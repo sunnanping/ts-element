@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes } from 'vue'
 import { defineComponent, h, ref, computed, onBeforeUnmount } from 'vue'
-import { computePosition, createAutoUpdate, isClient } from '@ts-element/utils'
+import { computePosition, createAutoUpdate, isClient } from '@ts-element-ui/utils'
 
 export type PopconfirmPlacement =
   | 'top' | 'top-start' | 'top-end'

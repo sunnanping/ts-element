@@ -130,7 +130,7 @@ import 'ts-element-ui/theme-chalk/components/button.css'
 | components | 214s | **107s** | `rollupTypes: false` + `insertTypesEntry: true`（-50%） |
 | main | 126s | 126s | 尝试多文件 dts 后**已回退** |
 
-**main 回退原因**：多文件 d.ts 会把 `@ts-element/theme-chalk` 别名展开成
+**main 回退原因**：多文件 d.ts 会把 `@ts-element-ui/theme-chalk` 别名展开成
 `../../theme-chalk/src/index.scss`，消费方在无 `skipLibCheck` 时报 `TS2307`，
 属真实类型回归，按约定回退为 `rollupTypes: true`。
 

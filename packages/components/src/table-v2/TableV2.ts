@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes, VNode } from 'vue'
 import { defineComponent, h, ref, shallowRef, computed, reactive } from 'vue'
-import { createFixedVirtual } from '@ts-element/utils'
+import { createFixedVirtual } from '@ts-element-ui/utils'
 import type { TableColumn, TableSize } from '../table/Table'
 
 export const tableV2Props = {

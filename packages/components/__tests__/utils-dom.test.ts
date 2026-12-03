@@ -20,7 +20,7 @@ import {
   onClient,
   isClient,
   isServer,
-} from '@ts-element/utils'
+} from '@ts-element-ui/utils'
 
 const cleanup: HTMLElement[] = []
 function make(tag = 'div'): HTMLElement {

@@ -49,7 +49,7 @@ message, notification, messagebox, affix, anchor, watermark
 | autocomplete/Autocomplete.ts | 同上 | 同上 |
 | upload/Upload.ts | triggerInput 中 querySelector | 同上 |
 
-**统一 import**: `import { isClient } from '@ts-element/utils'`
+**统一 import**: `import { isClient } from '@ts-element-ui/utils'`
 **跳过（天然 SSR-safe）**: directives/loading.ts, infinite-scroll.ts（mounted 钩子内访问）
 
 ---

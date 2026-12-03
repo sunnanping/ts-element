@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes, CSSProperties } from 'vue'
 import { defineComponent, h, computed, ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
-import { nextFrame, isClient } from '@ts-element/utils'
+import { nextFrame, isClient } from '@ts-element-ui/utils'
 
 export type DrawerDirection = 'rtl' | 'ltr' | 'ttb' | 'btt'
 export type DrawerSize = '30%' | '50%' | number | string

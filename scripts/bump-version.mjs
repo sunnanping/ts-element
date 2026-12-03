@@ -7,7 +7,7 @@
  *
  * 行为：
  *   - 修改根 package.json 以及 packages/* 下 6 个子包的 version 字段
- *   - 同步更新子包之间对 @ts-element/* 的依赖版本（写成 ^<newVersion>）
+ *   - 同步更新子包之间对 @ts-element-ui/* 的依赖版本（写成 ^<newVersion>）
  *   - 打印每个包的 before -> after
  *   - 不执行 git commit
  */
@@ -43,14 +43,14 @@ async function writeJson(file, data) {
   await writeFile(file, JSON.stringify(data, null, 2) + '\n', 'utf8')
 }
 
-/** 同步子包对 @ts-element/* 的依赖版本，返回变更描述 */
+/** 同步子包对 @ts-element-ui/* 的依赖版本，返回变更描述 */
 function syncInternalDeps(pkg, next) {
   const changes = []
   for (const field of DEP_FIELDS) {
     const deps = pkg[field]
     if (!deps) continue
     for (const name of Object.keys(deps)) {
-      if (!name.startsWith('@ts-element/')) continue
+      if (!name.startsWith('@ts-element-ui/')) continue
       const before = deps[name]
       const after = `^${next}`
       if (before !== after) {

@@ -16,7 +16,7 @@ import {
   es,
   ru,
   localeContext,
-} from '@ts-element/locale'
+} from '@ts-element-ui/locale'
 
 afterEach(() => {
   // restore the default locale between tests

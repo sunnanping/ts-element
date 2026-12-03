@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes } from 'vue'
 import { defineComponent, computed, h } from 'vue'
-import { Color as ColorUtil } from '@ts-element/utils'
+import { Color as ColorUtil } from '@ts-element-ui/utils'
 
 export type ColorFormat = 'hex' | 'rgb' | 'hsl'
 

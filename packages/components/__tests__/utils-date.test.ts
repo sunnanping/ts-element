@@ -15,7 +15,7 @@ import {
   isLeapYear,
   dayOfWeek,
   relativeTime,
-} from '@ts-element/utils'
+} from '@ts-element-ui/utils'
 
 describe('date: createDate / isValidDate', () => {
   it('returns now for empty input', () => {

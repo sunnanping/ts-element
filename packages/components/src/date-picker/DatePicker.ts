@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes } from 'vue'
 import { defineComponent, h, ref, computed, watch, onMounted } from 'vue'
-import { createDate, formatDate, isValidDate, isClient } from '@ts-element/utils'
+import { createDate, formatDate, isValidDate, isClient } from '@ts-element-ui/utils'
 
 export type DatePickerType = 'date' | 'datetime' | 'daterange' | 'month' | 'year' | 'week'
 

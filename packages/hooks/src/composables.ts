@@ -74,7 +74,7 @@ export function useFormItem(options: UseFormItemOptions) {
     state.status = 'validating'
     state.error = null
 
-    const { validateValue } = await import('@ts-element/utils')
+    const { validateValue } = await import('@ts-element-ui/utils')
     const rules = (options.rules ?? []) as any
     const result = await validateValue(state.value, rules)
 
@@ -293,7 +293,7 @@ export function useForm(options: UseFormOptions): UseFormResult {
   const isValid = ref<boolean | null>(null)
 
   const validate = async () => {
-    const { validateValue } = await import('@ts-element/utils')
+    const { validateValue } = await import('@ts-element-ui/utils')
     const rules = options.rules ?? {}
     let allValid = true
 
@@ -310,7 +310,7 @@ export function useForm(options: UseFormOptions): UseFormResult {
   }
 
   const validateField = async (field: string | string[]) => {
-    const { validateValue } = await import('@ts-element/utils')
+    const { validateValue } = await import('@ts-element-ui/utils')
     const fields = Array.isArray(field) ? field : [field]
     const rules = options.rules ?? {}
     let allValid = true

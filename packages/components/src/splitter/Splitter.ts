@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes, CSSProperties } from 'vue'
 import { defineComponent, h, ref, computed, provide, inject, onBeforeUnmount } from 'vue'
-import { isClient } from '@ts-element/utils'
+import { isClient } from '@ts-element-ui/utils'
 
 export type SplitterLayout = 'horizontal' | 'vertical'
 export type SplitterSizePattern = 'percent' | 'pixel'

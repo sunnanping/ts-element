@@ -335,7 +335,7 @@ export default defineConfig({
 | v0.2 | 组件总数达到 81，组件目录与 EP 清单对齐 | 新增 | 无破坏 |
 | v0.2 | `Image` 组件目录已存在但主入口未导出，v0.2/Phase 8 修复为正常导出 | 缺陷修复 | 此前 `<TsImage>` 无法解析，现可用 |
 | v0.3 | 文档站拆分为 EN / ZH 双语，组件文档自动生成 | 工具链 | 仅影响文档构建 |
-| v0.4 | 产物分包：`ts-element-ui` 主入口 re-export `components` / `hooks` / `locale` | 构建产物 | 统一从 `ts-element-ui` 导入；`utils` 未对外 re-export（避免与 `Color` 冲突），需从 `@ts-element/utils` 导入 |
+| v0.4 | 产物分包：`ts-element-ui` 主入口 re-export `components` / `hooks` / `locale` | 构建产物 | 统一从 `ts-element-ui` 导入；`utils` 未对外 re-export（避免与 `Color` 冲突），需从 `@ts-element-ui/utils` 导入 |
 | v0.4 | `install()` 统一注册名称为 `Ts` 前缀 | 命名 | 模板中使用 `<TsButton>` 等名称 |
 | v1.0 | `Menu` 的 `select` 事件由「不触发」修正为「正常触发」，`indexPath` 含 SubMenu 父级索引 | 行为修正 | 监听 `select` 的代码开始收到事件，属修复而非破坏 |
 | v1.0 | `Table` 表头全选框正式挂载，触发 `select-all` / `selection-change` | 行为修正 | 此前全选不可用 |

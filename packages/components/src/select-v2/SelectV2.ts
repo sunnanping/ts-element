@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes } from 'vue'
 import { defineComponent, h, ref, computed, nextTick, onMounted } from 'vue'
-import { createFixedVirtual, isClient } from '@ts-element/utils'
+import { createFixedVirtual, isClient } from '@ts-element-ui/utils'
 import { selectProps, selectEmits } from '../select/Select'
 import type { SelectOption } from '../select/Select'
 

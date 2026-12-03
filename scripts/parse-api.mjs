@@ -1,4 +1,4 @@
-// 从 @ts-element/components TS 源码解析 props/emits，输出结构化 JSON
+// 从 @ts-element-ui/components TS 源码解析 props/emits，输出结构化 JSON
 // 用法: node scripts/parse-api.mjs
 import fs from 'node:fs'
 import path from 'node:path'

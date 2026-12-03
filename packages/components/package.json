@@ -1,5 +1,5 @@
 {
-  "name": "@ts-element/components",
+  "name": "@ts-element-ui/components",
   "version": "1.0.0",
   "description": "ts-element - Vue 3 component implementations for the ts-element component library",
   "type": "module",
@@ -53,10 +53,10 @@
     "vue": "^3.4.0"
   },
   "dependencies": {
-    "@ts-element/utils": "^1.0.0",
-    "@ts-element/theme-chalk": "^1.0.0",
-    "@ts-element/locale": "^1.0.0",
-    "@ts-element/hooks": "^1.0.0"
+    "@ts-element-ui/utils": "^1.0.0",
+    "@ts-element-ui/theme-chalk": "^1.0.0",
+    "@ts-element-ui/locale": "^1.0.0",
+    "@ts-element-ui/hooks": "^1.0.0"
   },
   "scripts": {
     "build": "vite build"

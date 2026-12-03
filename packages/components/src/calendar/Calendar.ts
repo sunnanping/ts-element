@@ -9,7 +9,7 @@ import {
   isSame,
   startOf,
   addDate,
-} from '@ts-element/utils'
+} from '@ts-element-ui/utils'
 
 export type CalendarFirstDay = 0 | 1
 

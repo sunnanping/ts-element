@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes } from 'vue'
 import { defineComponent, computed, h, ref, watch } from 'vue'
-import { Color as ColorUtil } from '@ts-element/utils'
+import { Color as ColorUtil } from '@ts-element-ui/utils'
 
 export const PANEL_PRESET_COLORS = [
   '#ff4d4f', '#ff7a45', '#ff9c6e', '#ffa940', '#ffc53d',

@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes, InjectionKey, CSSProperties } from 'vue'
 import { defineComponent, h, ref, computed, inject, provide, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
-import { isClient } from '@ts-element/utils'
+import { isClient } from '@ts-element-ui/utils'
 
 export interface AnchorContext {
   activeLink: string

@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes } from 'vue'
 import { defineComponent, h, ref, computed, watch, onMounted } from 'vue'
-import { Color, isClient } from '@ts-element/utils'
+import { Color, isClient } from '@ts-element-ui/utils'
 
 export type ColorPickerSize = 'large' | 'default' | 'small'
 export type ColorFormat = 'hex' | 'rgb' | 'rgba' | 'hsl'

@@ -2,8 +2,8 @@ import { describe, it, expect, vi, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 
-vi.mock('@ts-element/utils', async () => {
-  const actual = await vi.importActual<Record<string, unknown>>('@ts-element/utils')
+vi.mock('@ts-element-ui/utils', async () => {
+  const actual = await vi.importActual<Record<string, unknown>>('@ts-element-ui/utils')
   return {
     ...actual,
     computePosition: () => {

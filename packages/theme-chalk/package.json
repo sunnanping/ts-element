@@ -1,5 +1,5 @@
 {
-  "name": "@ts-element/theme-chalk",
+  "name": "@ts-element-ui/theme-chalk",
   "version": "1.0.0",
   "description": "ts-element - CSS theme for the ts-element Vue 3 component library",
   "type": "module",

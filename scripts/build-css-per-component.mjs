@@ -4,7 +4,7 @@
  * 对 packages/theme-chalk/src/*.scss 中每个组件样式文件单独编译，
  * 输出到 packages/theme-chalk/dist/components/<name>.css，
  * 从而支持用户按需引入单组件样式：
- *   import '@ts-element/theme-chalk/components/button.css'
+ *   import '@ts-element-ui/theme-chalk/components/button.css'
  *
  * 注意：必须在 `vite build`（会清空 dist）之后执行，避免产物被覆盖。
  */

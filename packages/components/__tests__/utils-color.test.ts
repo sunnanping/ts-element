@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { Color, generateThemePalette } from '@ts-element/utils'
+import { Color, generateThemePalette } from '@ts-element-ui/utils'
 
 describe('Color parsing', () => {
   it('parses 3/6/8 digit hex', () => {

@@ -9,7 +9,7 @@ import {
   nextTick,
   watch,
 } from 'vue'
-import { isClient } from '@ts-element/utils'
+import { isClient } from '@ts-element-ui/utils'
 
 export const scrollbarProps = {
   height: {

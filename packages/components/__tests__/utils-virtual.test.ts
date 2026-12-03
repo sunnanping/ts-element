@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { createVirtual, createFixedVirtual } from '@ts-element/utils'
+import { createVirtual, createFixedVirtual } from '@ts-element-ui/utils'
 
 describe('createVirtual', () => {
   it('computes a fixed-height window', () => {

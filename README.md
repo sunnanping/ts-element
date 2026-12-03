@@ -76,7 +76,7 @@ yarn add ts-element-ui
 ```ts
 import { createApp } from 'vue'
 import TSElement from 'ts-element-ui'
-import '@ts-element/theme-chalk/style.css'
+import '@ts-element-ui/theme-chalk/style.css'
 
 const app = createApp(App)
 app.use(TSElement)   // 81 个组件 + 指令全部注册
@@ -109,11 +109,11 @@ const rules = { username: [{ required: true, message: '请输入用户名' }] }
 
 ```ts
 // 全量
-import '@ts-element/theme-chalk/style.css'
+import '@ts-element-ui/theme-chalk/style.css'
 
 // 按需（button.css 约 7 KB）
-import '@ts-element/theme-chalk/components/button.css'
-import '@ts-element/theme-chalk/components/input.css'
+import '@ts-element-ui/theme-chalk/components/button.css'
+import '@ts-element-ui/theme-chalk/components/input.css'
 ```
 
 ### unplugin-vue-components 自动导入
@@ -345,7 +345,7 @@ import {
   usePagination,      // 分页逻辑
   useVirtualList,     // 虚拟滚动
   useTheme,           // 暗黑模式/主题色
-} from '@ts-element/hooks'
+} from '@ts-element-ui/hooks'
 ```
 
 ---
@@ -407,12 +407,12 @@ ts-element/
 ```
 vue@^3.4（唯一运行时依赖）
 └── ts-element（packages/main）
-    ├── @ts-element/components
-    │   ├── @ts-element/utils
-    │   ├── @ts-element/locale
-    │   └── @ts-element/hooks
-    ├── @ts-element/theme-chalk
-    └── @ts-element/locale
+    ├── @ts-element-ui/components
+    │   ├── @ts-element-ui/utils
+    │   ├── @ts-element-ui/locale
+    │   └── @ts-element-ui/hooks
+    ├── @ts-element-ui/theme-chalk
+    └── @ts-element-ui/locale
 ```
 
 ### 主题系统
@@ -468,9 +468,9 @@ coverage: {
 
 | 包 | 产物 | gzip |
 |----|------|------|
-| @ts-element/utils | `dist/index.js` + `index.cjs` + `index.d.ts` | **7.4 KB** |
-| @ts-element/components | ESM 361.9 KB / CJS 234.2 KB | **80.3 KB** |
-| @ts-element/theme-chalk | `dist/index.css` + `dist/components/*.css`（44 个） | **62.5 KB**（全量） |
+| @ts-element-ui/utils | `dist/index.js` + `index.cjs` + `index.d.ts` | **7.4 KB** |
+| @ts-element-ui/components | ESM 361.9 KB / CJS 234.2 KB | **80.3 KB** |
+| @ts-element-ui/theme-chalk | `dist/index.css` + `dist/components/*.css`（44 个） | **62.5 KB**（全量） |
 | **运行时总计** | | **约 85 KB** |
 
 对比 Element Plus **~800 KB**，**轻约 9 倍**。

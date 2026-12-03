@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
-import { computePosition, getScrollParent, createAutoUpdate } from '@ts-element/utils'
+import { computePosition, getScrollParent, createAutoUpdate } from '@ts-element-ui/utils'
 
 function rect(top: number, left: number, width: number, height: number): DOMRect {
   return {

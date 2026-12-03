@@ -9,7 +9,7 @@ import {
   usePagination,
   useVirtualList,
   useTheme,
-} from '@ts-element/hooks'
+} from '@ts-element-ui/hooks'
 
 afterEach(() => {
   vi.restoreAllMocks()

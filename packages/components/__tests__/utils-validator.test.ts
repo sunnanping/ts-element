@@ -4,7 +4,7 @@ import {
   validateForm,
   createValidator,
   type ValidationRule,
-} from '@ts-element/utils'
+} from '@ts-element-ui/utils'
 
 describe('validateValue: empty values', () => {
   it('handles required on every empty representation', async () => {

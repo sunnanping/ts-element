@@ -10,7 +10,7 @@ import {
   provide,
   nextTick,
 } from 'vue'
-import { computePosition, createAutoUpdate, isClient } from '@ts-element/utils'
+import { computePosition, createAutoUpdate, isClient } from '@ts-element-ui/utils'
 
 export type DropdownTrigger = 'hover' | 'click'
 export type DropdownPlacement =

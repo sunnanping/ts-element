@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes } from 'vue'
 import { defineComponent, h, ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
-import { computePosition, createAutoUpdate, isClient } from '@ts-element/utils'
+import { computePosition, createAutoUpdate, isClient } from '@ts-element-ui/utils'
 
 export type PopoverPlacement =
   | 'top' | 'top-start' | 'top-end'

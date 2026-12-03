@@ -8,8 +8,8 @@ const utilMocks = vi.hoisted(() => ({
   createAutoUpdate: vi.fn(() => utilMocks.cleanup),
 }))
 
-vi.mock('@ts-element/utils', async () => {
-  const actual = await vi.importActual<Record<string, unknown>>('@ts-element/utils')
+vi.mock('@ts-element-ui/utils', async () => {
+  const actual = await vi.importActual<Record<string, unknown>>('@ts-element-ui/utils')
   return {
     ...actual,
     computePosition: utilMocks.computePosition,
@@ -17,7 +17,7 @@ vi.mock('@ts-element/utils', async () => {
   }
 })
 
-import { computePosition } from '@ts-element/utils'
+import { computePosition } from '@ts-element-ui/utils'
 import { Dropdown, DropdownItem, DropdownMenu } from '../src/dropdown/Dropdown'
 import { ColorPicker } from '../src/color-picker/ColorPicker'
 import { DatePicker } from '../src/date-picker/DatePicker'

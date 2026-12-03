@@ -1,6 +1,6 @@
 import type { App, VNode, PropType, ExtractPropTypes } from 'vue'
 import { defineComponent, h, ref, reactive, onMounted } from 'vue'
-import { createElement, appendToBody, nextFrame, isClient } from '@ts-element/utils'
+import { createElement, appendToBody, nextFrame, isClient } from '@ts-element-ui/utils'
 
 export type MessageBoxType = 'alert' | 'confirm' | 'prompt'
 export type MessageBoxIconType = 'success' | 'warning' | 'info' | 'error'

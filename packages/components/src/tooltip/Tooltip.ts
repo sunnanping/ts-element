@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes, VNode } from 'vue'
 import { defineComponent, h, ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
-import { computePosition, createAutoUpdate } from '@ts-element/utils'
+import { computePosition, createAutoUpdate } from '@ts-element-ui/utils'
 
 export type TooltipPlacement =
   | 'top' | 'top-start' | 'top-end'

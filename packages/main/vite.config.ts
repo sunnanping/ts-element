@@ -10,11 +10,11 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      '@ts-element/utils': resolve(__dirname, '../utils/src/index.ts'),
-      '@ts-element/theme-chalk': resolve(__dirname, '../theme-chalk/src/index.scss'),
-      '@ts-element/locale': resolve(__dirname, '../locale/src/index.ts'),
-      '@ts-element/hooks': resolve(__dirname, '../hooks/src/index.ts'),
-      '@ts-element/components': resolve(__dirname, '../components/src/index.ts'),
+      '@ts-element-ui/utils': resolve(__dirname, '../utils/src/index.ts'),
+      '@ts-element-ui/theme-chalk': resolve(__dirname, '../theme-chalk/src/index.scss'),
+      '@ts-element-ui/locale': resolve(__dirname, '../locale/src/index.ts'),
+      '@ts-element-ui/hooks': resolve(__dirname, '../hooks/src/index.ts'),
+      '@ts-element-ui/components': resolve(__dirname, '../components/src/index.ts'),
     },
   },
   build: {
@@ -27,11 +27,11 @@ export default defineConfig({
     rollupOptions: {
       external: [
         'vue',
-        '@ts-element/utils',
-        '@ts-element/theme-chalk',
-        '@ts-element/locale',
-        '@ts-element/hooks',
-        '@ts-element/components',
+        '@ts-element-ui/utils',
+        '@ts-element-ui/theme-chalk',
+        '@ts-element-ui/locale',
+        '@ts-element-ui/hooks',
+        '@ts-element-ui/components',
       ],
       output: { globals: { vue: 'Vue' } },
     },

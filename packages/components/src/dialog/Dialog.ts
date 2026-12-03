@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes, VNode } from 'vue'
 import { defineComponent, h, computed, ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
-import { isClient } from '@ts-element/utils'
+import { isClient } from '@ts-element-ui/utils'
 
 export type DialogSize = 'large' | 'default' | 'small' | string
 

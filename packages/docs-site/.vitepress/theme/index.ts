@@ -1,7 +1,7 @@
 import DefaultTheme from 'vitepress/theme'
 import DemoBlock from './components/DemoBlock.vue'
 import { install } from 'ts-element-ui'
-import '@ts-element/theme-chalk/style.css'
+import '@ts-element-ui/theme-chalk/style.css'
 
 export default {
   extends: DefaultTheme,

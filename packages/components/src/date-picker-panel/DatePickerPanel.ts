@@ -8,7 +8,7 @@ import {
   addDate,
   isSame,
   startOf,
-} from '@ts-element/utils'
+} from '@ts-element-ui/utils'
 
 export type DatePickerPanelMode = 'month' | 'year' | 'week' | 'date' | 'daterange'
 

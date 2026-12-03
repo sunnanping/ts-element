@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes } from 'vue'
 import { defineComponent, h, ref, computed, reactive, watch } from 'vue'
-import { createFixedVirtual } from '@ts-element/utils'
+import { createFixedVirtual } from '@ts-element-ui/utils'
 import type { TreeNodeData, TreePropsConfig } from '../tree/Tree'
 
 export interface TreeV2NodeRow {

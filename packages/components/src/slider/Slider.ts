@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes, CSSProperties } from 'vue'
 import { defineComponent, h, ref, computed, watch, onBeforeUnmount } from 'vue'
-import { clamp, isClient } from '@ts-element/utils'
+import { clamp, isClient } from '@ts-element-ui/utils'
 
 export interface SliderMark {
   style?: CSSProperties

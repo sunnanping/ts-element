@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes, CSSProperties } from 'vue'
 import { defineComponent, h, computed, inject, provide, ref, reactive, watch, onBeforeUnmount } from 'vue'
-import type { ValidationRule } from '@ts-element/utils'
+import type { ValidationRule } from '@ts-element-ui/utils'
 
 export type FormLabelPosition = 'left' | 'right' | 'top'
 export type FormSize = 'large' | 'default' | 'small'
@@ -230,7 +230,7 @@ export const FormItem = defineComponent({
       if (rules.length === 0) return true
 
       validateStatus.value = 'validating'
-      const { validateValue } = await import('@ts-element/utils')
+      const { validateValue } = await import('@ts-element-ui/utils')
       const result = await validateValue(modelValue.value, rules)
 
       if (result.valid) {
@@ -372,4 +372,4 @@ export function installForm(app: App) {
   app.component(FormItem.name!, FormItem)
 }
 
-export { validateForm } from '@ts-element/utils'
+export { validateForm } from '@ts-element-ui/utils'

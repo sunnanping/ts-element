@@ -81,7 +81,7 @@
 
 - 文档、元数据、示例中文案 `TSElement` → `ts-element-ui`，共 105 处
 - 仓库地址统一为 `https://github.com/sunnanping/ts-element.git`，共 25 处（6 个包的 `repository` / `homepage` / `bugs`、LICENSE、docs-site 配置）
-- **代码标识符刻意保留**：`TSElementResolver`、`import TSElement from 'ts-element-ui'`、`Ts*` 组件名前缀、`@ts-element` scope
+- **代码标识符刻意保留**：`TSElementResolver`、`import TSElement from 'ts-element-ui'`、`Ts*` 组件名前缀、`@ts-element-ui` scope
   —— 这些是真实 API 契约，重命名会破坏编译与用户代码
 
 ### 3.2 API 100% 对齐

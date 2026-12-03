@@ -1,6 +1,6 @@
 import type { App, PropType, ExtractPropTypes, InjectionKey, CSSProperties } from 'vue'
 import { defineComponent, h, ref, reactive, computed, inject, provide, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
-import { computePosition } from '@ts-element/utils'
+import { computePosition } from '@ts-element-ui/utils'
 
 export type MenuMode = 'horizontal' | 'vertical'
 
