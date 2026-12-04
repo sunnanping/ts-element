@@ -122,4 +122,40 @@ describe('Carousel', () => {
     wrapper.unmount()
     expect(true).toBe(true)
   })
+
+  it('applies vertical classes when direction is vertical', async () => {
+    const wrapper = makeCarousel({}, { direction: 'vertical' })
+    await nextTick()
+    const root = wrapper.find('.ts-carousel')
+    expect(root.classes()).toContain('is-vertical')
+    expect(root.classes()).toContain('ts-carousel--vertical')
+  })
+
+  it('emits change when vertical drag exceeds 15% of container', async () => {
+    const wrapper = makeCarousel({}, { direction: 'vertical' })
+    await nextTick()
+    const root = wrapper.find('.ts-carousel').element as HTMLElement
+    root.getBoundingClientRect = () =>
+      ({ left: 0, top: 0, width: 200, height: 100, right: 200, bottom: 100 }) as DOMRect
+    const viewport = wrapper.find('.ts-carousel__viewport').element
+    viewport.dispatchEvent(new MouseEvent('pointerdown', { clientX: 10, clientY: 50 }))
+    window.dispatchEvent(new MouseEvent('pointermove', { clientX: 10, clientY: 20 }))
+    window.dispatchEvent(new MouseEvent('pointerup', { clientX: 10, clientY: 20 }))
+    await nextTick()
+    expect(wrapper.emitted('change')?.[0]).toEqual([1, 0])
+  })
+
+  it('ignores vertical-axis drag in horizontal direction', async () => {
+    const wrapper = makeCarousel({}, { direction: 'horizontal' })
+    await nextTick()
+    const root = wrapper.find('.ts-carousel').element as HTMLElement
+    root.getBoundingClientRect = () =>
+      ({ left: 0, top: 0, width: 200, height: 100, right: 200, bottom: 100 }) as DOMRect
+    const viewport = wrapper.find('.ts-carousel__viewport').element
+    viewport.dispatchEvent(new MouseEvent('pointerdown', { clientX: 10, clientY: 50 }))
+    window.dispatchEvent(new MouseEvent('pointermove', { clientX: 10, clientY: 10 }))
+    window.dispatchEvent(new MouseEvent('pointerup', { clientX: 10, clientY: 10 }))
+    await nextTick()
+    expect(wrapper.emitted('change')).toBeFalsy()
+  })
 })

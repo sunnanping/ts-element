@@ -32,6 +32,11 @@ export const scrollbarProps = {
     type: Boolean,
     default: false,
   },
+  /** 为 true 时滚动条 thumb 常驻显示 */
+  always: {
+    type: Boolean,
+    default: false,
+  },
   tag: {
     type: String,
     default: 'div',
@@ -55,8 +60,11 @@ export const Scrollbar = defineComponent({
 
     const wrapRef = ref<HTMLElement | null>(null)
     const viewRef = ref<HTMLElement | null>(null)
-    const thumbRef = ref<HTMLElement | null>(null)
-    const barRef = ref<HTMLElement | null>(null)
+    const thumbYRef = ref<HTMLElement | null>(null)
+    const thumbXRef = ref<HTMLElement | null>(null)
+    const barYRef = ref<HTMLElement | null>(null)
+    const barXRef = ref<HTMLElement | null>(null)
+    const isDragging = ref(false)
 
     const state = ref({
       wrapScrollTop: 0,
@@ -72,7 +80,8 @@ export const Scrollbar = defineComponent({
     const updateThumb = () => {
       if (!wrapRef.value) return
       const wrap = wrapRef.value
-      const thumb = thumbRef.value
+      const thumbY = thumbYRef.value
+      const thumbX = thumbXRef.value
 
       const viewH = wrap.clientHeight
       const viewW = wrap.clientWidth
@@ -108,12 +117,15 @@ export const Scrollbar = defineComponent({
       }
 
       // 首次测量时虚拟滚动条尚未渲染，等 DOM 更新后再写入尺寸
-      if (thumb) {
-        thumb.style.height = `${thumbHeight}px`
-        thumb.style.width = `${thumbWidth}px`
-        /* v8 ignore next -- 两条虚拟滚动条不可能同时不可见，兜底 0 分支不可达 */
-        thumb.style.transform = `translate(${visibleX ? thumbLeft : 0}px, ${visibleY ? thumbTop : 0}px)`
-      } else if (visibleY || visibleX) {
+      if (thumbY) {
+        thumbY.style.height = `${thumbHeight}px`
+        thumbY.style.transform = `translateY(${thumbTop}px)`
+      }
+      if (thumbX) {
+        thumbX.style.width = `${thumbWidth}px`
+        thumbX.style.transform = `translateX(${thumbLeft}px)`
+      }
+      if ((visibleY && !thumbY) || (visibleX && !thumbX)) {
         nextTick(updateThumb)
       }
     }
@@ -137,37 +149,84 @@ export const Scrollbar = defineComponent({
     onBeforeUnmount(() => {
       if (rafId) cancelAnimationFrame(rafId)
       resizeObserver?.disconnect()
+      document.removeEventListener('mousemove', onDocumentMousemove)
+      document.removeEventListener('mouseup', onDocumentMouseup)
     })
 
-    // 拖动 thumb
-    let dragging = false
+    // 拖动 thumb（支持纵向 / 横向）
+    let draggingAxis: 'x' | 'y' | null = null
+    let dragStartX = 0
     let dragStartY = 0
+    let dragStartLeft = 0
     let dragStartTop = 0
 
-    const onThumbMousedown = (e: MouseEvent) => {
+    const onThumbMousedown = (axis: 'x' | 'y') => (e: MouseEvent) => {
       if (!wrapRef.value) return
-      dragging = true
+      e.stopPropagation()
+      draggingAxis = axis
+      isDragging.value = true
+      dragStartX = e.clientX
       dragStartY = e.clientY
+      dragStartLeft = state.value.wrapScrollLeft
       dragStartTop = state.value.wrapScrollTop
       document.addEventListener('mousemove', onDocumentMousemove)
       document.addEventListener('mouseup', onDocumentMouseup)
     }
 
     const onDocumentMousemove = (e: MouseEvent) => {
-      if (!dragging || !wrapRef.value) return
+      if (!draggingAxis || !wrapRef.value) return
       const wrap = wrapRef.value
-      const viewH = wrap.clientHeight
-      const scrollH = wrap.scrollHeight
-      const deltaY = e.clientY - dragStartY
-      const ratio = deltaY / (viewH - state.value.thumbHeight)
-      const newTop = dragStartTop + ratio * (scrollH - viewH)
-      wrap.scrollTop = Math.max(0, Math.min(scrollH - viewH, newTop))
+      if (draggingAxis === 'y') {
+        const viewH = wrap.clientHeight
+        const scrollH = wrap.scrollHeight
+        const range = viewH - state.value.thumbHeight
+        if (range <= 0) return
+        const deltaY = e.clientY - dragStartY
+        const newTop = dragStartTop + (deltaY / range) * (scrollH - viewH)
+        wrap.scrollTop = Math.max(0, Math.min(scrollH - viewH, newTop))
+      } else {
+        const viewW = wrap.clientWidth
+        const scrollW = wrap.scrollWidth
+        const range = viewW - state.value.thumbWidth
+        if (range <= 0) return
+        const deltaX = e.clientX - dragStartX
+        const newLeft = dragStartLeft + (deltaX / range) * (scrollW - viewW)
+        wrap.scrollLeft = Math.max(0, Math.min(scrollW - viewW, newLeft))
+      }
     }
 
     const onDocumentMouseup = () => {
-      dragging = false
+      draggingAxis = null
+      isDragging.value = false
       document.removeEventListener('mousemove', onDocumentMousemove)
       document.removeEventListener('mouseup', onDocumentMouseup)
+    }
+
+    // 点击轨道空白处跳转
+    const onBarClick = (axis: 'x' | 'y') => (e: MouseEvent) => {
+      if (!wrapRef.value) return
+      const bar = e.currentTarget as HTMLElement | null
+      // 只有点击轨道本身（非 thumb）才按比例跳转
+      if (!bar || e.target !== bar) return
+      const wrap = wrapRef.value
+      const rect = bar.getBoundingClientRect()
+      if (axis === 'y') {
+        const viewH = wrap.clientHeight
+        const scrollH = wrap.scrollHeight
+        const trackRange = rect.height - state.value.thumbHeight
+        if (trackRange <= 0) return
+        const offset = e.clientY - rect.top - state.value.thumbHeight / 2
+        const ratio = Math.max(0, Math.min(1, offset / trackRange))
+        wrap.scrollTop = ratio * (scrollH - viewH)
+      } else {
+        const viewW = wrap.clientWidth
+        const scrollW = wrap.scrollWidth
+        const trackRange = rect.width - state.value.thumbWidth
+        if (trackRange <= 0) return
+        const offset = e.clientX - rect.left - state.value.thumbWidth / 2
+        const ratio = Math.max(0, Math.min(1, offset / trackRange))
+        wrap.scrollLeft = ratio * (scrollW - viewW)
+      }
     }
 
     const computedWrapStyle = computed<CSSProperties>(() => {
@@ -195,7 +254,7 @@ export const Scrollbar = defineComponent({
 
       return h(
         'div',
-        { class: 'ts-scrollbar' },
+        { class: ['ts-scrollbar', { 'is-dragging': isDragging.value }] },
         [
           h(
             props.tag as string,
@@ -215,12 +274,21 @@ export const Scrollbar = defineComponent({
           state.value.visibleY
             ? h(
                 'div',
-                { ref: barRef, class: 'ts-scrollbar__bar ts-scrollbar__bar--vertical' },
+                {
+                  ref: barYRef,
+                  class: [
+                    'ts-scrollbar__bar',
+                    'ts-scrollbar__bar--vertical',
+                    'is-vertical',
+                    { 'is-always': props.always },
+                  ],
+                  onClick: onBarClick('y'),
+                },
                 [
                   h('div', {
-                    ref: thumbRef,
-                    class: 'ts-scrollbar__thumb',
-                    onMousedown: onThumbMousedown,
+                    ref: thumbYRef,
+                    class: ['ts-scrollbar__thumb', { 'is-always': props.always }],
+                    onMousedown: onThumbMousedown('y'),
                   }),
                 ]
               )
@@ -228,10 +296,21 @@ export const Scrollbar = defineComponent({
           state.value.visibleX
             ? h(
                 'div',
-                { class: 'ts-scrollbar__bar ts-scrollbar__bar--horizontal' },
+                {
+                  ref: barXRef,
+                  class: [
+                    'ts-scrollbar__bar',
+                    'ts-scrollbar__bar--horizontal',
+                    'is-horizontal',
+                    { 'is-always': props.always },
+                  ],
+                  onClick: onBarClick('x'),
+                },
                 [
                   h('div', {
-                    class: 'ts-scrollbar__thumb',
+                    ref: thumbXRef,
+                    class: ['ts-scrollbar__thumb', { 'is-always': props.always }],
+                    onMousedown: onThumbMousedown('x'),
                   }),
                 ]
               )

@@ -63,6 +63,12 @@
     gap: 6px;
   }
 
+  &__viewport {
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+  }
+
   &__indicator {
     width: 8px;
     height: 8px;
@@ -77,6 +83,52 @@
       background-color: #fff;
       width: 20px;
       border-radius: 4px;
+    }
+  }
+
+  // 垂直方向：按 Y 轴位移，指示点竖排，箭头上下分布
+  &.is-vertical {
+    .ts-carousel__track {
+      flex-direction: column;
+    }
+
+    .ts-carousel__item-wrapper {
+      width: 100%;
+      height: 100%;
+    }
+
+    .ts-carousel__indicators {
+      top: 50%;
+      right: 12px;
+      bottom: auto;
+      left: auto;
+      flex-direction: column;
+      transform: translateY(-50%);
+    }
+
+    .ts-carousel__indicator {
+      &--active {
+        width: 8px;
+        height: 20px;
+      }
+    }
+
+    .ts-carousel__arrow {
+      left: 50%;
+      transform: translateX(-50%) rotate(90deg);
+
+      &--left {
+        top: 12px;
+        right: auto;
+        left: 50%;
+      }
+
+      &--right {
+        top: auto;
+        right: auto;
+        bottom: 12px;
+        left: 50%;
+      }
     }
   }
 }

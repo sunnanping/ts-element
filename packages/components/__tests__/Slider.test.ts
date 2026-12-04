@@ -92,4 +92,46 @@ describe('Slider', () => {
     expect(wrapper.classes()).toContain('custom-slider')
     expect(wrapper.find('.ts-slider__tooltip').classes()).toContain('is-bottom')
   })
+
+  it('applies is-vertical class in vertical mode', () => {
+    const wrapper = mount(Slider, { props: { vertical: true } })
+    expect(wrapper.classes()).toContain('is-vertical')
+    expect(wrapper.find('.ts-slider__handle').attributes('aria-orientation')).toBe('vertical')
+  })
+
+  it('exposes slider role and aria attributes', () => {
+    const wrapper = mount(Slider, { props: { modelValue: 30 } })
+    const handle = wrapper.find('.ts-slider__handle')
+    expect(handle.attributes('role')).toBe('slider')
+    expect(handle.attributes('tabindex')).toBe('0')
+    expect(handle.attributes('aria-valuemin')).toBe('0')
+    expect(handle.attributes('aria-valuemax')).toBe('100')
+    expect(handle.attributes('aria-valuenow')).toBe('30')
+  })
+
+  it('increases value by step on ArrowRight when focused', async () => {
+    const wrapper = mount(Slider, { props: { modelValue: 10, step: 5 } })
+    const handle = wrapper.find('.ts-slider__handle')
+    await handle.trigger('focus')
+    await handle.trigger('keydown', { key: 'ArrowRight' })
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([15])
+  })
+
+  it('supports Home and End keys', async () => {
+    const wrapper = mount(Slider, { props: { modelValue: 50 } })
+    const handle = wrapper.find('.ts-slider__handle')
+    await handle.trigger('keydown', { key: 'Home' })
+    await handle.trigger('keydown', { key: 'End' })
+    const emitted = wrapper.emitted('update:modelValue')!
+    expect(emitted[0]).toEqual([0])
+    expect(emitted[1]).toEqual([100])
+  })
+
+  it('applies arrow keys to the focused handle in range mode', async () => {
+    const wrapper = mount(Slider, { props: { range: true, modelValue: [20, 80], step: 1 } })
+    const handles = wrapper.findAll('.ts-slider__handle')
+    await handles[1].trigger('focus')
+    await handles[1].trigger('keydown', { key: 'ArrowRight' })
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([[20, 81]])
+  })
 })

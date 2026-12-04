@@ -1,7 +1,8 @@
-import { describe, it, expect, vi } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { describe, it, expect, vi, afterEach } from 'vitest'
+import { mount, flushPromises } from '@vue/test-utils'
 import { h } from 'vue'
 import { Upload } from '../src/upload/Upload'
+import type { UploadFile, UploadRequestOptions } from '../src/upload/Upload'
 
 describe('Upload', () => {
   it('renders a button trigger', () => {
@@ -287,5 +288,249 @@ describe('Upload', () => {
       slots: { default: () => h('span', 'drag-custom') },
     })
     expect(dragCustom.find('.ts-upload-dragger').text()).toBe('drag-custom')
+  })
+})
+
+interface FakeProgressEvent {
+  lengthComputable: boolean
+  loaded: number
+  total: number
+}
+
+class FakeXHR {
+  static instances: FakeXHR[] = []
+  upload: { onprogress: ((e: FakeProgressEvent) => void) | null } = { onprogress: null }
+  method = ''
+  url = ''
+  headers: Record<string, string> = {}
+  body: FormData | null = null
+  status = 200
+  readyState = 1
+  responseText = '{"ok":true}'
+  onload: (() => void) | null = null
+  onerror: (() => void) | null = null
+  onabort: (() => void) | null = null
+  aborted = false
+
+  constructor() {
+    FakeXHR.instances.push(this)
+  }
+
+  open(method: string, url: string) {
+    this.method = method
+    this.url = url
+    this.readyState = 1
+  }
+
+  setRequestHeader(key: string, value: string) {
+    this.headers[key] = value
+  }
+
+  send(body: FormData) {
+    this.body = body
+  }
+
+  abort() {
+    this.aborted = true
+    this.readyState = 4
+    this.onabort?.()
+  }
+
+  respond(status = 200) {
+    this.status = status
+    this.onload?.()
+  }
+}
+
+const selectFile = async (wrapper: ReturnType<typeof mount>, file: File) => {
+  const input = wrapper.find('input[type="file"]') as unknown as {
+    element: HTMLInputElement
+    trigger: (event: string) => Promise<void>
+  }
+  Object.defineProperty(input.element, 'files', {
+    value: [file] as unknown as FileList,
+    configurable: true,
+  })
+  await input.trigger('change')
+}
+
+// fake timer 环境下排空微任务队列（flushPromises 依赖 setTimeout，会被冻结）
+const drainMicrotasks = async (times = 12) => {
+  for (let i = 0; i < times; i += 1) await Promise.resolve()
+}
+
+describe('Upload chunked', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    vi.useRealTimers()
+    FakeXHR.instances = []
+  })
+
+  it('splits file into ceil(size/chunkSize) chunks and sends a merge request', async () => {
+    vi.stubGlobal('XMLHttpRequest', FakeXHR)
+    const wrapper = mount(Upload, { props: { action: '/upload', chunked: true, chunkSize: 10 } })
+    await selectFile(wrapper, new File([new Uint8Array(25)], 'big.bin'))
+    await flushPromises()
+
+    // 25 字节 / 10 = 3 个分片
+    expect(FakeXHR.instances.length).toBe(1)
+    const first = FakeXHR.instances[0]
+    expect(first.body?.get('chunkIndex')).toBe('0')
+    expect(first.body?.get('chunkTotal')).toBe('3')
+    expect(first.body?.get('fileName')).toBe('big.bin')
+    expect(first.body?.get('fileSize')).toBe('25')
+    expect(first.body?.get('file')).toBeInstanceOf(Blob)
+    expect(first.headers['X-Chunk-Index']).toBe('0')
+    expect(first.headers['X-Chunk-Total']).toBe('3')
+
+    first.respond(200)
+    await flushPromises()
+    expect(FakeXHR.instances.length).toBe(2)
+    expect(FakeXHR.instances[1].body?.get('chunkIndex')).toBe('1')
+    expect(FakeXHR.instances[1].headers['X-Chunk-Index']).toBe('1')
+
+    FakeXHR.instances[1].respond(200)
+    await flushPromises()
+    const third = FakeXHR.instances[2]
+    expect(third.body?.get('chunkIndex')).toBe('2')
+
+    third.respond(200)
+    await flushPromises()
+    const merge = FakeXHR.instances[3]
+    expect(merge.body?.get('merge')).toBe('true')
+    expect(merge.body?.get('fileName')).toBe('big.bin')
+    expect(merge.body?.get('chunkTotal')).toBe('3')
+
+    merge.respond(200)
+    await flushPromises()
+    expect(wrapper.emitted('success')).toBeTruthy()
+    expect(wrapper.find('.ts-upload-list__icon').text()).toBe('✓')
+  })
+
+  it('aggregates progress across completed chunks and the current chunk', async () => {
+    vi.stubGlobal('XMLHttpRequest', FakeXHR)
+    const wrapper = mount(Upload, { props: { action: '/upload', chunked: true, chunkSize: 10 } })
+    await selectFile(wrapper, new File([new Uint8Array(20)], 'two.bin'))
+    await flushPromises()
+
+    // 第一片上传 5/10 字节：0 + 5 = 5 / 20 = 25%
+    FakeXHR.instances[0].upload.onprogress?.({ lengthComputable: true, loaded: 5, total: 10 })
+    await flushPromises()
+    // 第二片上报 5 字节：已完成 10 + 5 = 15 / 20 = 75%
+    FakeXHR.instances[0].respond(200)
+    await flushPromises()
+    FakeXHR.instances[1].upload.onprogress?.({ lengthComputable: true, loaded: 5, total: 10 })
+    await flushPromises()
+
+    const percents = (wrapper.emitted('progress') ?? []).map(
+      (args) => (args[0] as { percent: number }).percent
+    )
+    expect(percents).toEqual([25, 75])
+    expect(wrapper.find('.ts-upload-list__percent').text()).toBe('75%')
+
+    FakeXHR.instances[1].respond(200)
+    await flushPromises()
+    FakeXHR.instances[2].respond(200)
+    await flushPromises()
+    expect(wrapper.emitted('success')).toBeTruthy()
+  })
+
+  it('retries a failed chunk with exponential backoff (500ms, 1000ms)', async () => {
+    vi.useFakeTimers()
+    vi.stubGlobal('XMLHttpRequest', FakeXHR)
+    const wrapper = mount(Upload, {
+      props: { action: '/upload', chunked: true, chunkSize: 10, maxRetries: 2 },
+    })
+    await selectFile(wrapper, new File([new Uint8Array(10)], 'retry.bin'))
+    await drainMicrotasks()
+
+    // 第一次失败，等待 500ms 后重试
+    FakeXHR.instances[0].respond(500)
+    await drainMicrotasks()
+    expect(FakeXHR.instances.length).toBe(1)
+    await vi.advanceTimersByTimeAsync(499)
+    expect(FakeXHR.instances.length).toBe(1)
+    await vi.advanceTimersByTimeAsync(1)
+    expect(FakeXHR.instances.length).toBe(2)
+
+    // 第二次失败，等待 1000ms 后重试
+    FakeXHR.instances[1].respond(500)
+    await drainMicrotasks()
+    await vi.advanceTimersByTimeAsync(999)
+    expect(FakeXHR.instances.length).toBe(2)
+    await vi.advanceTimersByTimeAsync(1)
+    expect(FakeXHR.instances.length).toBe(3)
+
+    // 第三次成功，触发合并请求
+    FakeXHR.instances[2].respond(200)
+    await drainMicrotasks()
+    expect(FakeXHR.instances.length).toBe(4)
+    expect(FakeXHR.instances[3].body?.get('merge')).toBe('true')
+    FakeXHR.instances[3].respond(200)
+    await drainMicrotasks()
+    expect(wrapper.emitted('success')).toBeTruthy()
+  })
+
+  it('marks the file as fail after retries exceed maxRetries', async () => {
+    vi.useFakeTimers()
+    vi.stubGlobal('XMLHttpRequest', FakeXHR)
+    const wrapper = mount(Upload, {
+      props: { action: '/upload', chunked: true, chunkSize: 10, maxRetries: 1 },
+    })
+    await selectFile(wrapper, new File([new Uint8Array(10)], 'fail.bin'))
+    await drainMicrotasks()
+
+    FakeXHR.instances[0].respond(500)
+    await drainMicrotasks()
+    await vi.advanceTimersByTimeAsync(500)
+    expect(FakeXHR.instances.length).toBe(2)
+
+    // 重试仍失败，超过 maxRetries
+    FakeXHR.instances[1].respond(500)
+    await drainMicrotasks()
+
+    expect(wrapper.emitted('error')).toBeTruthy()
+    expect(wrapper.find('.ts-upload-list__item').classes()).toContain('is-fail')
+    expect(wrapper.find('.ts-upload-list__icon').text()).toBe('✗')
+    // 不再发起后续分片或合并请求
+    expect(FakeXHR.instances.length).toBe(2)
+  })
+
+  it('abort(file) interrupts the current chunk and stops later chunks', async () => {
+    vi.stubGlobal('XMLHttpRequest', FakeXHR)
+    const wrapper = mount(Upload, { props: { action: '/upload', chunked: true, chunkSize: 10 } })
+    await selectFile(wrapper, new File([new Uint8Array(25)], 'abort.bin'))
+    await flushPromises()
+
+    const file = (wrapper.emitted('change')?.[0]?.[0] ?? null) as UploadFile | null
+    expect(file).not.toBeNull()
+    expect(FakeXHR.instances.length).toBe(1)
+
+    ;(
+      wrapper.vm as unknown as { abort: (f: UploadFile) => void }
+    ).abort(file as UploadFile)
+    await flushPromises()
+
+    expect(FakeXHR.instances[0].aborted).toBe(true)
+    // 后续分片与 merge 请求都不应再发出
+    expect(FakeXHR.instances.length).toBe(1)
+    expect(wrapper.emitted('success')).toBeFalsy()
+  })
+
+  it('uses custom httpRequest with highest priority over chunked upload', async () => {
+    vi.stubGlobal('XMLHttpRequest', FakeXHR)
+    const httpRequest = vi.fn(() => ({ abort: vi.fn() }) as unknown as XMLHttpRequest)
+    const wrapper = mount(Upload, {
+      props: { action: '/upload', chunked: true, httpRequest },
+    })
+    await selectFile(wrapper, new File([new Uint8Array(25)], 'custom.bin'))
+    await flushPromises()
+
+    expect(httpRequest).toHaveBeenCalledTimes(1)
+    expect(FakeXHR.instances.length).toBe(0)
+    const options = (httpRequest.mock.calls as unknown as [UploadRequestOptions][])[0][0]
+    options.onSuccess({ ok: true })
+    await flushPromises()
+    expect(wrapper.emitted('success')?.[0][0]).toEqual({ ok: true })
   })
 })

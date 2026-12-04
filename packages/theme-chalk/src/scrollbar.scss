@@ -51,4 +51,32 @@
 
     &:hover { background-color: rgba(144, 147, 153, 0.7); }
   }
+
+  // 横向滚动条
+  &__bar--horizontal {
+    height: 6px;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+  }
+
+  // 纵向滚动条
+  &__bar--vertical {
+    width: 6px;
+    top: 2px;
+    right: 2px;
+    bottom: 2px;
+  }
+
+  // always 常显 / 拖动时显示
+  &__bar.is-always,
+  &.is-dragging &__bar,
+  &:hover &__bar {
+    opacity: 1;
+  }
+
+  // 常显时 thumb 也保持可见
+  &__thumb.is-always {
+    opacity: 1;
+  }
 }

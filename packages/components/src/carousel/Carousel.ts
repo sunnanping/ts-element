@@ -13,8 +13,14 @@ import {
 
 export type CarouselArrow = 'always' | 'hover' | 'never'
 export type CarouselIndicatorPosition = 'none' | 'outside' | 'arrows'
+export type CarouselDirection = 'horizontal' | 'vertical'
 
 export const carouselProps = {
+  /** 轮播方向 */
+  direction: {
+    type: String as PropType<CarouselDirection>,
+    default: 'horizontal',
+  },
   height: {
     type: String,
     default: '300px',
@@ -109,6 +115,10 @@ export const Carousel = defineComponent({
     const items = ref<CarouselItemInfo[]>([])
     const activeIndex = ref(props.initialIndex)
     const hovered = ref(false)
+    const rootRef = ref<HTMLElement | null>(null)
+    const isDragging = ref(false)
+    const dragOffset = ref(0)
+    const dragStart = { x: 0, y: 0 }
     let timer: ReturnType<typeof setInterval> | null = null
 
     const addItem = (item: CarouselItemInfo) => {
@@ -130,10 +140,19 @@ export const Carousel = defineComponent({
 
     const itemCount = computed(() => items.value.length)
 
-    const trackStyle = computed<CSSProperties>(() => ({
-      transform: `translateX(-${activeIndex.value * 100}%)`,
-      transition: 'transform 0.4s ease-in-out',
-    }))
+    const trackStyle = computed<CSSProperties>(() => {
+      const axis = props.direction === 'vertical' ? 'Y' : 'X'
+      const percent = activeIndex.value * 100
+      const offset = dragOffset.value
+      const transform =
+        offset === 0
+          ? `translate${axis}(-${percent}%)`
+          : `translate${axis}(calc(-${percent}% + ${offset}px))`
+      return {
+        transform,
+        transition: isDragging.value ? 'none' : 'transform 0.4s ease-in-out',
+      }
+    })
 
     const handleChange = (idx: number) => {
       const count = itemCount.value
@@ -174,13 +193,62 @@ export const Carousel = defineComponent({
       hovered.value = false
     }
 
+    const getAxisSize = (): number => {
+      if (!rootRef.value) return 0
+      const rect = rootRef.value.getBoundingClientRect()
+      return props.direction === 'vertical' ? rect.height : rect.width
+    }
+
+    const handlePointerDown = (e: PointerEvent) => {
+      if (itemCount.value === 0) return
+      if (e.button !== undefined && e.button !== 0) return
+      isDragging.value = true
+      dragOffset.value = 0
+      dragStart.x = e.clientX
+      dragStart.y = e.clientY
+      window.addEventListener('pointermove', handlePointerMove)
+      window.addEventListener('pointerup', handlePointerUp)
+    }
+
+    const handlePointerMove = (e: PointerEvent) => {
+      if (!isDragging.value) return
+      dragOffset.value =
+        props.direction === 'vertical' ? e.clientY - dragStart.y : e.clientX - dragStart.x
+    }
+
+    const handlePointerUp = () => {
+      if (!isDragging.value) return
+      const offset = dragOffset.value
+      const size = getAxisSize()
+      isDragging.value = false
+      dragOffset.value = 0
+      window.removeEventListener('pointermove', handlePointerMove)
+      window.removeEventListener('pointerup', handlePointerUp)
+      // 位移超过容器尺寸 15% 才切换
+      if (size > 0 && Math.abs(offset) > size * 0.15) {
+        if (offset < 0) {
+          next()
+        } else {
+          prev()
+        }
+      }
+    }
+
+    const cleanupPointer = () => {
+      window.removeEventListener('pointermove', handlePointerMove)
+      window.removeEventListener('pointerup', handlePointerUp)
+    }
+
     watch(() => props.autoplay, (v) => (v ? startAutoplay() : stopAutoplay()))
     watch(() => props.interval, () => startAutoplay())
 
     onMounted(() => {
       startAutoplay()
     })
-    onBeforeUnmount(() => stopAutoplay())
+    onBeforeUnmount(() => {
+      stopAutoplay()
+      cleanupPointer()
+    })
 
     // 根据 arrow 策略计算显示
     const showArrow = computed(() => {
@@ -195,13 +263,14 @@ export const Carousel = defineComponent({
     // 简化实现：直接渲染 slot 子元素并通过 CSS 绝对定位 + translateX 控制
     return () => {
       const children = slots.default ? slots.default() : []
+      const isVertical = props.direction === 'vertical'
       // 用 fragments 包裹 item，设置宽度 100% 形成横向 track
       const trackChildren = children.map((vnode) =>
         h(
           'div',
           {
             class: 'ts-carousel__item-wrapper',
-            style: { flex: '0 0 100%', width: '100%' },
+            style: { flex: '0 0 100%', width: '100%', height: '100%' },
           },
           [vnode]
         )
@@ -254,7 +323,12 @@ export const Carousel = defineComponent({
       return h(
         'div',
         {
-          class: 'ts-carousel',
+          ref: rootRef,
+          class: [
+            'ts-carousel',
+            `ts-carousel--${props.direction}`,
+            { 'is-vertical': isVertical },
+          ],
           style: { height: props.height },
           onMouseenter: handleMouseEnter,
           onMouseleave: handleMouseLeave,
@@ -262,7 +336,10 @@ export const Carousel = defineComponent({
         [
           h(
             'div',
-            { class: 'ts-carousel__viewport' },
+            {
+              class: 'ts-carousel__viewport',
+              onPointerdown: handlePointerDown,
+            },
             [
               h(
                 'div',
@@ -271,7 +348,9 @@ export const Carousel = defineComponent({
                   style: {
                     ...trackStyle.value,
                     display: 'flex',
-                    width: `${items.value.length * 100}%`,
+                    flexDirection: isVertical ? 'column' : 'row',
+                    width: isVertical ? '100%' : `${items.value.length * 100}%`,
+                    height: isVertical ? `${items.value.length * 100}%` : '100%',
                   },
                 },
                 trackChildren

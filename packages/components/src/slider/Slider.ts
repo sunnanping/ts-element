@@ -70,6 +70,11 @@ export const sliderProps = {
     type: [String, Array, Object] as PropType<string | string[] | Record<string, boolean>>,
     default: '',
   },
+  /** 是否垂直方向 */
+  vertical: {
+    type: Boolean,
+    default: false,
+  },
 }
 
 export type SliderProps = ExtractPropTypes<typeof sliderProps>
@@ -135,6 +140,22 @@ export const Slider = defineComponent({
     })
 
     const activeBarStyle = computed<CSSProperties>(() => {
+      if (props.vertical) {
+        if (props.range) {
+          return {
+            left: '0%',
+            width: '100%',
+            bottom: `${leftPercent.value}%`,
+            height: `${rightPercent.value - leftPercent.value}%`,
+          }
+        }
+        return {
+          left: '0%',
+          width: '100%',
+          bottom: '0%',
+          height: `${rightPercent.value}%`,
+        }
+      }
       if (props.range) {
         return {
           left: `${leftPercent.value}%`,
@@ -159,6 +180,7 @@ export const Slider = defineComponent({
       draggingIndex.value = index
 
       const startX = e.clientX
+      const startY = e.clientY
       const startValue = props.range
         ? (innerValue.value as [number, number])[index]
         : (innerValue.value as number)
@@ -167,7 +189,10 @@ export const Slider = defineComponent({
       const handleMove = (ev: MouseEvent) => {
         if (!sliderRef.value) return
         const rect = sliderRef.value.getBoundingClientRect()
-        const deltaRatio = (ev.clientX - startX) / rect.width
+        // 垂直时从上到下为 max -> min，向上拖动增大
+        const deltaRatio = props.vertical
+          ? (startY - ev.clientY) / rect.height
+          : (ev.clientX - startX) / rect.width
         const newRaw = startPosPercent + deltaRatio * 100
         const newVal = clamp(
           roundStep((newRaw / 100) * (props.max - props.min) + props.min, props.min, props.step),
@@ -196,6 +221,51 @@ export const Slider = defineComponent({
 
       window.addEventListener('mousemove', handleMove)
       window.addEventListener('mouseup', handleUp)
+    }
+
+    const KEY_STEP_UP = ['ArrowUp', 'ArrowRight']
+    const KEY_STEP_DOWN = ['ArrowDown', 'ArrowLeft']
+    const HANDLED_KEYS = [...KEY_STEP_UP, ...KEY_STEP_DOWN, 'Home', 'End']
+
+    const applyKeyboard = (index: 0 | 1, key: string) => {
+      if (props.disabled || !HANDLED_KEYS.includes(key)) return
+      const current = props.range
+        ? (innerValue.value as [number, number])[index]
+        : (innerValue.value as number)
+      const step = props.step > 0 ? props.step : 0
+      let newVal = current
+
+      if (KEY_STEP_UP.includes(key)) {
+        newVal = roundStep(current, props.min, step || 1) + step
+      } else if (KEY_STEP_DOWN.includes(key)) {
+        newVal = roundStep(current, props.min, step || 1) - step
+      } else if (key === 'Home') {
+        newVal = props.min
+      } else if (key === 'End') {
+        newVal = props.max
+      }
+
+      newVal = clamp(newVal, props.min, props.max)
+      if (newVal === current) return
+
+      if (props.range) {
+        const arr = [...(innerValue.value as [number, number])] as [number, number]
+        arr[index] = newVal
+        if (index === 0 && arr[0] > arr[1]) arr[0] = arr[1]
+        if (index === 1 && arr[1] < arr[0]) arr[1] = arr[0]
+        emitValue(arr)
+        emit('change', arr)
+      } else {
+        emitValue(newVal)
+        emit('change', newVal)
+      }
+    }
+
+    const handleKeyDown = (index: 0 | 1) => (e: KeyboardEvent) => {
+      if (!HANDLED_KEYS.includes(e.key)) return
+      e.preventDefault()
+      draggingIndex.value = index
+      applyKeyboard(index, e.key)
     }
 
     // stops
@@ -253,14 +323,18 @@ export const Slider = defineComponent({
         'div',
         {
           class: 'ts-slider__handle',
-          style: {
-            left: `${percent}%`,
-          },
+          style: props.vertical ? { bottom: `${percent}%` } : { left: `${percent}%` },
           onMousedown: handleMouseDown(index),
+          onKeydown: handleKeyDown(index),
+          onFocus: () => {
+            draggingIndex.value = index
+          },
           role: 'slider',
           'aria-valuemin': props.min,
           'aria-valuemax': props.max,
           'aria-valuenow': tooltipText,
+          'aria-orientation': props.vertical ? 'vertical' : 'horizontal',
+          'aria-disabled': props.disabled ? 'true' : 'false',
           tabindex: props.disabled ? -1 : 0,
         },
         [
@@ -283,6 +357,7 @@ export const Slider = defineComponent({
           'ts-slider--disabled': props.disabled,
           'ts-slider--range': props.range,
           'ts-slider--stops': props.showStops,
+          'is-vertical': props.vertical,
         },
         props.class,
       ]
@@ -303,7 +378,9 @@ export const Slider = defineComponent({
               h('div', {
                 key: s.value,
                 class: 'ts-slider__stop',
-                style: { left: `${s.percent}%` },
+                style: props.vertical
+                  ? { bottom: `${s.percent}%` }
+                  : { left: `${s.percent}%` },
               })
             )
           )
@@ -324,7 +401,9 @@ export const Slider = defineComponent({
                 {
                   key,
                   class: 'ts-slider__mark',
-                  style: { left: `${percent}%`, ...style },
+                  style: props.vertical
+                    ? { bottom: `${percent}%`, ...style }
+                    : { left: `${percent}%`, ...style },
                 },
                 label ?? key
               )
