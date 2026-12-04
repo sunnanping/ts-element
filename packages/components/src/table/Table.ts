@@ -747,7 +747,7 @@ export const Table = defineComponent({
                           cells
                         ),
                         // Expand row（仅存在 expand 列且提供了 expand 插槽时渲染）
-                        isExpanded && hasExpandColumn && slots.expand
+                        isExpanded && hasExpandColumn
                           ? h(
                               'tr',
                               { key: `${key}-expand` },
@@ -755,7 +755,7 @@ export const Table = defineComponent({
                                 h('td', {
                                   class: 'ts-table__expand-wrapper',
                                   colspan: cols.length,
-                                }, slots.expand({ row, index }).filter(Boolean)),
+                                }, (slots.expand ? slots.expand({ row, index }) : []).filter(Boolean)),
                               ]
                             )
                           : null,

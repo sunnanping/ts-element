@@ -27,7 +27,11 @@ describe('Table gaps', () => {
         ],
       },
     })
-    expect(wrapper.findAll('th')).toHaveLength(2)
+    // v1.2 起 children 表示多级表头（对齐 Element Plus）：
+    // 第一行 Group(colspan=1) + NoProp(rowspan=2)，第二行 Name，共 3 个 th
+    expect(wrapper.findAll('th')).toHaveLength(3)
+    expect(wrapper.findAll('th')[0].text()).toContain('Group')
+    expect(wrapper.findAll('th')[2].text()).toContain('Name')
     expect(wrapper.find('.ts-table__body').text()).toContain('a')
   })
 
