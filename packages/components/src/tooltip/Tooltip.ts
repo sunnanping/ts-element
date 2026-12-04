@@ -125,6 +125,12 @@ export const Tooltip = defineComponent({
                   : align === 'end' ? `calc(100% - 8px)`
                   : '50%'
                 arrow.style.transform = align === undefined ? 'translateX(-50%)' : ''
+                if (props.arrowOffset) {
+                  arrow.style.transform = `${arrow.style.transform} translateX(${props.arrowOffset}px)`.trim()
+                }
+              } else if (props.arrowOffset) {
+                // 左右方向的箭头通过水平外边距偏移，避免覆盖 CSS 的旋转
+                arrow.style.marginLeft = `${props.arrowOffset}px`
               }
             }
 
@@ -174,6 +180,21 @@ export const Tooltip = defineComponent({
       return h
     })
 
+    // 是否阻止浮层上的鼠标事件冒泡
+    const stopPopperEvent = (e: Event) => {
+      if (props.stopPopperMouseEvent) e.stopPropagation()
+    }
+
+    const handlePopperMouseEnter = (e: MouseEvent) => {
+      stopPopperEvent(e)
+      if (props.enterable && hideTimer) clearTimeout(hideTimer)
+    }
+
+    const handlePopperMouseLeave = (e: MouseEvent) => {
+      stopPopperEvent(e)
+      if (props.enterable) scheduleHide()
+    }
+
     onBeforeUnmount(() => {
       if (showTimer) clearTimeout(showTimer)
       if (hideTimer) clearTimeout(hideTimer)
@@ -204,8 +225,11 @@ export const Tooltip = defineComponent({
               ],
               role: 'tooltip',
               tabindex: props.tabindex,
-              onMouseenter: () => { if (props.enterable && hideTimer) clearTimeout(hideTimer) },
-              onMouseleave: () => { if (props.enterable) scheduleHide() },
+              onMouseenter: handlePopperMouseEnter,
+              onMouseleave: handlePopperMouseLeave,
+              onMousedown: stopPopperEvent,
+              onMouseup: stopPopperEvent,
+              onClick: stopPopperEvent,
             },
             [
               props.showArrow ? h('div', { class: 'ts-tooltip__arrow' }) : null,

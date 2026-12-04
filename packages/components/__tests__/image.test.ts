@@ -60,7 +60,7 @@ describe('Image', () => {
   })
 
   it('opens preview on click and emits show', async () => {
-    const wrapper = mount(Image, { props: { src: 'a.png' } })
+    const wrapper = mount(Image, { props: { src: 'a.png', teleported: false } })
     await wrapper.find('.ts-image__inner').trigger('click')
     expect(wrapper.emitted('show')).toBeTruthy()
     await nextTick()
@@ -68,7 +68,7 @@ describe('Image', () => {
   })
 
   it('closes preview via close button', async () => {
-    const wrapper = mount(Image, { props: { src: 'a.png' } })
+    const wrapper = mount(Image, { props: { src: 'a.png', teleported: false } })
     await wrapper.find('.ts-image__inner').trigger('click')
     await nextTick()
     await wrapper.find('.ts-image-preview__close').trigger('click')
@@ -79,7 +79,7 @@ describe('Image', () => {
 
   it('renders arrows and indicator for multiple preview images', async () => {
     const wrapper = mount(Image, {
-      props: { src: 'a.png', previewSrcList: ['a.png', 'b.png', 'c.png'] },
+      props: { src: 'a.png', previewSrcList: ['a.png', 'b.png', 'c.png'], teleported: false },
     })
     await wrapper.find('.ts-image__inner').trigger('click')
     await nextTick()
@@ -90,7 +90,7 @@ describe('Image', () => {
 
   it('navigates preview with next and prev arrows', async () => {
     const wrapper = mount(Image, {
-      props: { src: 'a.png', previewSrcList: ['a.png', 'b.png', 'c.png'] },
+      props: { src: 'a.png', previewSrcList: ['a.png', 'b.png', 'c.png'], teleported: false },
     })
     await wrapper.find('.ts-image__inner').trigger('click')
     await nextTick()
@@ -103,7 +103,7 @@ describe('Image', () => {
   })
 
   it('closes preview on mask click when hideOnClickModal', async () => {
-    const wrapper = mount(Image, { props: { src: 'a.png', hideOnClickModal: true } })
+    const wrapper = mount(Image, { props: { src: 'a.png', hideOnClickModal: true, teleported: false } })
     await wrapper.find('.ts-image__inner').trigger('click')
     await nextTick()
     await wrapper.find('.ts-image-preview__mask').trigger('click')
@@ -149,7 +149,7 @@ describe('Image', () => {
 
   it('switches preview image with next arrow for multiple previewSrcList', async () => {
     const wrapper = mount(Image, {
-      props: { src: 'a.png', previewSrcList: ['a.png', 'b.png'] },
+      props: { src: 'a.png', previewSrcList: ['a.png', 'b.png'], teleported: false },
     })
     await wrapper.find('.ts-image__inner').trigger('click')
     await nextTick()
@@ -161,7 +161,7 @@ describe('Image', () => {
 
   it('zooms and rotates inside preview', async () => {
     const wrapper = mount(Image, {
-      props: { src: 'a.png', previewSrcList: ['a.png', 'b.png'] },
+      props: { src: 'a.png', previewSrcList: ['a.png', 'b.png'], teleported: false },
     })
     await wrapper.find('.ts-image__inner').trigger('click')
     await nextTick()
@@ -173,12 +173,21 @@ describe('Image', () => {
   })
 
   it('closes preview on Escape key', async () => {
-    const wrapper = mount(Image, { props: { src: 'a.png' } })
+    const wrapper = mount(Image, { props: { src: 'a.png', teleported: false } })
     await wrapper.find('.ts-image__inner').trigger('click')
     await nextTick()
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
     await nextTick()
     expect(wrapper.emitted('close')).toBeTruthy()
     expect(wrapper.find('.ts-image-preview').exists()).toBe(false)
+  })
+
+  it('teleports preview to body by default', async () => {
+    const wrapper = mount(Image, { props: { src: 'a.png' }, attachTo: document.body })
+    await wrapper.find('.ts-image__inner').trigger('click')
+    await nextTick()
+    expect(wrapper.find('.ts-image-preview').exists()).toBe(false)
+    expect(document.body.querySelector('.ts-image-preview')).not.toBeNull()
+    wrapper.unmount()
   })
 })

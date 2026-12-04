@@ -70,11 +70,38 @@ export const InfiniteScroll = defineComponent({
       observer.value = null
     }
 
+    // 滚动兜底监听：不支持 IntersectionObserver 时按滚动距离触发
+    const handleScroll = () => {
+      if (!props.enabled || props.complete) return
+      // 观察器可用时由其负责触发，避免重复调用 loadMore
+      if (observer.value) return
+      const el = wrapperRef.value
+      if (!el) return
+      if (el.scrollTop + el.clientHeight >= el.scrollHeight - props.distance) {
+        props.loadMore!()
+      }
+    }
+
     onMounted(() => {
       if (props.enabled) setupObserver()
+      wrapperRef.value?.addEventListener('scroll', handleScroll, props.useCapture)
     })
 
-    onBeforeUnmount(teardownObserver)
+    onBeforeUnmount(() => {
+      wrapperRef.value?.removeEventListener('scroll', handleScroll, props.useCapture)
+      teardownObserver()
+    })
+
+    // useCapture 变化时按相同选项重新绑定监听
+    watch(
+      () => props.useCapture,
+      (capture, prevCapture) => {
+        const el = wrapperRef.value
+        if (!el) return
+        el.removeEventListener('scroll', handleScroll, prevCapture)
+        el.addEventListener('scroll', handleScroll, capture)
+      }
+    )
 
     watch(
       () => [props.enabled, props.distance, props.complete] as const,

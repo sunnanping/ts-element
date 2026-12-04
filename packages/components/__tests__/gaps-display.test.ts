@@ -57,7 +57,7 @@ describe('Image gaps', () => {
   })
 
   it('opens preview from src and navigates with wrap-around', async () => {
-    const wrapper = mount(Image, { props: { src: '/only.png' } })
+    const wrapper = mount(Image, { props: { src: '/only.png', teleported: false } })
     await wrapper.find('img').trigger('load')
     await wrapper.find('img').trigger('click')
     expect(wrapper.emitted('show')).toBeTruthy()
@@ -82,7 +82,7 @@ describe('Image gaps', () => {
   })
 
   it('respects hideOnClickModal and close button', async () => {
-    const wrapper = mount(Image, { props: { src: '/a.png', hideOnClickModal: false } })
+    const wrapper = mount(Image, { props: { src: '/a.png', hideOnClickModal: false, teleported: false } })
     await wrapper.find('img').trigger('load')
     await wrapper.find('img').trigger('click')
     await wrapper.find('.ts-image-preview__mask').trigger('click')

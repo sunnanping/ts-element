@@ -101,4 +101,20 @@ describe('Input', () => {
     expect(wrapper.classes()).toContain('ts-input--small')
     expect(wrapper.classes()).toContain('ts-input--readonly')
   })
+
+  it('autosize 为 textarea 设置自适应高度', async () => {
+    const wrapper = mount(Input, {
+      props: { type: 'textarea', autosize: { minRows: 2, maxRows: 4 }, modelValue: 'a' },
+    })
+    await wrapper.vm.$nextTick()
+    await wrapper.vm.$nextTick()
+    const textarea = wrapper.find('textarea').element as HTMLTextAreaElement
+    expect(textarea.style.height).toMatch(/px$/)
+  })
+
+  it('非 textarea 忽略 autosize', () => {
+    const wrapper = mount(Input, { props: { autosize: true } })
+    expect(wrapper.find('input').exists()).toBe(true)
+    expect((wrapper.find('input').element as HTMLInputElement).style.height).toBe('')
+  })
 })

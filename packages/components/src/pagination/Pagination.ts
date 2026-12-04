@@ -311,6 +311,10 @@ export const Pagination = defineComponent({
             props.size !== 'default' && `ts-pagination--${props.size}`,
             props.background && 'ts-pagination--background',
           ],
+          style:
+            props.zIndex !== undefined && String(props.zIndex) !== ''
+              ? { zIndex: props.zIndex }
+              : undefined,
         },
         children
       )

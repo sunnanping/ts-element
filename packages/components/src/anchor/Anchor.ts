@@ -8,6 +8,7 @@ export interface AnchorContext {
   registerLink: (href: string) => void
   unregisterLink: (href: string) => void
   scrollTo: (href: string) => void
+  boundsShape: CSSProperties | string | Record<string, boolean>
 }
 
 export const anchorContextKey: InjectionKey<AnchorContext> = Symbol('anchor')
@@ -207,6 +208,9 @@ export const Anchor = defineComponent({
       registerLink,
       unregisterLink,
       scrollTo,
+      get boundsShape() {
+        return props.boundsShape
+      },
     }
 
     provide(anchorContextKey, context)
@@ -309,6 +313,16 @@ export const AnchorLink = defineComponent({
 
     const isActive = computed(() => anchor?.activeLink === props.href)
 
+    // boundsShape：字符串 / 数组按 class 处理，对象按 style 处理，仅作用于激活项
+    const boundsAttrs = computed<{ class?: string | string[]; style?: CSSProperties }>(() => {
+      if (!isActive.value || !anchor) return {}
+      const shape = anchor.boundsShape
+      if (!shape) return {}
+      if (typeof shape === 'string') return { class: shape }
+      if (Array.isArray(shape)) return { class: shape as string[] }
+      return { style: shape as unknown as CSSProperties }
+    })
+
     const handleClick = (e: MouseEvent) => {
       e.preventDefault()
       anchor?.scrollTo(props.href)
@@ -331,8 +345,9 @@ export const AnchorLink = defineComponent({
             'ts-anchor-link',
             { 'ts-anchor-link--active': isActive.value },
             props.class,
+            boundsAttrs.value.class,
           ],
-          style: props.style,
+          style: boundsAttrs.value.style ? [props.style, boundsAttrs.value.style] : props.style,
           onclick: handleClick,
         },
         [

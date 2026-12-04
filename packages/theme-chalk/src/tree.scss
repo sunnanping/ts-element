@@ -61,6 +61,27 @@
   }
 }
 
+// ========== TreeSelect 折叠标签浮层 ==========
+.ts-tree-select {
+  &__trigger { position: relative; }
+
+  &__tags-tooltip {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 4px;
+    padding: 6px 10px;
+    white-space: nowrap;
+    font-size: $font-size-small;
+    color: var(--ts-text-color-regular);
+    background-color: var(--ts-bg-color);
+    border: 1px solid var(--ts-border-color-lighter);
+    border-radius: $border-radius-base;
+    box-shadow: var(--ts-box-shadow-light);
+    z-index: 1001;
+  }
+}
+
 // ========== TreeV2 虚拟滚动 ==========
 .ts-tree-v2 {
   &__scroller {

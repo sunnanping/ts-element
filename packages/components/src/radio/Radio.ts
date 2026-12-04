@@ -1,7 +1,15 @@
 import type { App, PropType, ExtractPropTypes } from 'vue'
-import { defineComponent, h, ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
+import { defineComponent, h, ref, computed, watch, onMounted, onBeforeUnmount, inject, provide } from 'vue'
 
 export type RadioSize = 'large' | 'default' | 'small'
+
+interface RadioGroupContext {
+  disabled: boolean
+  fill: string
+  textColor: string
+}
+
+const RadioGroupKey = Symbol('TsRadioGroup')
 
 export const radioProps = {
   modelValue: {
@@ -49,10 +57,12 @@ export const Radio = defineComponent({
   props: radioProps,
   emits: radioEmits,
   setup(props, { emit, slots }) {
+    const group = inject<RadioGroupContext | null>(RadioGroupKey, null)
+    const isDisabled = computed(() => props.disabled || !!group?.disabled)
     const isChecked = computed(() => props.modelValue === props.label || props.modelValue === props.value)
 
     const handleChange = () => {
-      if (props.disabled) return
+      if (isDisabled.value) return
       const val = props.label || props.value
       emit('update:modelValue', val)
       emit('change', val)
@@ -66,7 +76,7 @@ export const Radio = defineComponent({
             'ts-radio',
             {
               'ts-radio--checked': isChecked.value,
-              'ts-radio--disabled': props.disabled,
+              'ts-radio--disabled': isDisabled.value,
               'ts-radio--border': props.border,
               [`ts-radio--${props.size}`]: props.size !== 'default',
             },
@@ -74,18 +84,28 @@ export const Radio = defineComponent({
         },
         [
           h('span', { class: 'ts-radio__input' }, [
-            h('span', { class: 'ts-radio__inner' }),
+            h('span', {
+              class: 'ts-radio__inner',
+              style: isChecked.value && group?.fill ? { backgroundColor: group.fill, borderColor: group.fill } : undefined,
+            }),
             h('input', {
               class: 'ts-radio__original',
               type: 'radio',
               checked: isChecked.value,
-              disabled: props.disabled,
+              disabled: isDisabled.value,
               value: props.label || props.value,
               name: props.name,
               onChange: handleChange,
             }),
           ]),
-          h('span', { class: 'ts-radio__label' }, slots.default?.()),
+          h(
+            'span',
+            {
+              class: 'ts-radio__label',
+              style: isChecked.value && group?.textColor ? { color: group.textColor } : undefined,
+            },
+            slots.default?.()
+          ),
         ]
       )
   },
@@ -120,6 +140,12 @@ export const RadioGroup = defineComponent({
   },
   emits: ['update:modelValue', 'change'],
   setup(props, { slots }) {
+    provide<RadioGroupContext>(RadioGroupKey, {
+      get disabled() { return props.disabled },
+      get fill() { return props.fill },
+      get textColor() { return props.textColor },
+    })
+
     return () =>
       h('div', {
         class: [

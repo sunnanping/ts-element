@@ -77,6 +77,20 @@ export interface FormItemContext {
 
 const FormKey = Symbol('TsForm')
 
+/** 读取父级 Form 的 disabled 状态（供表单控件复用） */
+export const useFormDisabled = (): boolean => {
+  const form = inject(FormKey, null as unknown as FormContext | null)
+  return !!form?.props?.disabled
+}
+
+/** 触发所属 Form 的校验（供表单控件在值变更时按 validateEvent 调用） */
+export const useFormValidate = (): (() => void) => {
+  const form = inject(FormKey, null as unknown as FormContext | null)
+  return () => {
+    void form?.validate()
+  }
+}
+
 /**
  * TSElement Form 组件
  */
@@ -144,6 +158,7 @@ export const Form = defineComponent({
             'ts-form',
             {
               'ts-form--inline': props.inline,
+              'ts-form--disabled': props.disabled,
               [`ts-form--${props.labelPosition}`]: props.labelPosition !== 'right',
               [`ts-form--${props.size}`]: props.size !== 'default',
             },
@@ -211,6 +226,7 @@ export const FormItem = defineComponent({
   },
   setup(props, { slots }) {
     const formCtx = inject<FormContext | undefined>(FormKey, undefined)
+    const itemDisabled = computed(() => !!formCtx?.props?.disabled)
     const validateStatus = ref<FormValidateStatus>('')
     const validateMessage = ref('')
 
@@ -349,6 +365,7 @@ export const FormItem = defineComponent({
               'ts-form-item--error': validateStatus.value === 'error',
               'ts-form-item--success': validateStatus.value === 'success',
               'ts-form-item--validating': validateStatus.value === 'validating',
+              'ts-form-item--disabled': itemDisabled.value,
               [`ts-form-item--${props.size}`]: props.size,
             },
             props.class,
@@ -357,7 +374,14 @@ export const FormItem = defineComponent({
         },
         [
           labelNode,
-          h('div', { class: 'ts-form-item__content' }, contentChildren),
+          h(
+            'div',
+            {
+              class: 'ts-form-item__content',
+              style: itemDisabled.value ? { pointerEvents: 'none', opacity: '0.6' } : undefined,
+            },
+            contentChildren
+          ),
         ]
       )
     }

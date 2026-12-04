@@ -134,6 +134,29 @@
     border-radius: $border-radius-round;
   }
 
+  // 文字按钮
+  &--text {
+    padding: 0 8px;
+    border-color: transparent;
+    background-color: transparent;
+    color: var(--ts-color-primary);
+
+    &:hover {
+      border-color: transparent;
+      background-color: var(--ts-fill-color-light);
+    }
+
+    &:active {
+      background-color: var(--ts-fill-color);
+    }
+
+    &.ts-btn--disabled,
+    &:disabled {
+      border-color: transparent !important;
+      background-color: transparent !important;
+    }
+  }
+
   &--circle {
     width: $component-size-base;
     height: $component-size-base;

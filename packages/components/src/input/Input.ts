@@ -1,5 +1,6 @@
 import type { App, PropType, ExtractPropTypes, CSSProperties } from 'vue'
-import { defineComponent, computed, h, ref, watch } from 'vue'
+import { defineComponent, computed, h, ref, watch, nextTick } from 'vue'
+import { useFormValidate } from '../form/Form'
 
 export type InputSize = 'large' | 'default' | 'small'
 export type InputType = 'text' | 'password' | 'textarea' | 'number' | 'email' | 'url' | 'tel' | 'search' | 'date'
@@ -144,6 +145,35 @@ export const Input = defineComponent({
     const isFocused = ref(false)
     const innerValue = ref<string>(String(props.modelValue ?? ''))
     const passwordVisible = ref(false)
+    const textareaRef = ref<HTMLTextAreaElement | null>(null)
+    const triggerFormValidate = useFormValidate()
+
+    /** textarea 自适应高度：根据内容高度在 minRows/maxRows 之间伸缩 */
+    const adjustTextareaHeight = () => {
+      const el = textareaRef.value
+      if (!el || props.type !== 'textarea' || !props.autosize) return
+
+      const { minRows, maxRows } = typeof props.autosize === 'object' ? props.autosize : {}
+      const style = window.getComputedStyle(el)
+      const lineHeight = parseFloat(style.lineHeight) || 22
+      const box = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0)
+        + (parseFloat(style.borderTopWidth) || 0) + (parseFloat(style.borderBottomWidth) || 0)
+
+      el.style.height = 'auto'
+      let height = el.scrollHeight
+      if (minRows) height = Math.max(height, minRows * lineHeight + box)
+      if (maxRows) {
+        height = Math.min(height, maxRows * lineHeight + box)
+        el.style.overflowY = el.scrollHeight > height ? 'auto' : 'hidden'
+      }
+      el.style.height = `${height}px`
+    }
+
+    watch(
+      () => [props.modelValue, props.autosize] as const,
+      () => nextTick(adjustTextareaHeight),
+      { immediate: true }
+    )
 
     watch(
       () => props.modelValue,
@@ -178,6 +208,7 @@ export const Input = defineComponent({
       isFocused.value = false
       emit('blur', e)
       emit('change', innerValue.value)
+      if (props.validateEvent) triggerFormValidate()
     }
 
     const onInput = (e: Event) => {
@@ -185,6 +216,7 @@ export const Input = defineComponent({
       innerValue.value = target.value
       emit('input', innerValue.value, e)
       emit('update:modelValue', innerValue.value)
+      if (props.type === 'textarea' && props.autosize) nextTick(adjustTextareaHeight)
     }
 
     const onClear = () => {
@@ -215,6 +247,7 @@ export const Input = defineComponent({
         return h('div', { class: classes.value }, [
           h('textarea', {
             ...attrs,
+            ref: textareaRef,
             value: innerValue.value,
             class: 'ts-input__inner',
             style: {

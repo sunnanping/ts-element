@@ -174,6 +174,7 @@ export const TreeSelect = defineComponent({
     const visible = ref(false)
     const inputValue = ref('')
     const expandedKeys = ref<Set<string | number>>(new Set())
+    const showTagsTooltip = ref(false)
 
     // 初始展开第一层
     watch(
@@ -229,6 +230,38 @@ export const TreeSelect = defineComponent({
       return selectedLabels.value[0].label
     })
 
+    // 收集节点及后代的值（checkStrictly=false 时用于级联勾选）
+    const collectSubtreeValues = (
+      node: TreeSelectNodeData,
+      includeDisabled = false
+    ): (string | number)[] => {
+      if (!includeDisabled && node.disabled) return []
+      const result: (string | number)[] = [getValue(node, props.props)]
+      getChildren(node, props.props).forEach((child) => {
+        result.push(...collectSubtreeValues(child, includeDisabled))
+      })
+      return result
+    }
+
+    const isNodeChecked = (node: TreeSelectNodeData): boolean => {
+      const val = getValue(node, props.props)
+      if (props.checkStrictly) return modelValues.value.includes(val)
+      if (modelValues.value.includes(val)) return true
+      const children = getChildren(node, props.props).filter((child) => !child.disabled)
+      if (children.length === 0) return false
+      return children.every((child) => isNodeChecked(child))
+    }
+
+    const isNodeIndeterminate = (node: TreeSelectNodeData): boolean => {
+      if (props.checkStrictly) return false
+      const children = getChildren(node, props.props)
+      if (children.length === 0) return false
+      if (isNodeChecked(node)) return false
+      return children.some(
+        (child) => !child.disabled && (isNodeChecked(child) || isNodeIndeterminate(child))
+      )
+    }
+
     const toggleNode = (node: TreeSelectNodeData) => {
       const val = getValue(node, props.props)
       if (expandedKeys.value.has(val)) {
@@ -245,6 +278,19 @@ export const TreeSelect = defineComponent({
     const handleSelectNode = (node: TreeSelectNodeData) => {
       const val = getValue(node, props.props)
       if (isMultiple.value) {
+        if (props.showCheckbox && !props.checkStrictly) {
+          // 父子联动：勾选/取消勾选当前节点及其后代
+          const set = new Set(modelValues.value)
+          if (isNodeChecked(node)) {
+            collectSubtreeValues(node, true).forEach((v) => set.delete(v))
+          } else {
+            collectSubtreeValues(node, false).forEach((v) => set.add(v))
+          }
+          const arr = Array.from(set)
+          emit('update:modelValue', arr)
+          emit('change', arr)
+          return
+        }
         const arr = [...modelValues.value]
         const idx = arr.indexOf(val)
         if (idx > -1) {
@@ -327,7 +373,8 @@ export const TreeSelect = defineComponent({
       const hasChildren = children.length > 0
       const expanded = isExpanded(node)
       const isSelected = modelValues.value.includes(val)
-      const isChecked = props.showCheckbox && isSelected
+      const isChecked = props.showCheckbox ? isNodeChecked(node) : isSelected
+      const isIndeterminate = props.showCheckbox ? isNodeIndeterminate(node) : false
       const nodeDisabled = node.disabled
 
       const rowChildren: any[] = []
@@ -352,8 +399,15 @@ export const TreeSelect = defineComponent({
         rowChildren.push(
           h('input', {
             type: 'checkbox',
-            class: 'ts-tree-select__checkbox',
+            class: [
+              'ts-tree-select__checkbox',
+              {
+                'is-checked': isChecked,
+                'is-indeterminate': isIndeterminate,
+              },
+            ],
             checked: isChecked,
+            'aria-checked': isIndeterminate ? 'mixed' : isChecked,
             disabled: nodeDisabled,
             onChange: () => handleSelectNode(node),
           })
@@ -427,14 +481,41 @@ export const TreeSelect = defineComponent({
           })
         )
       } else {
+        const collapsed =
+          isMultiple.value && props.collapseTags && selectedLabels.value.length > 1
         triggerChildren.push(
           h('span', {
             class: [
               'ts-tree-select__placeholder',
               { 'is-empty': selectedLabels.value.length === 0 },
             ],
-          }, displayText.value || props.placeholder)
+          }, collapsed
+            ? [
+                selectedLabels.value[0].label,
+                h('span', {
+                  class: 'ts-tree-select__collapse-tag',
+                  onMouseenter: () => {
+                    if (props.collapseTagsTooltip) showTagsTooltip.value = true
+                  },
+                  onMouseleave: () => {
+                    showTagsTooltip.value = false
+                  },
+                }, ` +${selectedLabels.value.length - 1}`),
+              ]
+            : displayText.value || props.placeholder)
         )
+
+        if (collapsed && props.collapseTagsTooltip && showTagsTooltip.value) {
+          triggerChildren.push(
+            h(
+              'div',
+              { class: 'ts-tree-select__tags-tooltip' },
+              selectedLabels.value.map((s) =>
+                h('div', { class: 'ts-tree-select__tags-tooltip-item', key: s.value }, s.label)
+              )
+            )
+          )
+        }
       }
 
       if (props.clearable && selectedLabels.value.length > 0 && !props.disabled) {

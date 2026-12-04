@@ -104,12 +104,15 @@ export const TimeSelect = defineComponent({
     const visible = ref(false)
     const wrapperRef = ref<HTMLElement | null>(null)
     const popperRef = ref<HTMLElement | null>(null)
+    const inputRef = ref<HTMLInputElement | null>(null)
     const currentValue = ref<string | null>(props.modelValue)
+    const inputValue = ref<string>(props.modelValue ?? '')
 
     watch(
       () => props.modelValue,
       (val) => {
         currentValue.value = val ?? null
+        inputValue.value = val ?? ''
       },
       { immediate: true }
     )
@@ -117,6 +120,42 @@ export const TimeSelect = defineComponent({
     const options = computed(() => generateTimeOptions(props.start, props.step, props.end))
 
     const displayText = computed(() => currentValue.value ?? '')
+
+    const parseInputTime = (text: string): string | null => {
+      const match = text.trim().match(/^(\d{1,2}):(\d{1,2})$/)
+      if (!match) return null
+      const hour = Number(match[1])
+      const minute = Number(match[2])
+      if (hour > 23 || minute > 59) return null
+      return minutesToTime(hour * 60 + minute)
+    }
+
+    const commitInput = () => {
+      const parsed = parseInputTime(inputValue.value)
+      const matched = parsed && options.value.includes(parsed) ? parsed : null
+      if (!matched) {
+        inputValue.value = currentValue.value ?? ''
+        return
+      }
+      if (matched !== currentValue.value) {
+        currentValue.value = matched
+        emit('update:modelValue', matched)
+        emit('change', matched)
+      }
+      inputValue.value = matched
+      visible.value = false
+    }
+
+    const handleInput = (e: Event) => {
+      inputValue.value = (e.target as HTMLInputElement).value
+    }
+
+    const handleKeydown = (e: KeyboardEvent) => {
+      if (e.key === 'Enter') {
+        e.preventDefault()
+        commitInput()
+      }
+    }
 
     const handleClickOutside = (e: MouseEvent) => {
       if (
@@ -144,12 +183,14 @@ export const TimeSelect = defineComponent({
       e.stopPropagation()
       if (props.disabled) return
       currentValue.value = null
+      inputValue.value = ''
       emit('update:modelValue', null)
       emit('change', null)
     }
 
     const handleSelect = (opt: string) => {
       currentValue.value = opt
+      inputValue.value = opt
       emit('update:modelValue', opt)
       emit('change', opt)
       visible.value = false
@@ -213,8 +254,23 @@ export const TimeSelect = defineComponent({
             [
               h('span', {
                 class: 'ts-time-select__selected',
-                style: { color: displayText.value ? '' : 'var(--ts-text-color-placeholder)' },
+                style: {
+                  color: displayText.value ? '' : 'var(--ts-text-color-placeholder)',
+                  display: props.editable ? 'none' : '',
+                },
               }, displayText.value || props.placeholder),
+              h('input', {
+                ref: inputRef,
+                class: 'ts-time-select__input',
+                value: inputValue.value,
+                placeholder: props.placeholder,
+                readonly: !props.editable,
+                disabled: props.disabled,
+                style: { display: props.editable ? '' : 'none' },
+                onInput: props.editable ? handleInput : undefined,
+                onBlur: props.editable ? commitInput : undefined,
+                onKeydown: props.editable ? handleKeydown : undefined,
+              }),
               props.clearable && displayText.value
                 ? h('i', {
                     class: 'ts-time-select__clear ts-icon-Close',

@@ -3,6 +3,22 @@
  */
 @use 'common/var.scss' as *;
 
+.ts-time-select {
+  &__input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: $font-size-base;
+    color: var(--ts-text-color-regular);
+
+    &[readonly] {
+      cursor: pointer;
+    }
+  }
+}
+
 .ts-time-picker {
   position: relative;
   display: inline-flex;

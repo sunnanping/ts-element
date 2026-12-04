@@ -34,6 +34,21 @@ export const Divider = defineComponent({
   setup(props, { slots }) {
     return () => {
       const hasContent = !!slots.default
+      // borderStyle 通过内联边框样式应用到横 / 纵两个方向
+      const style: Record<string, string> = {}
+      if (props.borderStyle && props.borderStyle !== 'solid') {
+        if (props.direction === 'horizontal') {
+          style.borderTopStyle = props.borderStyle
+          style.borderTopWidth = '1px'
+          style.borderTopColor = 'var(--ts-border-color-lighter)'
+          style.backgroundColor = 'transparent'
+        } else {
+          style.borderLeftStyle = props.borderStyle
+          style.borderLeftWidth = '1px'
+          style.borderLeftColor = 'var(--ts-border-color-lighter)'
+          style.backgroundColor = 'transparent'
+        }
+      }
       return h(
         'div',
         {
@@ -43,6 +58,7 @@ export const Divider = defineComponent({
             props.dashed ? 'ts-divider--dashed' : '',
             hasContent ? `ts-divider--with-text ts-divider--${props.contentPosition}` : '',
           ],
+          style: Object.keys(style).length > 0 ? style : undefined,
           role: 'separator',
           'aria-orientation': props.direction,
         },

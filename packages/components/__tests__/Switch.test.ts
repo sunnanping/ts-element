@@ -34,4 +34,9 @@ describe('Switch', () => {
     await wrapper.trigger('click')
     expect(wrapper.emitted('update:modelValue')![0]).toEqual(['on'])
   })
+
+  it('applies borderColor style', () => {
+    const wrapper = mount(Switch, { props: { borderColor: 'rgb(7, 8, 9)' } })
+    expect((wrapper.element as HTMLElement).style.borderColor).toBe('rgb(7, 8, 9)')
+  })
 })

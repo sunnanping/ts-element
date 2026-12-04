@@ -173,6 +173,29 @@ export const Slider = defineComponent({
       emit('input', val)
     }
 
+    // 输入框值：按 min/max/step 约束并对齐步长
+    const applyInputValue = (index: 0 | 1, raw: number) => {
+      if (Number.isNaN(raw)) return
+      let next = props.step > 0 ? roundStep(raw, props.min, props.step) : Math.round(raw)
+      next = clamp(next, props.min, props.max)
+      if (props.range) {
+        const arr = [...(innerValue.value as [number, number])] as [number, number]
+        if (index === 0) arr[0] = Math.min(next, arr[1])
+        else arr[1] = Math.max(next, arr[0])
+        emitValue(arr)
+        emit('change', arr)
+      } else {
+        emitValue(next)
+        emit('change', next)
+      }
+    }
+
+    const handleInputChange = (index: 0 | 1) => (e: Event) => {
+      const target = e.target as HTMLInputElement
+      const raw = target.value === '' ? NaN : Number(target.value)
+      applyInputValue(index, raw)
+    }
+
     const handleMouseDown = (index: 0 | 1) => (e: MouseEvent) => {
       if (props.disabled) return
       e.preventDefault()
@@ -350,6 +373,22 @@ export const Slider = defineComponent({
       )
     }
 
+    const renderInput = (index: 0 | 1) => {
+      const value = props.range
+        ? (innerValue.value as [number, number])[index]
+        : (innerValue.value as number)
+      return h('input', {
+        class: 'ts-slider__input',
+        type: 'number',
+        value: String(value),
+        min: props.min,
+        max: props.max,
+        step: props.step > 0 ? props.step : undefined,
+        disabled: props.disabled,
+        onChange: handleInputChange(index),
+      })
+    }
+
     return () => {
       const classes = [
         'ts-slider',
@@ -418,6 +457,14 @@ export const Slider = defineComponent({
         children.push(renderHandle(1))
       } else {
         children.push(renderHandle(0))
+      }
+
+      // 数字输入框（范围选择渲染两个）
+      if (props.showInput) {
+        const indexes: (0 | 1)[] = props.range ? [0, 1] : [0]
+        children.push(
+          h('div', { class: 'ts-slider__inputs' }, indexes.map((index) => renderInput(index)))
+        )
       }
 
       return h(

@@ -1,5 +1,5 @@
 import type { App, PropType, ExtractPropTypes, CSSProperties } from 'vue'
-import { defineComponent, h, ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
+import { defineComponent, h, Teleport, ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 
 export type ImageFit = 'fill' | 'contain' | 'cover' | 'none' | 'scale-down'
 
@@ -433,7 +433,12 @@ export const Image = defineComponent({
           previewChildren
         )
 
-        return h('div', null, [wrapper, previewLayer])
+        // teleported 为 true 时挂载到 body，否则原地渲染
+        const layer = props.teleported
+          ? h(Teleport, { to: 'body' }, [previewLayer])
+          : previewLayer
+
+        return h('div', null, [wrapper, layer])
       }
 
       return wrapper

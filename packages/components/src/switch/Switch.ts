@@ -1,5 +1,6 @@
 import type { App, PropType, ExtractPropTypes } from 'vue'
 import { defineComponent, h, ref, computed } from 'vue'
+import { useFormValidate } from '../form/Form'
 
 export const switchProps = {
   modelValue: {
@@ -72,6 +73,7 @@ export const Switch = defineComponent({
   emits: ['update:modelValue', 'change'],
   setup(props, { emit }) {
     const isActive = computed(() => props.modelValue === props.activeValue)
+    const triggerFormValidate = useFormValidate()
 
     const handleClick = async () => {
       if (props.disabled || props.loading) return
@@ -86,6 +88,7 @@ export const Switch = defineComponent({
       const newVal = isActive.value ? props.inactiveValue : props.activeValue
       emit('update:modelValue', newVal)
       emit('change', newVal)
+      if (props.validateEvent) triggerFormValidate()
     }
 
     return () =>
@@ -106,6 +109,7 @@ export const Switch = defineComponent({
             backgroundColor: isActive.value
               ? props.activeColor
               : props.inactiveColor,
+            borderColor: props.borderColor || undefined,
           },
           onClick: handleClick,
           role: 'switch',

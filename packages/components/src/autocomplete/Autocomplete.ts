@@ -117,6 +117,14 @@ export const Autocomplete = defineComponent({
     const loadingLocal = ref(false)
 
     const currentSuggestions = ref<AutocompleteSuggestion[]>([])
+    const inputValue = ref(props.modelValue)
+
+    watch(
+      () => props.modelValue,
+      (val) => {
+        inputValue.value = val
+      }
+    )
 
     const isLoading = computed(() => props.loading || loadingLocal.value)
 
@@ -183,6 +191,7 @@ export const Autocomplete = defineComponent({
 
     const handleInput = (e: Event) => {
       const target = e.target as HTMLInputElement
+      inputValue.value = target.value
       emit('update:modelValue', target.value)
       emit('input', target.value)
       loadSuggestions(target.value)
@@ -191,7 +200,7 @@ export const Autocomplete = defineComponent({
     const handleFocus = (e: FocusEvent) => {
       emit('focus', e)
       if (props.triggerOnFocus) {
-        loadSuggestions(props.modelValue)
+        loadSuggestions(inputValue.value)
       }
     }
 
@@ -205,6 +214,7 @@ export const Autocomplete = defineComponent({
 
     const handleSelect = (index: number) => {
       const item = currentSuggestions.value[index]
+      inputValue.value = item.value
       emit('update:modelValue', item.value)
       emit('select', item)
       emit('change', item.value)
@@ -214,7 +224,17 @@ export const Autocomplete = defineComponent({
       })
     }
 
+    const selectUnmatched = () => {
+      const value = inputValue.value
+      if (!value || !value.trim()) return
+      emit('update:modelValue', value)
+      emit('select', value)
+      emit('change', value)
+      visible.value = false
+    }
+
     const handleClear = () => {
+      inputValue.value = ''
       emit('update:modelValue', '')
       emit('change', '')
       currentSuggestions.value = []
@@ -225,6 +245,17 @@ export const Autocomplete = defineComponent({
     }
 
     const handleKeydown = (e: KeyboardEvent) => {
+      if (e.key === 'Enter') {
+        if (visible.value && highlightedIndex.value >= 0 && highlightedIndex.value < currentSuggestions.value.length) {
+          e.preventDefault()
+          handleSelect(highlightedIndex.value)
+        } else if (props.selectWhenUnmatched) {
+          e.preventDefault()
+          selectUnmatched()
+        }
+        return
+      }
+
       if (!visible.value) return
 
       const len = currentSuggestions.value.length
@@ -237,11 +268,6 @@ export const Autocomplete = defineComponent({
         e.preventDefault()
         const prev = highlightedIndex.value > 0 ? highlightedIndex.value - 1 : len - 1
         setHighlighted(prev)
-      } else if (e.key === 'Enter') {
-        e.preventDefault()
-        if (highlightedIndex.value >= 0) {
-          handleSelect(highlightedIndex.value)
-        }
       } else if (e.key === 'Escape') {
         visible.value = false
       }
@@ -287,7 +313,7 @@ export const Autocomplete = defineComponent({
           ref: inputRef,
           type: 'text',
           class: 'ts-autocomplete__input',
-          value: props.modelValue,
+          value: inputValue.value,
           placeholder: props.placeholder,
           disabled: props.disabled,
           onInput: handleInput,

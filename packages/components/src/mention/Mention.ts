@@ -174,8 +174,20 @@ export const Mention = defineComponent({
       if (val) nextTick(updatePosition)
     })
 
+    /** 清空输入内容并关闭候选面板 */
+    function handleClear() {
+      innerValue.value = ''
+      open.value = false
+      dismissed.value = true
+      query.value = ''
+      triggerIndex.value = -1
+      activeIndex.value = -1
+      emit('update:modelValue', '')
+      emit('change', '')
+    }
+
     return () =>
-      h('div', { class: 'ts-mention' }, [
+      h('div', { class: ['ts-mention', { 'ts-mention--clearable': props.clearable && !!innerValue.value }] }, [
         h('span', { ref: anchorRef, class: 'ts-mention__anchor' }),
         h('textarea', {
           ref: textareaRef,
@@ -186,6 +198,18 @@ export const Mention = defineComponent({
           onInput: handleInput,
           onKeydown: handleKeydown,
         }),
+        props.clearable && innerValue.value && !props.disabled
+          ? h(
+              'span',
+              {
+                class: 'ts-mention__clear',
+                role: 'button',
+                tabindex: 0,
+                onClick: handleClear,
+              },
+              [h('i', { class: 'ts-icon-Close' })]
+            )
+          : null,
         open.value
           ? h(
               'div',

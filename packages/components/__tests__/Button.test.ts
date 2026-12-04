@@ -39,4 +39,9 @@ describe('Button', () => {
     const wrapper = mount(Button, { props: { size: 'small' } })
     expect(wrapper.classes()).toContain('ts-btn--small')
   })
+
+  it('applies text button class', () => {
+    const wrapper = mount(Button, { props: { text: true } })
+    expect(wrapper.classes()).toContain('ts-btn--text')
+  })
 })

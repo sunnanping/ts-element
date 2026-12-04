@@ -178,3 +178,14 @@
     user-select: none;
   }
 }
+
+// 自定义滚动条（nativeScrollbar = false）：隐藏原生滚动条但保留滚动能力
+.ts-table--custom-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+}

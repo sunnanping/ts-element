@@ -629,7 +629,7 @@ $primary: #409eff;
 | **v1.0.1** | 消除虚假能力 | Table 固定列真实现、Tree `draggable` 清理、死属性检查脚本 | ✅ 已完成 |
 | **v1.1** | 面板层 | DatePicker 三视图+范围、TimePicker 三列、ColorPicker HSV、Cascader 搜索/懒加载、Mention 定位与键盘 | ✅ 已完成 |
 | **v1.2** | 复杂数据 | Table 树形/合并单元格/多级表头/列宽拖拽，TreeV2 懒加载与过滤 | ✅ 已完成 |
-| **v1.3** | 长尾增强 | Upload 分片重试、Carousel 垂直与手势、Slider 垂直与键盘、Image 懒加载与缩放、Scrollbar 横向常显 | ✅ 已完成 |
+| **v1.3** | 长尾增强 | Upload 分片重试、Carousel 垂直与手势、Slider 垂直与键盘、Image 懒加载与缩放、Scrollbar 横向常显；**41 个历史死属性全部真实实现**（`check:dead-props` 归零） | ✅ 已完成 |
 
 ---
 

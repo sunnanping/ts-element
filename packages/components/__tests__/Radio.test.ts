@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { h } from 'vue'
 import { mount } from '@vue/test-utils'
 import { Radio, RadioGroup } from '../src/radio/Radio'
 
@@ -33,5 +34,18 @@ describe('Radio', () => {
       slots: { default: [Radio as any, Radio as any] },
     })
     expect(wrapper.find('.ts-radio-group').exists()).toBe(true)
+  })
+
+  it('RadioGroup 继承 disabled 并应用 fill/textColor', () => {
+    const wrapper = mount(RadioGroup, {
+      props: { modelValue: 'a', disabled: true, fill: 'rgb(1, 2, 3)', textColor: 'rgb(4, 5, 6)' },
+      slots: { default: () => [h(Radio, { modelValue: 'a', label: 'a' }, () => 'A')] },
+    })
+    const radio = wrapper.findComponent(Radio)
+    expect(radio.find('input').attributes('disabled')).toBeDefined()
+    const inner = radio.find('.ts-radio__inner').element as HTMLElement
+    expect(inner.style.backgroundColor).toBe('rgb(1, 2, 3)')
+    const label = radio.find('.ts-radio__label').element as HTMLElement
+    expect(label.style.color).toBe('rgb(4, 5, 6)')
   })
 })

@@ -295,6 +295,8 @@
       background-color: var(--ts-color-primary);
     }
     &.is-in-range { background-color: var(--ts-color-primary-light-9); }
+    &.is-hover-range { background-color: var(--ts-color-primary-light-7); }
+    &.ts-dp-panel__cell--hover { background-color: var(--ts-color-primary-light-7); }
     &.is-current { color: var(--ts-color-primary); font-weight: $font-weight-primary; }
     &.is-disabled {
       color: var(--ts-text-color-disabled);

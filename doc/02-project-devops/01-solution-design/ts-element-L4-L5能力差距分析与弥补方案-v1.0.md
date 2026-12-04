@@ -35,7 +35,7 @@ ts-element 在 L1（组件名、Props、事件签名）与 L2（默认视觉、�
 | --- | --- | --- | --- |
 | Table `fixed` 固定列 | v1.0.1 | ✅ 已实现 | sticky 左右偏移累加、表头/表体分层 z-index、内侧阴影 |
 | Tree `draggable` | v1.0.1 | ✅ 已清理 | 确认零引用后移除，避免静默失败 |
-| 死属性检查 | v1.0.1 | ✅ 已落地 | `scripts/check-dead-props.mjs`，扫描出 46 个历史死属性待后续逐个处理 |
+| 死属性检查 | v1.0.1 | ✅ 已落地 | `scripts/check-dead-props.mjs`，v1.3.0 时扫描出的死属性已全部实现，报告归零 |
 | DatePicker 面板化 | v1.1 | ✅ 已实现 | 复用 DatePickerPanel，day/month/year 三视图、范围双面板、disabledDate、computePosition |
 | TimePicker 三列面板 | v1.1 | ✅ 已实现 | 时/分/秒列、点击即选、↑↓←→ 键盘、native 回退 |
 | ColorPicker HSV | v1.1 | ✅ 已实现 | S-V 二维区 + 色相/透明度滑条，与 HEX、预设双向同步 |
@@ -49,7 +49,7 @@ ts-element 在 L1（组件名、Props、事件签名）与 L2（默认视觉、�
 | Image 懒加载/缩放 | v1.3 | ✅ 已实现 | IntersectionObserver + SSR 守卫、previewSrcList、缩放旋转 |
 | Scrollbar 横向/常显 | v1.3 | ✅ 已实现 | 横向 thumb 与轨道跳转、always |
 | Table 行列虚拟、多级表头跨列合并 | v2.0 | 🔜 未开始 | 需要独立设计，涉及渲染架构调整 |
-| 46 个历史死属性逐个处理 | v1.4+ | 🔜 待排期 | 由 `check:dead-props --strict` 持续收敛 |
+| 历史死属性逐个处理 | v1.3 | ✅ 已实现 | 41 个「已声明未实现」props 全部补上真实行为，`check:dead-props` 归零 |
 
 结论更新：L4 面板层的核心短板已在 v1.1 补齐；L5 的常见中后台场景（固定列、树形表格、大文件上传、虚拟列表）在 v1.2–v1.3 达到可用水平。剩余差距集中在超大表格的列虚拟与多级表头跨列合并。
 

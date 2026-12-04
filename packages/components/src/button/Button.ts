@@ -60,7 +60,7 @@ export const buttonProps = {
     type: String as PropType<'button' | 'submit' | 'reset'>,
     default: 'button',
   },
-  /** 是否显示文字（仅 circle 模式） */
+  /** 是否文字按钮（无背景与边框） */
   text: {
     type: Boolean,
     default: false,
@@ -92,6 +92,7 @@ export const Button = defineComponent({
         'ts-btn--plain': props.plain,
         'ts-btn--round': props.round,
         'ts-btn--circle': props.circle,
+        'ts-btn--text': props.text,
         'ts-btn--disabled': props.disabled,
         'ts-btn--loading': props.loading,
       },

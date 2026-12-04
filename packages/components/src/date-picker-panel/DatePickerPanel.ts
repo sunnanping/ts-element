@@ -174,6 +174,28 @@ export const DatePickerPanel = defineComponent({
       return value ? dayStart(value) : null
     })
 
+    const hoverDay = computed(() => {
+      const date = parseDate(props.hoverDate)
+      return date ? dayStart(date) : null
+    })
+
+    const previewRangeEnd = computed(() => {
+      if (!props.range || !rangeStart.value || rangeEnd.value) return null
+      return hoverDay.value
+    })
+
+    const isHoverDate = (date: Date) =>
+      props.range && !!hoverDay.value && isSame(date, hoverDay.value, 'day')
+
+    const isInRangePreview = (date: Date) => {
+      const end = previewRangeEnd.value
+      if (!end || !rangeStart.value) return false
+      const time = dayStart(date).getTime()
+      const start = rangeStart.value.getTime()
+      const endTime = end.getTime()
+      return time > Math.min(start, endTime) && time < Math.max(start, endTime)
+    }
+
     const shiftView = (amount: number, unit: 'month' | 'year') => {
       innerViewDate.value = monthStart(addDate(innerViewDate.value, amount, unit))
       emit('view-change', innerViewDate.value)
@@ -313,6 +335,7 @@ export const DatePickerPanel = defineComponent({
           const isDisabled = props.disabledDate ? props.disabledDate(date) : false
           const rangeStartCell = isRangeStart(date)
           const rangeEndCell = isRangeEnd(date)
+          const hoverCell = isHoverDate(date)
 
           return h(
             'div',
@@ -326,7 +349,9 @@ export const DatePickerPanel = defineComponent({
                   'is-disabled': isDisabled,
                   'is-range-start': rangeStartCell,
                   'is-range-end': rangeEndCell,
-                  'is-in-range': isInRange(date),
+                  'is-in-range': isInRange(date) || isInRangePreview(date),
+                  'is-hover-range': hoverCell,
+                  'ts-dp-panel__cell--hover': hoverCell,
                 },
               ],
               onClick: () => selectDate(date),

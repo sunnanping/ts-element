@@ -1,5 +1,5 @@
-import type { App, PropType, ExtractPropTypes, VNode } from 'vue'
-import { defineComponent, h, computed, ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import type { App, PropType, ExtractPropTypes, VNode, Component } from 'vue'
+import { defineComponent, h, Teleport, computed, ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { isClient } from '@ts-element-ui/utils'
 
 export type DialogSize = 'large' | 'default' | 'small' | string
@@ -123,6 +123,43 @@ export const Dialog = defineComponent({
     const zIndex = ref(props.zIndex ?? 2000)
     const dialogRef = ref<HTMLElement | null>(null)
 
+    // 拖拽偏移（相对定位位置的位移）
+    const dragOffset = ref({ x: 0, y: 0 })
+    let dragStart: { x: number; y: number; offsetX: number; offsetY: number } | null = null
+
+    const handleDragMove = (e: MouseEvent) => {
+      if (!dragStart) return
+      dragOffset.value = {
+        x: dragStart.offsetX + e.clientX - dragStart.x,
+        y: dragStart.offsetY + e.clientY - dragStart.y,
+      }
+    }
+
+    const stopDrag = () => {
+      if (!dragStart) return
+      dragStart = null
+      document.removeEventListener('mousemove', handleDragMove)
+      document.removeEventListener('mouseup', stopDrag)
+    }
+
+    const handleDragStart = (e: MouseEvent) => {
+      if (!props.draggable) return
+      dragStart = {
+        x: e.clientX,
+        y: e.clientY,
+        offsetX: dragOffset.value.x,
+        offsetY: dragOffset.value.y,
+      }
+      document.addEventListener('mousemove', handleDragMove)
+      document.addEventListener('mouseup', stopDrag)
+    }
+
+    // 关闭时重置拖拽偏移
+    const resetDrag = () => {
+      dragOffset.value = { x: 0, y: 0 }
+      stopDrag()
+    }
+
     const trapFocus = (e: KeyboardEvent) => {
       if (e.key !== 'Tab') return
       const el = dialogRef.value
@@ -148,6 +185,7 @@ export const Dialog = defineComponent({
 
     onBeforeUnmount(() => {
       dialogRef.value?.removeEventListener('keydown', trapFocus)
+      stopDrag()
     })
 
     const sizeWidthMap: Record<string, string> = {
@@ -169,6 +207,7 @@ export const Dialog = defineComponent({
       const doClose = () => {
         isClosing.value = true
         isVisible.value = false
+        resetDrag()
         emit('close')
         setTimeout(() => {
           isClosing.value = false
@@ -223,16 +262,38 @@ export const Dialog = defineComponent({
             document.body.style.paddingRight = ''
           }
           isVisible.value = false
+          resetDrag()
           emit('close')
         }
       }
     )
 
+    const renderCloseIcon = () => {
+      const icon = props.closeIcon
+      if (typeof icon === 'string' && icon) {
+        return h('i', { class: `ts-icon-${icon}` })
+      }
+      if (icon && typeof icon !== 'string') {
+        return h(icon as unknown as Component)
+      }
+      return h('i', { class: 'ts-icon-Close' })
+    }
+
     return () => {
       if (!isVisible.value && !displayContent.value) return null
       if (!isVisible.value && props.destroyOnClose) return null
 
-      return h('div', { class: 'ts-dialog-root' }, [
+      const dialogStyle = {
+        width: dialogWidth.value,
+        marginTop: props.top,
+        zIndex: zIndex.value,
+        transform:
+          props.draggable && (dragOffset.value.x || dragOffset.value.y)
+            ? `translate(${dragOffset.value.x}px, ${dragOffset.value.y}px)`
+            : undefined,
+      }
+
+      const content = h('div', { class: 'ts-dialog-root' }, [
         // Modal overlay
         props.modal
           ? h('div', {
@@ -255,11 +316,7 @@ export const Dialog = defineComponent({
               },
               props.customClass,
             ],
-            style: {
-              width: dialogWidth.value,
-              marginTop: props.top,
-              zIndex: zIndex.value,
-            },
+            style: dialogStyle,
             role: 'dialog',
             'aria-modal': props.modal ? 'true' : 'false',
             'aria-labelledby': 'ts-dialog-title',
@@ -268,25 +325,33 @@ export const Dialog = defineComponent({
           },
           [
             // Header
-            h('div', { class: 'ts-dialog__header' }, [
-              slots.title
-                ? h('div', { id: 'ts-dialog-title', class: 'ts-dialog__title' }, slots.title())
-                : props.title
-                ? h('div', { id: 'ts-dialog-title', class: 'ts-dialog__title' }, props.title)
-                : null,
-              props.showClose
-                ? h(
-                    'button',
-                    {
-                      class: 'ts-dialog__close',
-                      onClick: handleClose,
-                      type: 'button',
-                      'aria-label': 'close',
-                    },
-                    [h('i', { class: 'ts-icon-Close' })]
-                  )
-                : null,
-            ]),
+            h(
+              'div',
+              {
+                class: 'ts-dialog__header',
+                style: props.draggable ? { cursor: 'move' } : undefined,
+                onMousedown: handleDragStart,
+              },
+              [
+                slots.title
+                  ? h('div', { id: 'ts-dialog-title', class: 'ts-dialog__title' }, slots.title())
+                  : props.title
+                  ? h('div', { id: 'ts-dialog-title', class: 'ts-dialog__title' }, props.title)
+                  : null,
+                props.showClose
+                  ? h(
+                      'button',
+                      {
+                        class: 'ts-dialog__close',
+                        onClick: handleClose,
+                        type: 'button',
+                        'aria-label': 'close',
+                      },
+                      [renderCloseIcon()]
+                    )
+                  : null,
+              ]
+            ),
             // Body
             h('div', { id: 'ts-dialog-body', class: 'ts-dialog__body' }, slots.default?.()),
             // Footer
@@ -294,6 +359,10 @@ export const Dialog = defineComponent({
           ]
         ),
       ])
+
+      // appendTo 优先；appendToBody 为 true 时挂到 body；两者都未设置时原位渲染
+      const teleportTarget = props.appendTo || (props.appendToBody ? 'body' : '')
+      return teleportTarget ? h(Teleport, { to: teleportTarget }, [content]) : content
     }
   },
 })

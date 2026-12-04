@@ -149,6 +149,7 @@ export const Select = defineComponent({
     const wrapperRef = ref<HTMLElement | null>(null)
     const selectedLabel = ref('')
     const activeIndex = ref(-1)
+    const showTagsTooltip = ref(false)
 
     const innerValue = computed(() => {
       if (props.multiple) {
@@ -171,8 +172,7 @@ export const Select = defineComponent({
     const selectedOptions = computed<SelectOption[] | SelectOption | undefined>(() => {
       if (props.multiple) {
         return (innerValue.value as (string | number | boolean)[])
-          .map(v => props.options.find(o => o.value === v))
-          .filter(Boolean) as SelectOption[]
+          .map(v => props.options.find(o => o.value === v) || { label: String(v), value: v })
       }
       return props.options.find(o => o.value === props.modelValue)
     })
@@ -196,6 +196,23 @@ export const Select = defineComponent({
         'ts-select--clearable': props.clearable && innerValue.value !== (props.multiple ? [] : undefined),
       },
     ])
+
+    const popperStyle = computed(() => {
+      const width = props.popperWidth
+      if (width === '' || width === undefined || width === null) return {}
+      return { width: typeof width === 'number' ? `${width}px` : width }
+    })
+
+    const createOption = () => {
+      const value = query.value.trim()
+      if (!value) return
+      if (props.options.some(o => String(o.value) === value)) return
+      if (props.multipleLimit > 0 && (innerValue.value as unknown[]).length >= props.multipleLimit) return
+      const arr = [...(innerValue.value as unknown[]), value]
+      emit('update:modelValue', arr)
+      emit('change', arr)
+      query.value = ''
+    }
 
     const toggleDropdown = () => {
       if (props.disabled) return
@@ -306,11 +323,23 @@ export const Select = defineComponent({
         if (opts.length === 0) return
         activeIndex.value = Math.max(activeIndex.value - 1, 0)
       } else if (e.key === 'Enter') {
-        if (visible.value && activeIndex.value >= 0) {
+        if (visible.value) {
           e.preventDefault()
           const opts = filteredOptions.value.filter(o => !o.disabled)
-          const opt = opts[activeIndex.value]
-          if (opt) handleSelect(opt)
+          const opt = activeIndex.value >= 0 ? opts[activeIndex.value] : undefined
+          const trimmed = query.value.trim()
+          const canCreate =
+            props.allowCreate &&
+            props.multiple &&
+            !!trimmed &&
+            !props.options.some(o => String(o.value) === trimmed || String(o.label) === trimmed)
+          if (canCreate) {
+            createOption()
+          } else if (opt) {
+            handleSelect(opt)
+          } else if (props.defaultFirstOption && opts.length > 0) {
+            handleSelect(opts[0])
+          }
         }
       } else if (e.key === 'Escape') {
         if (visible.value) {
@@ -330,9 +359,15 @@ export const Select = defineComponent({
       document.addEventListener('click', handleClickOutside)
     })
 
+    const renderEmptyContent = () => {
+      if (props.empty === '' || props.empty === null || props.empty === undefined) return null
+      return typeof props.empty === 'function' ? (props.empty as () => VNode)() : props.empty
+    }
+
     return () => {
       const optionsList = filteredOptions.value
       const isEmpty = optionsList.length === 0
+      const customEmpty = renderEmptyContent()
 
       return h('div', { class: classes.value, ref: wrapperRef }, [
         // 触发器
@@ -353,25 +388,59 @@ export const Select = defineComponent({
               ? h(
                   'div',
                   { class: 'ts-select__tags' },
-                  (selectedOptions.value as SelectOption[]).map((opt, index) => {
-                    const isCollapsed = props.collapseTags && index >= props.maxCollapseTags
-                    if (isCollapsed) {
-                      return h('span', { class: 'ts-select__collapse-tag' }, `+${(selectedOptions.value as SelectOption[]).length - props.maxCollapseTags}`)
+                  (() => {
+                    const selected = selectedOptions.value as SelectOption[]
+                    const nodes: VNode[] = []
+                    const visibleCount = props.collapseTags
+                      ? Math.min(selected.length, Math.max(0, props.maxCollapseTags))
+                      : selected.length
+
+                    selected.slice(0, visibleCount).forEach(opt => {
+                      nodes.push(
+                        h(
+                          'span',
+                          { class: 'ts-select__tag', key: String(opt.value) },
+                          [
+                            h('span', null, opt.label),
+                            h('i', {
+                              class: 'ts-select__tag-close ts-icon-Close',
+                              onClick: (e: MouseEvent) => removeTag(opt.value, e),
+                              role: 'button',
+                              tabindex: 0,
+                            }),
+                          ]
+                        )
+                      )
+                    })
+
+                    const collapsedCount = selected.length - visibleCount
+                    if (props.collapseTags && collapsedCount > 0) {
+                      nodes.push(
+                        h('span', {
+                          class: 'ts-select__collapse-tag',
+                          onMouseenter: () => {
+                            if (props.collapseTagsTooltip) showTagsTooltip.value = true
+                          },
+                          onMouseleave: () => {
+                            showTagsTooltip.value = false
+                          },
+                        }, `+${collapsedCount}`)
+                      )
+                      if (props.collapseTagsTooltip && showTagsTooltip.value) {
+                        nodes.push(
+                          h(
+                            'div',
+                            { class: 'ts-select__tags-tooltip' },
+                            selected.map(opt =>
+                              h('div', { class: 'ts-select__tags-tooltip-item', key: String(opt.value) }, opt.label)
+                            )
+                          )
+                        )
+                      }
                     }
-                    return h(
-                      'span',
-                      { class: 'ts-select__tag' },
-                      [
-                        h('span', null, opt.label),
-                        h('i', {
-                          class: 'ts-select__tag-close ts-icon-Close',
-                          onClick: (e: MouseEvent) => removeTag(opt.value, e),
-                          role: 'button',
-                          tabindex: 0,
-                        }),
-                      ]
-                    )
-                  })
+
+                    return nodes
+                  })()
                 )
               : h('span', {
                   class: 'ts-select__selected',
@@ -412,12 +481,21 @@ export const Select = defineComponent({
                 class: ['ts-select__popper', props.popperClass, `ts-select__popper--${props.placement}`],
                 ref: popperRef,
                 role: 'listbox',
+                style: popperStyle.value,
               },
               [
                 props.loading
                   ? h('div', { class: 'ts-select__loading' }, props.loadingText)
+                  : customEmpty && isEmpty
+                  ? h('div', { class: ['ts-select__empty', 'ts-select__empty--custom'] }, [customEmpty])
                   : isEmpty
-                  ? h('div', { class: 'ts-select__empty' }, props.noDataText)
+                  ? h(
+                      'div',
+                      { class: 'ts-select__empty' },
+                      props.filterable && query.value && props.options.length > 0
+                        ? props.noMatchText
+                        : props.noDataText
+                    )
                   : h(
                       'ul',
                       { class: 'ts-select__list' },

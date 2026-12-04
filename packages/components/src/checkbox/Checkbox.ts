@@ -1,7 +1,17 @@
 import type { App, PropType, ExtractPropTypes } from 'vue'
-import { defineComponent, h, computed } from 'vue'
+import { defineComponent, h, computed, inject, provide } from 'vue'
 
 export type CheckboxSize = 'large' | 'default' | 'small'
+
+interface CheckboxGroupContext {
+  disabled: boolean
+  min: number
+  max: number | undefined
+  fill: string
+  textColor: string
+}
+
+const CheckboxGroupKey = Symbol('TsCheckboxGroup')
 
 export const checkboxProps = {
   modelValue: {
@@ -62,6 +72,8 @@ export const Checkbox = defineComponent({
   emits: checkboxEmits,
   setup(props, { emit, slots }) {
     const isArrayModel = computed(() => Array.isArray(props.modelValue))
+    const group = inject<CheckboxGroupContext | null>(CheckboxGroupKey, null)
+    const isDisabled = computed(() => props.disabled || !!group?.disabled)
 
     const isChecked = computed(() => {
       if (props.indeterminate) return false
@@ -75,14 +87,18 @@ export const Checkbox = defineComponent({
     })
 
     const handleChange = () => {
-      if (props.disabled) return
+      if (isDisabled.value) return
 
       if (isArrayModel.value) {
         const arr = [...(props.modelValue as unknown[])]
         const index = arr.indexOf(props.label)
         if (index > -1) {
+          // 组级 min 约束：已达下限时不允许取消勾选
+          if (group && group.min > 0 && arr.length <= group.min) return
           arr.splice(index, 1)
         } else {
+          // 组级 max 约束：已达上限时不允许继续勾选
+          if (group && group.max !== undefined && arr.length >= group.max) return
           arr.push(props.label)
         }
         emit('update:modelValue', arr)
@@ -99,6 +115,11 @@ export const Checkbox = defineComponent({
       }
     }
 
+    const checkedStyle = computed(() => {
+      if (!isChecked.value || !group?.fill) return undefined
+      return { backgroundColor: group.fill, borderColor: group.fill }
+    })
+
     return () =>
       h(
         'label',
@@ -107,7 +128,7 @@ export const Checkbox = defineComponent({
             'ts-checkbox',
             {
               'ts-checkbox--checked': isChecked.value,
-              'ts-checkbox--disabled': props.disabled,
+              'ts-checkbox--disabled': isDisabled.value,
               'ts-checkbox--indeterminate': props.indeterminate,
               'ts-checkbox--border': props.border,
               [`ts-checkbox--${props.size}`]: props.size !== 'default',
@@ -116,17 +137,24 @@ export const Checkbox = defineComponent({
         },
         [
           h('span', { class: 'ts-checkbox__input' }, [
-            h('span', { class: 'ts-checkbox__inner' }),
+            h('span', { class: 'ts-checkbox__inner', style: checkedStyle.value }),
             h('input', {
               class: 'ts-checkbox__original',
               type: 'checkbox',
               checked: isChecked.value,
-              disabled: props.disabled,
+              disabled: isDisabled.value,
               name: props.name,
               onChange: handleChange,
             }),
           ]),
-          h('span', { class: 'ts-checkbox__label' }, slots.default ? slots.default() : String(props.label)),
+          h(
+            'span',
+            {
+              class: 'ts-checkbox__label',
+              style: isChecked.value && group?.textColor ? { color: group.textColor } : undefined,
+            },
+            slots.default ? slots.default() : String(props.label)
+          ),
         ]
       )
   },
@@ -169,6 +197,14 @@ export const CheckboxGroup = defineComponent({
   },
   emits: ['update:modelValue', 'change'],
   setup(props, { slots }) {
+    provide<CheckboxGroupContext>(CheckboxGroupKey, {
+      get disabled() { return props.disabled },
+      get min() { return props.min },
+      get max() { return props.max },
+      get fill() { return props.fill },
+      get textColor() { return props.textColor },
+    })
+
     return () =>
       h('div', {
         class: [

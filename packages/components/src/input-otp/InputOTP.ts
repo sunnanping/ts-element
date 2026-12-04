@@ -36,9 +36,9 @@ export const InputOTP = defineComponent({
     }
 
     return () =>
-      h('div', { class: 'ts-input-otp' },
-        inputs.value.map((val, idx) =>
-          h('input', {
+      h('div', { class: ['ts-input-otp', { 'ts-input-otp--separated': props.separated }] },
+        inputs.value.flatMap((val, idx) => {
+          const input = h('input', {
             key: idx,
             class: 'ts-input-otp__input',
             type: props.type === 'number' ? 'text' : props.type,
@@ -51,7 +51,12 @@ export const InputOTP = defineComponent({
             onKeydown: (e: KeyboardEvent) => handleKeydown(idx, e),
             onFocus: () => { activeIdx.value = idx },
           })
-        )
+          if (!props.separated || idx === 0) return [input]
+          return [
+            h('span', { key: `separator-${idx}`, class: 'ts-input-otp__separator' }, '-'),
+            input,
+          ]
+        })
       )
   },
 })

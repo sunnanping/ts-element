@@ -168,6 +168,72 @@ export const Table = defineComponent({
     const selectedRows = ref<Record<string, unknown>[]>([])
     const expandedRows = reactive<Set<string | number>>(new Set())
     const sortState = reactive<Record<string, 'ascending' | 'descending' | null>>({})
+    const activeSortProp = ref('')
+
+    const normalizeSortOrder = (order: unknown): 'ascending' | 'descending' | null => {
+      if (order === 'ascending' || order === 'asc') return 'ascending'
+      if (order === 'descending' || order === 'desc') return 'descending'
+      return null
+    }
+
+    // defaultSort：初始化排序状态（支持 asc / desc 别名）
+    watch(
+      () => props.defaultSort,
+      (value) => {
+        Object.keys(sortState).forEach((key) => {
+          sortState[key] = null
+        })
+        const sort = value as { prop?: string; order?: string } | undefined
+        const order = normalizeSortOrder(sort?.order)
+        activeSortProp.value = sort?.prop && order ? sort.prop : ''
+        if (activeSortProp.value && order) {
+          sortState[activeSortProp.value] = order
+        }
+      },
+      { immediate: true, deep: true }
+    )
+
+    // 仅 sortable === true 时本地排序；sortable === 'custom' 交给使用方（如远程排序）
+    const isLocalSort = (prop: string): boolean => {
+      const findColumn = (cols: TableColumn[]): TableColumn | undefined => {
+        for (const col of cols) {
+          if (col.prop === prop) return col
+          if (col.children) {
+            const child = findColumn(col.children)
+            if (child) return child
+          }
+        }
+        return undefined
+      }
+      const column = findColumn(props.columns)
+      return !column || column.sortable === true
+    }
+
+    // 排序后的数据（仅影响渲染顺序，不修改用户传入的 data）
+    const sortedData = computed<Record<string, unknown>[]>(() => {
+      const prop = activeSortProp.value
+      const order = prop ? sortState[prop] : null
+      if (!prop || !order || !isLocalSort(prop)) return props.data
+      const factor = order === 'ascending' ? 1 : -1
+      const rows = props.data.slice()
+      rows.sort((a, b) => {
+        const av = a[prop]
+        const bv = b[prop]
+        if (av === bv) return 0
+        if (av === null || av === undefined) return -1 * factor
+        if (bv === null || bv === undefined) return 1 * factor
+        let result: number
+        if (typeof av === 'number' && typeof bv === 'number') {
+          result = av - bv
+        } else if (av instanceof Date && bv instanceof Date) {
+          result = av.getTime() - bv.getTime()
+        } else {
+          result = String(av).localeCompare(String(bv), 'zh-CN', { numeric: true })
+        }
+        return result * factor
+      })
+      return rows
+    })
 
     // 扁平化列（叶子列）
     const flatColumns = computed(() => {
@@ -287,7 +353,7 @@ export const Table = defineComponent({
           }
         })
       }
-      walk(props.data, 0, '')
+      walk(sortedData.value, 0, '')
       return result
     })
 
@@ -465,6 +531,7 @@ export const Table = defineComponent({
       if (!column.sortable) return
       if (column.prop) {
         sortState[column.prop] = sortState[column.prop] === 'ascending' ? 'descending' : 'ascending'
+        activeSortProp.value = column.sortable === true ? column.prop : ''
       }
       emit('sort-change', { prop: column.prop ?? '', order: sortState[column.prop ?? ''] })
     }
@@ -631,6 +698,18 @@ export const Table = defineComponent({
       return h('td', attrs, children)
     }
 
+    const rootStyle = computed<Record<string, string> | undefined>(() => {
+      const style: Record<string, string> = {}
+      if (props.height !== undefined) {
+        style.height = typeof props.height === 'number' ? `${props.height}px` : props.height
+      }
+      if (props.maxHeight !== undefined) {
+        style.maxHeight = typeof props.maxHeight === 'number' ? `${props.maxHeight}px` : props.maxHeight
+        style.overflowY = 'auto'
+      }
+      return Object.keys(style).length > 0 ? style : undefined
+    })
+
     return () => {
       const cols = flatColumns.value
       const rows = visibleRows.value
@@ -648,9 +727,10 @@ export const Table = defineComponent({
               'ts-table--fit': props.fit,
               'ts-table--tree': isTreeTable.value,
               'ts-table--resizable': props.resizable,
+              'ts-table--custom-scrollbar': !props.nativeScrollbar,
             },
           ],
-          style: props.height !== undefined ? { height: typeof props.height === 'number' ? `${props.height}px` : props.height } : undefined,
+          style: rootStyle.value,
         },
         [
           // Loading mask

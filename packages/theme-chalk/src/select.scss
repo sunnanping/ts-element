@@ -54,6 +54,26 @@
     padding: 6px 0;
   }
 
+  &__tags { position: relative; }
+
+  &__collapse-tag { cursor: default; }
+
+  &__tags-tooltip {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 6px;
+    padding: 6px 10px;
+    white-space: nowrap;
+    font-size: $font-size-small;
+    color: var(--ts-text-color-regular);
+    background-color: var(--ts-bg-color);
+    border: 1px solid var(--ts-border-color-lighter);
+    border-radius: $border-radius-base;
+    box-shadow: var(--ts-box-shadow-light);
+    z-index: 1001;
+  }
+
   &__option {
     padding: 9px 16px;
     font-size: $font-size-base;

@@ -20,6 +20,21 @@ describe('Form', () => {
     expect(wrapper.classes()).toContain('ts-form--top')
   })
 
+  it('applies disabled class and disables item content', () => {
+    const wrapper = mount({
+      components: { Form, FormItem },
+      render: () => h(Form, { disabled: true }, {
+        default: () => h(FormItem, { label: 'Name', prop: 'name' }, {
+          default: () => h('input'),
+        }),
+      }),
+    })
+    expect(wrapper.find('form').classes()).toContain('ts-form--disabled')
+    expect(wrapper.find('.ts-form-item').classes()).toContain('ts-form-item--disabled')
+    const content = wrapper.find('.ts-form-item__content').element as HTMLElement
+    expect(content.style.pointerEvents).toBe('none')
+  })
+
   it('FormItem renders within Form with label', () => {
     const wrapper = mount({
       components: { Form, FormItem },

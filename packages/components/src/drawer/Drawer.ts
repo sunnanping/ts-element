@@ -1,5 +1,5 @@
 import type { App, PropType, ExtractPropTypes, CSSProperties } from 'vue'
-import { defineComponent, h, computed, ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { defineComponent, h, Teleport, computed, ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { nextFrame, isClient } from '@ts-element-ui/utils'
 
 export type DrawerDirection = 'rtl' | 'ltr' | 'ttb' | 'btt'
@@ -228,7 +228,7 @@ export const Drawer = defineComponent({
         transition: 'transform 0.3s ease',
       }
 
-      return h('div', { class: 'ts-drawer-root', style: rootStyle }, [
+      const content = h('div', { class: 'ts-drawer-root', style: rootStyle }, [
         // Modal
         props.modal
           ? h('div', {
@@ -281,6 +281,8 @@ export const Drawer = defineComponent({
           ]
         ),
       ])
+
+      return props.appendToBody ? h(Teleport, { to: 'body' }, [content]) : content
     }
   },
 })
