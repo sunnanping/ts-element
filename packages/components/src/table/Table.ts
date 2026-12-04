@@ -130,6 +130,69 @@ export const Table = defineComponent({
       return flatten(props.columns)
     })
 
+    const toPixel = (value: number | string | undefined): number => {
+      if (typeof value === 'number') return value
+      if (typeof value === 'string' && /^\d+(\.\d+)?px$/.test(value.trim())) return parseFloat(value)
+      return 0
+    }
+
+    const getFixedSide = (col: TableColumn): 'left' | 'right' | null => {
+      if (col.fixed === 'right') return 'right'
+      if (col.fixed === true || col.fixed === 'left') return 'left'
+      return null
+    }
+
+    // 每列固定信息：所在侧、距滚动区边缘的偏移、是否为最靠近滚动区的一列
+    const fixedInfo = computed(() => {
+      const cols = flatColumns.value
+      const info: Record<number, { side: 'left' | 'right'; offset: number; isLast: boolean }> = {}
+
+      const colWidth = (col: TableColumn): number => toPixel(col.width ?? col.minWidth)
+
+      const leftIndexes: number[] = []
+      let leftOffset = 0
+      for (let i = 0; i < cols.length; i += 1) {
+        if (getFixedSide(cols[i]) === 'left') {
+          leftIndexes.push(i)
+          info[i] = { side: 'left', offset: leftOffset, isLast: false }
+          leftOffset += colWidth(cols[i])
+        }
+      }
+      if (leftIndexes.length > 0) {
+        info[leftIndexes[leftIndexes.length - 1]].isLast = true
+      }
+
+      const rightIndexes: number[] = []
+      let rightOffset = 0
+      for (let i = cols.length - 1; i >= 0; i -= 1) {
+        if (getFixedSide(cols[i]) === 'right') {
+          rightIndexes.push(i)
+          info[i] = { side: 'right', offset: rightOffset, isLast: false }
+          rightOffset += colWidth(cols[i])
+        }
+      }
+      if (rightIndexes.length > 0) {
+        info[rightIndexes[rightIndexes.length - 1]].isLast = true
+      }
+
+      return info
+    })
+
+    const getFixedCellClasses = (index: number): (string | undefined)[] => {
+      const info = fixedInfo.value[index]
+      if (!info) return []
+      return [
+        info.side === 'left' ? 'ts-table__cell--fixed-left' : 'ts-table__cell--fixed-right',
+        info.isLast ? (info.side === 'left' ? 'is-last-fixed-left' : 'is-last-fixed-right') : undefined,
+      ]
+    }
+
+    const getFixedCellStyle = (index: number): Record<string, string> => {
+      const info = fixedInfo.value[index]
+      if (!info) return {}
+      return info.side === 'left' ? { left: `${info.offset}px` } : { right: `${info.offset}px` }
+    }
+
     const getRowKey = (row: Record<string, unknown>, index: number): string | number => {
       if (!props.rowKey) return index
       if (typeof props.rowKey === 'function') return props.rowKey(row)
@@ -276,7 +339,7 @@ export const Table = defineComponent({
                     h(
                       'tr',
                       null,
-                      cols.map(col =>
+                      cols.map((col, colIndex) =>
                         h(
                           'th',
                           {
@@ -284,11 +347,13 @@ export const Table = defineComponent({
                               'ts-table__cell',
                               `ts-table__cell--${col.align ?? col.headerAlign ?? 'left'}`,
                               col.sortable && 'ts-table__cell--sortable',
+                              ...getFixedCellClasses(colIndex),
                               col.class,
                             ],
                             style: {
                               width: col.width !== undefined ? (typeof col.width === 'number' ? `${col.width}px` : col.width) : undefined,
                               minWidth: col.minWidth !== undefined ? (typeof col.minWidth === 'number' ? `${col.minWidth}px` : col.minWidth) : undefined,
+                              ...getFixedCellStyle(colIndex),
                             },
                             onClick: () => handleSort(col),
                           },
@@ -381,15 +446,17 @@ export const Table = defineComponent({
                             onClick: (e: MouseEvent) => handleRowClick(row, index, e),
                             onDblclick: (e: MouseEvent) => handleRowDblclick(row, index, e),
                           },
-                          cols.map(col =>
+                          cols.map((col, colIndex) =>
                             h(
                               'td',
                               {
                                 class: [
                                   'ts-table__cell',
                                   `ts-table__cell--${col.align ?? 'left'}`,
+                                  ...getFixedCellClasses(colIndex),
                                   col.class,
                                 ],
+                                style: getFixedCellStyle(colIndex),
                               },
                               [renderCell(row, col, index)]
                             )
@@ -431,7 +498,9 @@ export const Table = defineComponent({
                               'ts-table__cell',
                               `ts-table__cell--${col.align ?? 'left'}`,
                               'ts-table__cell--summary',
+                              ...getFixedCellClasses(index),
                             ],
+                            style: getFixedCellStyle(index),
                           },
                           typeof value === 'object' ? (value as any)[col.prop ?? ''] : value
                         )

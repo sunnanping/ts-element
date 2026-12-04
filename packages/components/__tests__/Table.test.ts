@@ -217,4 +217,68 @@ describe('Table', () => {
     await checkbox().setValue(false)
     expect(wrapper.emitted('select')!.length).toBe(2)
   })
+
+  it('applies fixed-left class and offset', () => {
+    const fixedColumns = [
+      { prop: 'name', label: 'Name', width: 100, fixed: 'left' as const },
+      { prop: 'age', label: 'Age', width: 80 },
+    ]
+    const wrapper = mount(Table, { props: { columns: fixedColumns, data } })
+    const headers = wrapper.findAll('th')
+    expect(headers[0].classes()).toContain('ts-table__cell--fixed-left')
+    expect(headers[0].classes()).toContain('is-last-fixed-left')
+    expect(headers[0].attributes('style')).toContain('left: 0px')
+
+    const firstRowCells = wrapper.findAll('.ts-table__row')[0].findAll('td')
+    expect(firstRowCells[0].classes()).toContain('ts-table__cell--fixed-left')
+    expect(firstRowCells[0].classes()).toContain('is-last-fixed-left')
+    expect(firstRowCells[0].attributes('style')).toContain('left: 0px')
+  })
+
+  it('applies fixed-right class and offset', () => {
+    const fixedColumns = [
+      { prop: 'name', label: 'Name', width: 100 },
+      { prop: 'age', label: 'Age', width: 80, fixed: 'right' as const },
+    ]
+    const wrapper = mount(Table, { props: { columns: fixedColumns, data } })
+    const headers = wrapper.findAll('th')
+    expect(headers[1].classes()).toContain('ts-table__cell--fixed-right')
+    expect(headers[1].classes()).toContain('is-last-fixed-right')
+    expect(headers[1].attributes('style')).toContain('right: 0px')
+    expect(headers[0].classes()).not.toContain('ts-table__cell--fixed-right')
+
+    const firstRowCells = wrapper.findAll('.ts-table__row')[0].findAll('td')
+    expect(firstRowCells[1].classes()).toContain('ts-table__cell--fixed-right')
+    expect(firstRowCells[1].attributes('style')).toContain('right: 0px')
+  })
+
+  it('does not apply fixed classes to normal columns', () => {
+    const wrapper = mount(Table, { props: { columns, data } })
+    wrapper.findAll('th').forEach((header) => {
+      expect(header.classes()).not.toContain('ts-table__cell--fixed-left')
+      expect(header.classes()).not.toContain('ts-table__cell--fixed-right')
+    })
+    wrapper.findAll('td').forEach((cell) => {
+      expect(cell.classes()).not.toContain('ts-table__cell--fixed-left')
+      expect(cell.classes()).not.toContain('ts-table__cell--fixed-right')
+    })
+  })
+
+  it('accumulates offsets for multiple fixed-left columns', () => {
+    const fixedColumns = [
+      { prop: 'name', label: 'Name', width: 100, fixed: true },
+      { prop: 'age', label: 'Age', width: 120, fixed: 'left' as const },
+      { prop: 'city', label: 'City', width: 80 },
+    ]
+    const wrapper = mount(Table, { props: { columns: fixedColumns, data } })
+    const headers = wrapper.findAll('th')
+    expect(headers[0].attributes('style')).toContain('left: 0px')
+    expect(headers[0].classes()).not.toContain('is-last-fixed-left')
+    expect(headers[1].attributes('style')).toContain('left: 100px')
+    expect(headers[1].classes()).toContain('is-last-fixed-left')
+    expect(headers[2].classes()).not.toContain('ts-table__cell--fixed-left')
+
+    const firstRowCells = wrapper.findAll('.ts-table__row')[0].findAll('td')
+    expect(firstRowCells[1].attributes('style')).toContain('left: 100px')
+  })
 })

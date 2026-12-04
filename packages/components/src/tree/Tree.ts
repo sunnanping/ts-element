@@ -85,10 +85,6 @@ export const treeProps = {
     type: Boolean,
     default: false,
   },
-  draggable: {
-    type: Boolean,
-    default: false,
-  },
   expandOnClickNode: {
     type: Boolean,
     default: false,

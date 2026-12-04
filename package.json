@@ -1,6 +1,6 @@
 {
   "name": "ts-element-ui",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "license": "Apache-2.0",
   "author": "sunnanping <sunnanping@126.com>",
@@ -25,6 +25,7 @@
     "test:coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit",
     "prepublish:check": "node scripts/prepublish-check.mjs",
+    "check:dead-props": "node scripts/check-dead-props.mjs",
     "clean": "rimraf packages/*/dist packages/*/es packages/*/lib"
   },
   "devDependencies": {

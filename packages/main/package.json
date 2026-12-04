@@ -1,6 +1,6 @@
 {
   "name": "ts-element-ui",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "ts-element - a TypeScript-first Element Plus compatible Vue 3 component library with minimal dependencies",
   "type": "module",
   "license": "Apache-2.0",
@@ -72,11 +72,11 @@
     }
   },
   "dependencies": {
-    "@ts-element-ui/components": "^1.0.0",
-    "@ts-element-ui/theme-chalk": "^1.0.0",
-    "@ts-element-ui/utils": "^1.0.0",
-    "@ts-element-ui/locale": "^1.0.0",
-    "@ts-element-ui/hooks": "^1.0.0"
+    "@ts-element-ui/components": "^1.0.1",
+    "@ts-element-ui/theme-chalk": "^1.0.1",
+    "@ts-element-ui/utils": "^1.0.1",
+    "@ts-element-ui/locale": "^1.0.1",
+    "@ts-element-ui/hooks": "^1.0.1"
   },
   "scripts": {
     "build": "vite build",

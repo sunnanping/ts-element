@@ -61,3 +61,51 @@
     th, td { border-right: 1px solid var(--ts-border-color-lighter); }
   }
 }
+
+// 固定列（sticky）
+.ts-table {
+  overflow-x: auto;
+
+  &__cell--fixed-left,
+  &__cell--fixed-right {
+    position: sticky;
+    z-index: 2;
+    background-color: var(--ts-bg-color);
+  }
+
+  // 最靠近滚动区的一列显示静态阴影
+  &__cell.is-last-fixed-left::after,
+  &__cell.is-last-fixed-right::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    pointer-events: none;
+  }
+
+  &__cell.is-last-fixed-left::after {
+    right: 0;
+    transform: translateX(100%);
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0));
+  }
+
+  &__cell.is-last-fixed-right::after {
+    left: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(to left, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0));
+  }
+
+  // 表头固定单元格层级高于表体
+  &__header th.ts-table__cell--fixed-left,
+  &__header th.ts-table__cell--fixed-right {
+    z-index: 3;
+    background-color: var(--ts-fill-color-lighter);
+  }
+
+  &__footer td.ts-table__cell--fixed-left,
+  &__footer td.ts-table__cell--fixed-right {
+    z-index: 2;
+    background-color: var(--ts-bg-color);
+  }
+}
