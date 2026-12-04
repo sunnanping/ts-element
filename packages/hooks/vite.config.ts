@@ -4,6 +4,11 @@ import dts from 'vite-plugin-dts'
 
 export default defineConfig({
   plugins: [dts({ rollupTypes: true })],
+  resolve: {
+    alias: {
+      '@ts-element-ui/utils': resolve(__dirname, '../utils/src/index.ts'),
+    },
+  },
   build: {
     lib: {
       entry: resolve(__dirname, 'src/index.ts'),
@@ -12,7 +17,7 @@ export default defineConfig({
       fileName: (format) => format === 'es' ? 'index.js' : 'index.cjs',
     },
     rollupOptions: {
-      external: ['vue'],
+      external: ['vue', '@ts-element-ui/utils'],
     },
   },
 })
