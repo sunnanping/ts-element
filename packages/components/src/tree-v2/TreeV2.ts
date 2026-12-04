@@ -10,6 +10,15 @@ export interface TreeV2NodeRow {
   hasChildren: boolean
 }
 
+/** 懒加载节点方法 */
+export type TreeLoadFunction = (
+  node: TreeNodeData,
+  resolve: (children: TreeNodeData[]) => void
+) => void
+
+/** 节点过滤方法 */
+export type TreeFilterNodeMethod = (query: string, node: TreeNodeData) => boolean
+
 export const treeV2Props = {
   data: {
     type: Array as PropType<TreeNodeData[]>,
@@ -42,6 +51,21 @@ export const treeV2Props = {
   highlightCurrent: {
     type: Boolean,
     default: false,
+  },
+  /** 是否懒加载子节点 */
+  lazy: {
+    type: Boolean,
+    default: false,
+  },
+  /** 懒加载方法 */
+  load: {
+    type: Function as PropType<TreeLoadFunction>,
+    default: undefined,
+  },
+  /** 节点过滤方法 */
+  filterNodeMethod: {
+    type: Function as PropType<TreeFilterNodeMethod>,
+    default: undefined,
   },
   /** 虚拟滚动视口高度 */
   height: {
@@ -128,9 +152,15 @@ export const TreeV2 = defineComponent({
   name: 'TsTreeV2',
   props: treeV2Props,
   emits: treeV2Emits,
-  setup(props, { emit }) {
+  setup(props, { emit, expose }) {
     const expandedKeys = reactive<Set<string | number>>(new Set(props.defaultExpandedKeys))
     const checkedKeys = reactive<Set<string | number>>(new Set(props.defaultCheckedKeys))
+    /** 正在请求子节点的节点 key */
+    const loadingKeys = reactive<Set<string | number>>(new Set())
+    /** 懒加载已返回的子节点（响应式，驱动扁平列表重算） */
+    const loadedChildren = reactive<Map<string | number, TreeNodeData[]>>(new Map())
+    /** 过滤关键词 */
+    const filterQuery = ref('')
     const currentKey = ref<string | number | null>(null)
     const scrollOffset = ref(0)
 
@@ -154,24 +184,69 @@ export const TreeV2 = defineComponent({
       return !!(node as any)[disabledKey.value]
     }
 
+    /** 取节点子集：优先使用懒加载结果 */
+    function getChildren(node: TreeNodeData): TreeNodeData[] {
+      const nodeKey = getUniqueKey.value(node)
+      const loaded = loadedChildren.get(nodeKey)
+      if (loaded) return loaded
+      const children = (node as any)[childrenKey.value] as TreeNodeData[] | undefined
+      return children || []
+    }
+
     function hasChildren(node: TreeNodeData): boolean {
+      const nodeKey = getUniqueKey.value(node)
+      if (loadedChildren.has(nodeKey)) return loadedChildren.get(nodeKey)!.length > 0
       const isLeafExplicit = (node as any)[isLeafKey.value]
       if (isLeafExplicit !== undefined) return !isLeafExplicit
       const children = (node as any)[childrenKey.value] as TreeNodeData[] | undefined
-      return !!(children && children.length > 0)
+      if (children && children.length > 0) return true
+      // 懒加载模式下未知节点先展示展开箭头
+      return props.lazy
     }
 
-    /** 扁平化：按展开状态只收集可见节点 */
+    /** 是否处于过滤状态 */
+    const isFiltering = computed(() => filterQuery.value !== '' && !!props.filterNodeMethod)
+
+    /**
+     * 扁平化：每次依赖（展开状态 / 懒加载子节点 / 过滤词 / data）变化都整体重算，
+     * 保证虚拟滚动的 count 与 totalHeight 始终正确。
+     */
     const flatNodes = computed<TreeV2NodeRow[]>(() => {
       const result: TreeV2NodeRow[] = []
+      const method = props.filterNodeMethod
+      const query = filterQuery.value
+
+      // 过滤模式：只保留命中节点及其祖先链（祖先隐式展开）
+      if (query !== '' && method) {
+        const collectFiltered = (nodes: TreeNodeData[], level: number): boolean => {
+          let anyVisible = false
+          for (const node of nodes) {
+            const nodeKey = getUniqueKey.value(node)
+            const matched = method(query, node)
+            const children = getChildren(node)
+            const insertAt = result.length
+            const childVisible = children.length > 0 ? collectFiltered(children, level + 1) : false
+            if (matched || childVisible) {
+              result.splice(insertAt, 0, { node, level, nodeKey, hasChildren: hasChildren(node) })
+              anyVisible = true
+            } else {
+              result.length = insertAt
+            }
+          }
+          return anyVisible
+        }
+        collectFiltered(props.data, 0)
+        return result
+      }
+
       const walk = (nodes: TreeNodeData[], level: number) => {
         for (const node of nodes) {
           const nodeKey = getUniqueKey.value(node)
           const hasChild = hasChildren(node)
           result.push({ node, level, nodeKey, hasChildren: hasChild })
           if (hasChild && expandedKeys.has(nodeKey)) {
-            const children = (node as any)[childrenKey.value] as TreeNodeData[] | undefined
-            if (children?.length) walk(children, level + 1)
+            const children = getChildren(node)
+            if (children.length) walk(children, level + 1)
           }
         }
       }
@@ -210,6 +285,45 @@ export const TreeV2 = defineComponent({
     function isExpanded(nodeKey: string | number): boolean {
       return expandedKeys.has(nodeKey)
     }
+
+    /** 请求懒加载子节点，resolve 后插入扁平列表并自动展开 */
+    function requestChildren(node: TreeNodeData, nodeKey: string | number) {
+      const loadFn = props.load
+      if (!loadFn) {
+        toggleExpand(nodeKey)
+        return
+      }
+      if (loadingKeys.has(nodeKey)) return
+      loadingKeys.add(nodeKey)
+      loadFn(node, (children) => {
+        loadingKeys.delete(nodeKey)
+        const list = children || []
+        loadedChildren.set(nodeKey, list)
+        // 同步写入原始字段，便于查找 / 级联选中复用
+        ;(node as any)[childrenKey.value] = list
+        if (!expandedKeys.has(nodeKey)) {
+          expandedKeys.add(nodeKey)
+          emit('nodeExpand', node)
+        }
+      })
+    }
+
+    /** 点击展开箭头：懒加载未命中时先请求，否则直接切换展开 */
+    function handleExpandClick(row: TreeV2NodeRow) {
+      if (loadingKeys.has(row.nodeKey) || !row.hasChildren) return
+      if (props.lazy && !loadedChildren.has(row.nodeKey) && getChildren(row.node).length === 0) {
+        requestChildren(row.node, row.nodeKey)
+        return
+      }
+      toggleExpand(row.nodeKey)
+    }
+
+    /** 过滤节点，query 为空恢复原状 */
+    function filter(query: string) {
+      filterQuery.value = query
+    }
+
+    expose({ filter })
 
     /** 级联：选中节点+所有后代 */
     function checkNodeAndDescendants(nodeKey: string | number) {
@@ -332,7 +446,9 @@ export const TreeV2 = defineComponent({
               const row = vitem.row!
               const labelText = (row.node as any)[labelKey.value] || ''
               const nodeDisabled = isNodeDisabled(row.node)
-              const expanded = isExpanded(row.nodeKey)
+              // 过滤时命中节点的祖先恒为展开态
+              const expanded = isFiltering.value ? row.hasChildren : isExpanded(row.nodeKey)
+              const loading = loadingKeys.has(row.nodeKey)
               const checkedState = {
                 checked: computeNodeCheckedState(row.nodeKey).checked,
                 indeterminate: computeNodeCheckedState(row.nodeKey).indeterminate,
@@ -349,12 +465,11 @@ export const TreeV2 = defineComponent({
                     {
                       'is-expanded': expanded,
                       'is-leaf': !row.hasChildren,
+                      'is-loading': loading,
                     },
                   ],
                   style: { width: `${indent + 16}px` },
-                  onClick: () => {
-                    if (row.hasChildren) toggleExpand(row.nodeKey)
-                  },
+                  onClick: () => handleExpandClick(row),
                 }, row.hasChildren ? [h('i', { class: 'ts-icon-ArrowRight' })] : undefined)
               )
 

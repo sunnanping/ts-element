@@ -1,6 +1,6 @@
 {
   "name": "@ts-element-ui/locale",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "ts-element - i18n locale packs for the ts-element Vue 3 component library",
   "type": "module",
   "license": "Apache-2.0",

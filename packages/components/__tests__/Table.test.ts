@@ -281,4 +281,150 @@ describe('Table', () => {
     const firstRowCells = wrapper.findAll('.ts-table__row')[0].findAll('td')
     expect(firstRowCells[1].attributes('style')).toContain('left: 100px')
   })
+
+  describe('tree data', () => {
+    const treeColumns = [{ prop: 'name', label: 'Name' }]
+    const treeData = [
+      { id: 1, name: 'Parent', children: [{ id: 2, name: 'Child' }] },
+    ]
+
+    it('renders child rows after expanding a tree row', async () => {
+      const wrapper = mount(Table, { props: { columns: treeColumns, data: treeData, rowKey: 'id' } })
+      expect(wrapper.findAll('.ts-table__row').length).toBe(1)
+      expect(wrapper.text()).not.toContain('Child')
+
+      await wrapper.find('.ts-table__tree-expand').trigger('click')
+
+      expect(wrapper.findAll('.ts-table__row').length).toBe(2)
+      expect(wrapper.text()).toContain('Child')
+      expect(wrapper.emitted('expand-change')).toBeTruthy()
+    })
+
+    it('expands all tree rows with defaultExpandAll', () => {
+      const wrapper = mount(Table, {
+        props: { columns: treeColumns, data: treeData, rowKey: 'id', defaultExpandAll: true },
+      })
+      expect(wrapper.findAll('.ts-table__row').length).toBe(2)
+      expect(wrapper.text()).toContain('Child')
+    })
+
+    it('supports custom treeProps.children field and indentation', () => {
+      const customData = [{ id: 1, name: 'P', sub: [{ id: 2, name: 'C' }] }]
+      const wrapper = mount(Table, {
+        props: {
+          columns: treeColumns,
+          data: customData,
+          rowKey: 'id',
+          treeProps: { children: 'sub' },
+          defaultExpandAll: true,
+        },
+      })
+      expect(wrapper.findAll('.ts-table__row').length).toBe(2)
+      const childCell = wrapper.findAll('.ts-table__row')[1].findAll('td')[0]
+      expect(childCell.attributes('style')).toContain('padding-left: 24px')
+    })
+  })
+
+  describe('spanMethod', () => {
+    it('merges adjacent cells when colspan is greater than 1', () => {
+      const spanColumns = [
+        { prop: 'a', label: 'A' },
+        { prop: 'b', label: 'B' },
+        { prop: 'c', label: 'C' },
+      ]
+      const wrapper = mount(Table, {
+        props: {
+          columns: spanColumns,
+          data: [{ a: 1, b: 2, c: 3 }],
+          spanMethod: ({ rowIndex, columnIndex }: any) =>
+            rowIndex === 0 && columnIndex === 0 ? { colspan: 2 } : { rowspan: 1, colspan: 1 },
+        },
+      })
+      const cells = wrapper.findAll('.ts-table__row')[0].findAll('td')
+      expect(cells.length).toBe(2)
+      expect(cells[0].attributes('colspan')).toBe('2')
+    })
+
+    it('does not render a cell when rowspan or colspan is 0', () => {
+      const spanColumns = [
+        { prop: 'a', label: 'A' },
+        { prop: 'b', label: 'B' },
+      ]
+      const wrapper = mount(Table, {
+        props: {
+          columns: spanColumns,
+          data: [{ a: 1, b: 2 }, { a: 3, b: 4 }],
+          spanMethod: ({ rowIndex, columnIndex }: any) =>
+            rowIndex === 1 && columnIndex === 0 ? { rowspan: 0, colspan: 0 } : undefined,
+        },
+      })
+      const rowCells = wrapper.findAll('.ts-table__row')
+      expect(rowCells[0].findAll('td').length).toBe(2)
+      expect(rowCells[1].findAll('td').length).toBe(1)
+    })
+  })
+
+  describe('grouped header', () => {
+    it('renders parent th with correct colspan and leaf headers', () => {
+      const multiColumns = [
+        { label: 'Group', children: [{ prop: 'a', label: 'A' }, { prop: 'b', label: 'B' }] },
+        { prop: 'c', label: 'C' },
+      ]
+      const wrapper = mount(Table, {
+        props: { columns: multiColumns, data: [{ a: 1, b: 2, c: 3 }] },
+      })
+      const headers = wrapper.findAll('th')
+      expect(headers.length).toBe(4)
+      const groupHeader = headers.find((header) => header.text().includes('Group'))!
+      expect(groupHeader.attributes('colspan')).toBe('2')
+      expect(wrapper.findAll('.ts-table__row')[0].findAll('td').length).toBe(3)
+    })
+
+    it('only renders sort and selection controls on leaf headers', () => {
+      const multiColumns = [
+        { label: 'Group', children: [
+          { prop: 'a', label: 'A', sortable: true },
+          { prop: 'b', label: 'B' },
+        ] },
+        { type: 'selection' as const },
+      ]
+      const wrapper = mount(Table, { props: { columns: multiColumns, data: [{ a: 1, b: 2 }] } })
+      const headers = wrapper.findAll('th')
+      expect(headers.length).toBe(4)
+      // 父表头不带排序控件
+      expect(headers[0].findAll('.ts-table__sort-caret').length).toBe(0)
+      // 叶子列表头带排序控件
+      const leafA = headers.find((header) => header.text().includes('A'))!
+      expect(leafA.findAll('.ts-table__sort-caret').length).toBe(2)
+      // 选择列只出现在最底层
+      expect(wrapper.findAll('thead .ts-table__select-all').length).toBe(1)
+    })
+  })
+
+  describe('resizable columns', () => {
+    const resizeColumns = [
+      { prop: 'a', label: 'A', width: 100 },
+      { prop: 'b', label: 'B', width: 80 },
+    ]
+
+    it('renders resize handles for every leaf header when resizable', () => {
+      const wrapper = mount(Table, { props: { columns: resizeColumns, data: [{ a: 1, b: 2 }], resizable: true } })
+      expect(wrapper.findAll('.ts-table__resize-handle').length).toBe(2)
+    })
+
+    it('updates the column width while dragging and clamps to 40px', async () => {
+      const wrapper = mount(Table, { props: { columns: resizeColumns, data: [{ a: 1, b: 2 }], resizable: true } })
+      const handle = wrapper.findAll('.ts-table__resize-handle')[0]
+      ;(handle.element as HTMLElement).dispatchEvent(new MouseEvent('mousedown', { clientX: 100, bubbles: true }))
+      document.dispatchEvent(new MouseEvent('mousemove', { clientX: 150 }))
+      await wrapper.vm.$nextTick()
+      expect(wrapper.findAll('th')[0].attributes('style')).toContain('width: 150px')
+
+      document.dispatchEvent(new MouseEvent('mousemove', { clientX: -500 }))
+      await wrapper.vm.$nextTick()
+      expect(wrapper.findAll('th')[0].attributes('style')).toContain('width: 40px')
+
+      document.dispatchEvent(new MouseEvent('mouseup'))
+    })
+  })
 })

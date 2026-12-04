@@ -1,5 +1,5 @@
 import type { App, PropType, ExtractPropTypes, VNode } from 'vue'
-import { defineComponent, h, ref, shallowRef, computed, watch, reactive, nextTick } from 'vue'
+import { defineComponent, h, ref, shallowRef, computed, watch, reactive, onUnmounted } from 'vue'
 
 export interface TableColumn {
   prop?: string
@@ -14,6 +14,23 @@ export interface TableColumn {
   type?: 'selection' | 'index' | 'expand' | 'tag' | 'progress'
   formatter?: (row: Record<string, unknown>, column: TableColumn, cellValue: unknown, index: number) => string | VNode
   children?: TableColumn[]
+}
+
+export interface TreeProps {
+  children?: string
+  hasChildren?: string
+}
+
+export interface SpanMethodPayload {
+  row: Record<string, unknown>
+  column: TableColumn
+  rowIndex: number
+  columnIndex: number
+}
+
+export interface SpanMethodResult {
+  rowspan?: number
+  colspan?: number
 }
 
 export type TableSize = 'large' | 'default' | 'small'
@@ -55,6 +72,22 @@ export const tableProps = {
   rowKey: {
     type: [String, Function] as PropType<string | ((row: Record<string, unknown>) => string | number)>,
     default: '',
+  },
+  treeProps: {
+    type: Object as PropType<TreeProps>,
+    default: () => ({}),
+  },
+  defaultExpandAll: {
+    type: Boolean,
+    default: false,
+  },
+  spanMethod: {
+    type: Function as PropType<(data: SpanMethodPayload) => SpanMethodResult | undefined>,
+    default: undefined,
+  },
+  resizable: {
+    type: Boolean,
+    default: false,
   },
   rowStyle: {
     type: [Object, Function] as PropType<Record<string, string> | ((row: Record<string, unknown>, index: number) => Record<string, string>)>,
@@ -104,6 +137,28 @@ export const tableProps = {
 
 export type TableProps = ExtractPropTypes<typeof tableProps>
 
+interface VisibleRow {
+  row: Record<string, unknown>
+  key: string | number
+  level: number
+  hasChildren: boolean
+  expanded: boolean
+  index: number
+}
+
+interface HeaderCell {
+  col: TableColumn
+  depth: number
+  colspan: number
+  rowspan: number
+  colIndex: number
+}
+
+interface CellSpan {
+  rowspan: number
+  colspan: number
+}
+
 export const Table = defineComponent({
   name: 'TsTable',
   props: tableProps,
@@ -114,7 +169,7 @@ export const Table = defineComponent({
     const expandedRows = reactive<Set<string | number>>(new Set())
     const sortState = reactive<Record<string, 'ascending' | 'descending' | null>>({})
 
-    // 扁平化列
+    // 扁平化列（叶子列）
     const flatColumns = computed(() => {
       const flatten = (cols: TableColumn[]): TableColumn[] => {
         const result: TableColumn[] = []
@@ -193,11 +248,180 @@ export const Table = defineComponent({
       return info.side === 'left' ? { left: `${info.offset}px` } : { right: `${info.offset}px` }
     }
 
-    const getRowKey = (row: Record<string, unknown>, index: number): string | number => {
-      if (!props.rowKey) return index
-      if (typeof props.rowKey === 'function') return props.rowKey(row)
-      return String(row[props.rowKey] ?? index)
+    // 树形配置
+    const childrenField = computed(() => props.treeProps?.children || 'children')
+    const hasChildrenField = computed(() => props.treeProps?.hasChildren || 'hasChildren')
+
+    const getChildRows = (row: Record<string, unknown>): Record<string, unknown>[] => {
+      const value = row[childrenField.value]
+      return Array.isArray(value) ? (value as Record<string, unknown>[]) : []
     }
+
+    const computeHasChildren = (row: Record<string, unknown>): boolean => {
+      if (getChildRows(row).length > 0) return true
+      return Boolean(row[hasChildrenField.value])
+    }
+
+    const resolveRowKey = (row: Record<string, unknown>, fallback: string | number): string | number => {
+      if (!props.rowKey) return fallback
+      if (typeof props.rowKey === 'function') return props.rowKey(row)
+      return String(row[props.rowKey] ?? fallback)
+    }
+
+    // 无 rowKey 时使用与树形路径一致的字符串索引作为兜底 key
+    const getRowKey = (row: Record<string, unknown>, index: number): string | number => resolveRowKey(row, String(index))
+
+    // 可见行（树形展开后扁平化的结果）
+    const visibleRows = computed<VisibleRow[]>(() => {
+      const result: VisibleRow[] = []
+      const walk = (rows: Record<string, unknown>[], level: number, parentPath: string) => {
+        rows.forEach((row, i) => {
+          const path = parentPath === '' ? `${i}` : `${parentPath}-${i}`
+          const key = resolveRowKey(row, path)
+          const hasChildren = computeHasChildren(row)
+          const expanded = expandedRows.has(key)
+          result.push({ row, key, level, hasChildren, expanded, index: result.length })
+          if (expanded && hasChildren) {
+            const children = getChildRows(row)
+            if (children.length > 0) walk(children, level + 1, path)
+          }
+        })
+      }
+      walk(props.data, 0, '')
+      return result
+    })
+
+    const isTreeTable = computed(() => visibleRows.value.some((item) => item.hasChildren))
+
+    // defaultExpandAll：初始化展开所有含子节点的行
+    watch(
+      () => [props.data, props.defaultExpandAll, props.rowKey, props.treeProps] as const,
+      () => {
+        if (!props.defaultExpandAll) return
+        const walk = (rows: Record<string, unknown>[], parentPath: string) => {
+          rows.forEach((row, i) => {
+            const path = parentPath === '' ? `${i}` : `${parentPath}-${i}`
+            const children = getChildRows(row)
+            if (children.length > 0) {
+              expandedRows.add(resolveRowKey(row, path))
+              walk(children, path)
+            }
+          })
+        }
+        walk(props.data, '')
+      },
+      { immediate: true }
+    )
+
+    const toggleTreeExpand = (item: VisibleRow) => {
+      if (expandedRows.has(item.key)) {
+        expandedRows.delete(item.key)
+      } else {
+        expandedRows.add(item.key)
+      }
+      emit('expand-change', item.row, Array.from(expandedRows))
+    }
+
+    // 多级表头
+    const countLeaf = (col: TableColumn): number =>
+      col.children && col.children.length > 0
+        ? col.children.reduce((sum, child) => sum + countLeaf(child), 0)
+        : 1
+
+    const getMaxHeaderDepth = (cols: TableColumn[]): number => {
+      let max = 0
+      for (const col of cols) {
+        const depth = col.children && col.children.length > 0 ? 1 + getMaxHeaderDepth(col.children) : 1
+        if (depth > max) max = depth
+      }
+      return max
+    }
+
+    const headerRows = computed<HeaderCell[][]>(() => {
+      const cols = props.columns
+      if (cols.length === 0) return []
+      const maxDepth = getMaxHeaderDepth(cols)
+      const rows: HeaderCell[][] = Array.from({ length: maxDepth }, () => [])
+      let flatIndex = 0
+      const walk = (list: TableColumn[], depth: number) => {
+        for (const col of list) {
+          if (col.children && col.children.length > 0) {
+            rows[depth].push({ col, depth, colspan: countLeaf(col), rowspan: 1, colIndex: -1 })
+            walk(col.children, depth + 1)
+          } else {
+            rows[depth].push({ col, depth, colspan: 1, rowspan: maxDepth - depth, colIndex: flatIndex })
+            flatIndex += 1
+          }
+        }
+      }
+      walk(cols, 0)
+      return rows
+    })
+
+    // 列宽拖拽（仅维护本地宽度状态，不修改用户 columns）
+    const columnWidths = reactive<Record<number, number>>({})
+    const getWidthValue = (colIndex: number, col: TableColumn): string | number | undefined => {
+      if (colIndex >= 0 && columnWidths[colIndex] !== undefined) return `${columnWidths[colIndex]}px`
+      if (col.width === undefined) return undefined
+      return typeof col.width === 'number' ? `${col.width}px` : col.width
+    }
+
+    let cleanupResize: (() => void) | null = null
+    const handleResizeStart = (event: MouseEvent, cell: HeaderCell) => {
+      event.stopPropagation()
+      event.preventDefault()
+      if (cell.colIndex < 0) return
+      const colIndex = cell.colIndex
+      const startX = event.clientX
+      const startWidth = (columnWidths[colIndex] ?? toPixel(cell.col.width)) || 100
+      const onMove = (moveEvent: MouseEvent) => {
+        columnWidths[colIndex] = Math.max(40, startWidth + (moveEvent.clientX - startX))
+      }
+      const onUp = () => {
+        document.removeEventListener('mousemove', onMove)
+        document.removeEventListener('mouseup', onUp)
+        cleanupResize = null
+      }
+      cleanupResize?.()
+      document.addEventListener('mousemove', onMove)
+      document.addEventListener('mouseup', onUp)
+      cleanupResize = () => {
+        document.removeEventListener('mousemove', onMove)
+        document.removeEventListener('mouseup', onUp)
+      }
+    }
+    onUnmounted(() => cleanupResize?.())
+
+    // 合并单元格：预计算 span 网格，被覆盖的格子不再渲染
+    const spanGrid = computed<Record<number, Record<number, CellSpan>>>(() => {
+      const grid: Record<number, Record<number, CellSpan>> = {}
+      if (!props.spanMethod) return grid
+      const rows = visibleRows.value
+      const cols = flatColumns.value
+      const covered: boolean[][] = rows.map(() => cols.map(() => false))
+      for (let r = 0; r < rows.length; r += 1) {
+        for (let c = 0; c < cols.length; c += 1) {
+          if (covered[r][c]) continue
+          const span = props.spanMethod({ row: rows[r].row, column: cols[c], rowIndex: r, columnIndex: c })
+          const rowspan = span?.rowspan ?? 1
+          const colspan = span?.colspan ?? 1
+          if (rowspan <= 0 || colspan <= 0) {
+            covered[r][c] = true
+            continue
+          }
+          for (let dr = 0; dr < rowspan; dr += 1) {
+            for (let dc = 0; dc < colspan; dc += 1) {
+              if (dr === 0 && dc === 0) continue
+              const target = covered[r + dr]
+              if (target && c + dc < cols.length) target[c + dc] = true
+            }
+          }
+          if (!grid[r]) grid[r] = {}
+          grid[r][c] = { rowspan, colspan }
+        }
+      }
+      return grid
+    })
 
     const handleRowClick = (row: Record<string, unknown>, index: number, event: MouseEvent) => {
       emit('row-click', row, event, index)
@@ -294,8 +518,123 @@ export const Table = defineComponent({
       return h('span', null, getCellValue(row, column) as any)
     }
 
+    const renderTreeArrow = (item: VisibleRow): VNode => {
+      if (item.hasChildren) {
+        return h('i', {
+          class: ['ts-table__tree-expand', item.expanded && 'is-expanded'],
+          role: 'button',
+          tabindex: 0,
+          onClick: (e: MouseEvent) => {
+            e.stopPropagation()
+            toggleTreeExpand(item)
+          },
+        })
+      }
+      return h('span', { class: 'ts-table__tree-placeholder' })
+    }
+
+    const renderHeaderCell = (cell: HeaderCell, key: number): VNode => {
+      const { col } = cell
+      const isLeaf = cell.colIndex >= 0
+      const align = col.headerAlign ?? col.align ?? 'left'
+      const style: Record<string, string | number> = {}
+      const width = getWidthValue(cell.colIndex, col)
+      if (width !== undefined) style.width = width
+      if (col.minWidth !== undefined) {
+        style.minWidth = typeof col.minWidth === 'number' ? `${col.minWidth}px` : col.minWidth
+      }
+      if (isLeaf) Object.assign(style, getFixedCellStyle(cell.colIndex))
+
+      const showSort = isLeaf && !!col.sortable && !!col.prop
+
+      return h(
+        'th',
+        {
+          key,
+          colspan: cell.colspan,
+          rowspan: cell.rowspan,
+          class: [
+            'ts-table__cell',
+            `ts-table__cell--${align}`,
+            showSort && 'ts-table__cell--sortable',
+            ...(isLeaf ? getFixedCellClasses(cell.colIndex) : []),
+            col.children && col.children.length > 0 ? 'ts-table__cell--group' : undefined,
+            col.class,
+          ],
+          style,
+          onClick: () => {
+            if (isLeaf) handleSort(col)
+          },
+        },
+        h('div', { class: 'ts-table__cell-inner' }, [
+          isLeaf && col.type === 'selection'
+            ? h('input', {
+                type: 'checkbox',
+                class: 'ts-table__select-all',
+                'aria-label': '全选',
+                checked: isAllSelected.value,
+                onChange: (e: Event) => handleSelectAll((e.target as HTMLInputElement).checked),
+              })
+            : col.label,
+          showSort
+            ? h(
+                'span',
+                {
+                  class: ['ts-table__sort-caret', 'ascending', sortState[col.prop ?? ''] === 'ascending' && 'is-active'],
+                },
+                '▲'
+              )
+            : null,
+          showSort
+            ? h(
+                'span',
+                {
+                  class: ['ts-table__sort-caret', 'descending', sortState[col.prop ?? ''] === 'descending' && 'is-active'],
+                },
+                '▼'
+              )
+            : null,
+          props.resizable && isLeaf
+            ? h('span', {
+                class: 'ts-table__resize-handle',
+                onMousedown: (e: MouseEvent) => handleResizeStart(e, cell),
+                onClick: (e: MouseEvent) => e.stopPropagation(),
+              })
+            : null,
+        ])
+      )
+    }
+
+    const renderBodyCell = (item: VisibleRow, col: TableColumn, colIndex: number, span: CellSpan | undefined): VNode => {
+      const style: Record<string, string> = { ...getFixedCellStyle(colIndex) }
+      const showTreeArrow = isTreeTable.value && colIndex === 0
+      if (showTreeArrow) {
+        style.paddingLeft = `${item.level * 16 + 8}px`
+      }
+
+      const children: (VNode | string | null)[] = []
+      if (showTreeArrow) children.push(renderTreeArrow(item))
+      children.push(renderCell(item.row, col, item.index))
+
+      const attrs: Record<string, unknown> = {
+        class: [
+          'ts-table__cell',
+          `ts-table__cell--${col.align ?? 'left'}`,
+          ...getFixedCellClasses(colIndex),
+          col.class,
+        ],
+        style,
+      }
+      if (span && span.rowspan > 1) attrs.rowspan = span.rowspan
+      if (span && span.colspan > 1) attrs.colspan = span.colspan
+
+      return h('td', attrs, children)
+    }
+
     return () => {
       const cols = flatColumns.value
+      const rows = visibleRows.value
+      const hasExpandColumn = cols.some((col) => col.type === 'expand')
 
       return h(
         'div',
@@ -307,6 +646,8 @@ export const Table = defineComponent({
               'ts-table--stripe': props.stripe,
               [`ts-table--${props.size}`]: props.size !== 'default',
               'ts-table--fit': props.fit,
+              'ts-table--tree': isTreeTable.value,
+              'ts-table--resizable': props.resizable,
             },
           ],
           style: props.height !== undefined ? { height: typeof props.height === 'number' ? `${props.height}px` : props.height } : undefined,
@@ -336,68 +677,11 @@ export const Table = defineComponent({
                 ? h(
                     'thead',
                     { class: 'ts-table__header' },
-                    h(
-                      'tr',
-                      null,
-                      cols.map((col, colIndex) =>
-                        h(
-                          'th',
-                          {
-                            class: [
-                              'ts-table__cell',
-                              `ts-table__cell--${col.align ?? col.headerAlign ?? 'left'}`,
-                              col.sortable && 'ts-table__cell--sortable',
-                              ...getFixedCellClasses(colIndex),
-                              col.class,
-                            ],
-                            style: {
-                              width: col.width !== undefined ? (typeof col.width === 'number' ? `${col.width}px` : col.width) : undefined,
-                              minWidth: col.minWidth !== undefined ? (typeof col.minWidth === 'number' ? `${col.minWidth}px` : col.minWidth) : undefined,
-                              ...getFixedCellStyle(colIndex),
-                            },
-                            onClick: () => handleSort(col),
-                          },
-                          [
-                            h('div', { class: 'ts-table__cell-inner' }, [
-                              col.type === 'selection'
-                                ? h('input', {
-                                    type: 'checkbox',
-                                    class: 'ts-table__select-all',
-                                    'aria-label': '全选',
-                                    checked: isAllSelected.value,
-                                    onChange: (e: Event) =>
-                                      handleSelectAll((e.target as HTMLInputElement).checked),
-                                  })
-                                : col.label,
-                              col.sortable && col.prop
-                                ? h(
-                                    'span',
-                                    {
-                                      class: [
-                                        'ts-table__sort-caret',
-                                        'ascending',
-                                        sortState[col.prop] === 'ascending' && 'is-active',
-                                      ],
-                                    },
-                                    '▲'
-                                  )
-                                : null,
-                              col.sortable && col.prop
-                                ? h(
-                                    'span',
-                                    {
-                                      class: [
-                                        'ts-table__sort-caret',
-                                        'descending',
-                                        sortState[col.prop] === 'descending' && 'is-active',
-                                      ],
-                                    },
-                                    '▼'
-                                  )
-                                : null,
-                            ]),
-                          ]
-                        )
+                    headerRows.value.map((rowCells, rowIndex) =>
+                      h(
+                        'tr',
+                        { key: rowIndex },
+                        rowCells.map((cell, cellIndex) => renderHeaderCell(cell, cellIndex))
                       )
                     )
                   )
@@ -407,7 +691,7 @@ export const Table = defineComponent({
               h(
                 'tbody',
                 { class: 'ts-table__body' },
-                props.data.length === 0
+                rows.length === 0
                   ? h('tr', null, [
                       h('td', {
                         class: 'ts-table__empty',
@@ -416,8 +700,10 @@ export const Table = defineComponent({
                         h('div', { class: 'ts-table__empty-text' }, props.emptyText),
                       ]),
                     ])
-                  : props.data.map((row, index) => {
-                      const key = getRowKey(row, index)
+                  : rows.map((item) => {
+                      const row = item.row
+                      const index = item.index
+                      const key = item.key
                       const rowStyle = props.rowStyle
                         ? typeof props.rowStyle === 'function'
                           ? props.rowStyle(row, index)
@@ -431,6 +717,17 @@ export const Table = defineComponent({
                       const isCurrentRow = props.highlightCurrentRow && currentRow.value === row
                       const isExpanded = expandedRows.has(key)
 
+                      const cells = cols
+                        .map((col, colIndex) => {
+                          if (props.spanMethod) {
+                            const span = spanGrid.value[index]?.[colIndex]
+                            if (!span) return null
+                            return renderBodyCell(item, col, colIndex, span)
+                          }
+                          return renderBodyCell(item, col, colIndex, undefined)
+                        })
+                        .filter((cell): cell is VNode => cell !== null)
+
                       return [
                         h(
                           'tr',
@@ -440,30 +737,17 @@ export const Table = defineComponent({
                               'ts-table__row',
                               props.stripe && index % 2 === 1 && 'ts-table__row--stripe',
                               isCurrentRow && 'ts-table__row--current',
+                              item.level > 0 && 'ts-table__row--child',
                               rowClass,
                             ],
                             style: rowStyle,
                             onClick: (e: MouseEvent) => handleRowClick(row, index, e),
                             onDblclick: (e: MouseEvent) => handleRowDblclick(row, index, e),
                           },
-                          cols.map((col, colIndex) =>
-                            h(
-                              'td',
-                              {
-                                class: [
-                                  'ts-table__cell',
-                                  `ts-table__cell--${col.align ?? 'left'}`,
-                                  ...getFixedCellClasses(colIndex),
-                                  col.class,
-                                ],
-                                style: getFixedCellStyle(colIndex),
-                              },
-                              [renderCell(row, col, index)]
-                            )
-                          )
+                          cells
                         ),
-                        // Expand row
-                        isExpanded
+                        // Expand row（仅存在 expand 列且提供了 expand 插槽时渲染）
+                        isExpanded && hasExpandColumn && slots.expand
                           ? h(
                               'tr',
                               { key: `${key}-expand` },
@@ -471,7 +755,7 @@ export const Table = defineComponent({
                                 h('td', {
                                   class: 'ts-table__expand-wrapper',
                                   colspan: cols.length,
-                                }, (slots.expand?.({ row, index }) ?? []).filter(Boolean)),
+                                }, slots.expand({ row, index }).filter(Boolean)),
                               ]
                             )
                           : null,
