@@ -55,3 +55,4 @@ vitest-out.txt
 playwright-report/
 test-results/
 blob-report/
+/artifacts/

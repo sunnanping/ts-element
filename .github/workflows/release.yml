@@ -67,16 +67,22 @@ jobs:
         cat CHANGELOG.md >> $GITHUB_OUTPUT
         echo "EOF" >> $GITHUB_OUTPUT
 
+    # 打包成 6 个 tgz 再上传：action-gh-release 上传时会拍平为文件名，
+    # 直接上传各包 dist/** 会产生多个同名的 index.js/index.cjs/index.d.ts，
+    # 触发 overwrite 删除逻辑并返回 404（delete-a-release-asset Not Found）。
+    - name: Pack tarballs
+      run: |
+        mkdir -p artifacts
+        for pkg in utils hooks locale theme-chalk components main; do
+          ( cd "packages/$pkg" && npm pack --pack-destination "$GITHUB_WORKSPACE/artifacts" )
+        done
+        ls -lh artifacts
+
     - name: Create GitHub Release
       uses: softprops/action-gh-release@v2
       with:
         files: |
-          packages/main/dist/**
-          packages/components/dist/**
-          packages/theme-chalk/dist/**
-          packages/utils/dist/**
-          packages/locale/dist/**
-          packages/hooks/dist/**
+          artifacts/*.tgz
           README.md
           CHANGELOG.md
         body: ${{ steps.changelog.outputs.changelog }}
