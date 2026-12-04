@@ -1,0 +1,75 @@
+/**
+ * TSElement - Mention 提及 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-mention {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+
+  &__anchor {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
+  &__input {
+    width: 100%;
+    min-height: 80px;
+    padding: 8px 12px;
+    border: 1px solid var(--ts-border-color);
+    border-radius: $border-radius-base;
+    background-color: var(--ts-bg-color);
+    color: var(--ts-text-color-regular);
+    font-family: inherit;
+    font-size: $font-size-base;
+    line-height: 1.6;
+    outline: none;
+    resize: vertical;
+    transition: $transition-base;
+
+    &:focus { border-color: var(--ts-color-primary); }
+
+    &:disabled {
+      background-color: var(--ts-fill-color-light);
+      cursor: not-allowed;
+    }
+  }
+
+  &__popper {
+    position: fixed;
+    z-index: 2000;
+    background-color: var(--ts-bg-color);
+    border: 1px solid var(--ts-border-color-lighter);
+    border-radius: $border-radius-base;
+    box-shadow: var(--ts-box-shadow-light);
+  }
+}
+
+.ts-mention-panel {
+  &__list {
+    min-width: 180px;
+    max-height: 220px;
+    margin: 0;
+    padding: 4px 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  &__item {
+    padding: 6px 12px;
+    font-size: $font-size-base;
+    color: var(--ts-text-color-regular);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover,
+    &.is-active {
+      color: var(--ts-color-primary);
+      background-color: var(--ts-fill-color-light);
+    }
+  }
+}

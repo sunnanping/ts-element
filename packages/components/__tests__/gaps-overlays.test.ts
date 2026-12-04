@@ -222,7 +222,7 @@ describe('DatePicker gaps', () => {
   it('opens native inputs for each type', async () => {
     const types = ['date', 'datetime', 'month', 'year', 'week', 'foo'] as const
     for (const type of types) {
-      const wrapper = mount(DatePicker, { props: { type: type as never, modelValue: new Date(2024, 0, 2) } })
+      const wrapper = mount(DatePicker, { props: { type: type as never, modelValue: new Date(2024, 0, 2), native: true } })
       await wrapper.find('.ts-date-picker__wrapper').trigger('click')
       expect(wrapper.find('.ts-date-picker__native').attributes('type')).toBe(
         type === 'datetime' ? 'datetime-local' : type === 'month' ? 'month' : type === 'week' ? 'week' : 'date'
@@ -232,18 +232,18 @@ describe('DatePicker gaps', () => {
   })
 
   it('parses valid, empty and invalid input values', async () => {
-    const wrapper = mount(DatePicker, { props: { type: 'datetime' } })
+    const wrapper = mount(DatePicker, { props: { type: 'datetime', native: true } })
     await wrapper.find('.ts-date-picker__wrapper').trigger('click')
     const input = wrapper.find('.ts-date-picker__native')
     await input.setValue('2024-01-02T10:30:00')
     expect(wrapper.emitted('update:modelValue')?.[0][0]).toBeInstanceOf(Date)
 
-    const empty = mount(DatePicker, { props: { type: 'date' } })
+    const empty = mount(DatePicker, { props: { type: 'date', native: true } })
     await empty.find('.ts-date-picker__wrapper').trigger('click')
     await empty.find('.ts-date-picker__native').setValue('')
     expect(empty.emitted('update:modelValue')?.[0]).toEqual([null])
 
-    const invalid = mount(DatePicker, { props: { type: 'date' } })
+    const invalid = mount(DatePicker, { props: { type: 'date', native: true } })
     await invalid.find('.ts-date-picker__wrapper').trigger('click')
     await invalid.find('.ts-date-picker__native').setValue('not-a-date')
     expect(invalid.emitted('update:modelValue')?.[0]).toEqual([null])
@@ -253,9 +253,9 @@ describe('DatePicker gaps', () => {
     const partial = mount(DatePicker, {
       props: { type: 'daterange', modelValue: [new Date(2024, 0, 2), null] },
     })
-    expect(partial.find('.ts-date-picker__selected').text()).toContain('结束日期')
-    const emptyRange = mount(DatePicker, { props: { type: 'daterange', modelValue: [null, null] } })
-    expect(emptyRange.find('.ts-date-picker__selected').text()).toBe('开始日期 ~ 结束日期')
+    expect((partial.find('.ts-date-picker__input').element as HTMLInputElement).value).toContain('结束日期')
+    const emptyRange = mount(DatePicker, { props: { type: 'daterange', modelValue: [null, null], native: true } })
+    expect((emptyRange.find('.ts-date-picker__input').element as HTMLInputElement).placeholder).toBe('开始日期 ~ 结束日期')
     await emptyRange.find('.ts-date-picker__wrapper').trigger('click')
     await emptyRange.findAll('.ts-date-picker__native')[0].setValue('2024-01-02')
     await emptyRange.findAll('.ts-date-picker__native')[1].setValue('2024-01-05')
@@ -277,13 +277,14 @@ describe('DatePicker gaps', () => {
     const nonArray = mount(DatePicker, {
       props: { type: 'daterange', modelValue: new Date(2024, 0, 2) },
     })
-    expect(nonArray.find('.ts-date-picker__selected').text()).toBe('开始日期 ~ 结束日期')
+    expect((nonArray.find('.ts-date-picker__input').element as HTMLInputElement).placeholder).toBe('开始日期 ~ 结束日期')
 
     const noStart = mount(DatePicker, {
       props: { type: 'daterange', modelValue: [null, new Date(2024, 0, 2)] },
     })
-    expect(noStart.find('.ts-date-picker__selected').text()).toContain('开始日期')
-    expect(noStart.find('.ts-date-picker__selected').text()).not.toContain('结束日期')
+    const noStartValue = (noStart.find('.ts-date-picker__input').element as HTMLInputElement).value
+    expect(noStartValue).toContain('开始日期')
+    expect(noStartValue).not.toContain('结束日期')
   })
 
   it('clears ranges and ignores disabled toggles', async () => {
@@ -385,11 +386,12 @@ describe('DateTimePicker gaps', () => {
 
 describe('TimePicker gaps', () => {
   it('normalises HH:mm values and renders ranges', async () => {
-    const wrapper = mount(TimePicker, { props: { modelValue: '10:30' } })
+    // v1.1 起默认使用自绘面板，此处验证原生模式下的格式化与归一化行为
+    const wrapper = mount(TimePicker, { props: { modelValue: '10:30', native: true } })
     expect((wrapper.find('input').element as HTMLInputElement).value).toBe('10:30:00')
-    const empty = mount(TimePicker)
+    const empty = mount(TimePicker, { props: { native: true } })
     expect((empty.find('input').element as HTMLInputElement).value).toBe('')
-    const full = mount(TimePicker, { props: { modelValue: '10:30:00' } })
+    const full = mount(TimePicker, { props: { modelValue: '10:30:00', native: true } })
     expect((full.find('input').element as HTMLInputElement).value).toBe('10:30:00')
     await full.find('input').setValue('11:30')
     expect(full.emitted('update:modelValue')?.[0]).toEqual(['11:30:00'])
@@ -410,7 +412,7 @@ describe('TimePicker gaps', () => {
     const clear = range.find('.ts-time-picker__clear')
     await clear.trigger('click')
     expect(range.emitted('update:modelValue')?.[2]).toEqual([['', '']])
-    const singleClear = mount(TimePicker, { props: { modelValue: '10:30' } })
+    const singleClear = mount(TimePicker, { props: { modelValue: '10:30', native: true } })
     await singleClear.find('.ts-time-picker__clear').trigger('click')
     expect(singleClear.emitted('update:modelValue')?.[0]).toEqual([''])
   })

@@ -66,6 +66,10 @@ export class Color {
     return `hsl(${Math.round(h)}, ${Math.round(s)}%, ${Math.round(l)}%)`
   }
 
+  toHsv(): HSV {
+    return rgbToHsv(this.rgb)
+  }
+
   // ========== 操作方法 ==========
 
   /** 变亮 */
@@ -233,6 +237,28 @@ function rgbToHsl({ r, g, b, a }: RGB): HSL {
   }
 
   const result: HSL = { h: h * 360, s: s * 100, l: l * 100 }
+  if (a !== undefined) result.a = a
+  return result
+}
+
+function rgbToHsv({ r, g, b, a }: RGB): HSV {
+  r /= 255; g /= 255; b /= 255
+  const max = Math.max(r, g, b)
+  const min = Math.min(r, g, b)
+  const d = max - min
+  let h = 0
+
+  if (d !== 0) {
+    if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6
+    else if (max === g) h = ((b - r) / d + 2) / 6
+    else h = ((r - g) / d + 4) / 6
+  }
+
+  const result: HSV = {
+    h: h * 360,
+    s: max === 0 ? 0 : (d / max) * 100,
+    v: max * 100,
+  }
   if (a !== undefined) result.a = a
   return result
 }

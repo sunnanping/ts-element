@@ -117,4 +117,209 @@
   }
 
   &--open .ts-date-picker__wrapper { border-color: var(--ts-color-primary); }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: $font-size-base;
+    color: var(--ts-text-color-regular);
+    cursor: pointer;
+
+    &::placeholder { color: var(--ts-text-color-placeholder); }
+  }
+
+  &__clear {
+    flex: 0 0 auto;
+    margin-left: 6px;
+    color: var(--ts-text-color-placeholder);
+    cursor: pointer;
+
+    &:hover { color: var(--ts-text-color-regular); }
+  }
+
+  &__icon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    margin-left: 8px;
+    color: var(--ts-text-color-placeholder);
+  }
+
+  &__popper {
+    position: fixed;
+    z-index: 2000;
+    padding: 10px;
+    background-color: var(--ts-bg-color);
+    border: 1px solid var(--ts-border-color-lighter);
+    border-radius: $border-radius-base;
+    box-shadow: var(--ts-box-shadow-light);
+  }
+
+  &__shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--ts-border-color-lighter);
+  }
+
+  &__shortcut {
+    font-size: $font-size-small;
+    color: var(--ts-color-primary);
+    cursor: pointer;
+  }
+
+  &__panels {
+    display: flex;
+    gap: 10px;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 8px;
+    margin-top: 8px;
+    border-top: 1px solid var(--ts-border-color-lighter);
+  }
+
+  &__today,
+  &__footer-clear {
+    padding: 0;
+    font-size: $font-size-small;
+    color: var(--ts-color-primary);
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  &__range {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__range-label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: $font-size-small;
+    color: var(--ts-text-color-placeholder);
+  }
+
+  &__separator {
+    color: var(--ts-text-color-placeholder);
+  }
+}
+
+.ts-dp-panel {
+  width: 260px;
+  user-select: none;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 6px 8px;
+    border-bottom: 1px solid var(--ts-border-color-lighter);
+  }
+
+  &__nav {
+    padding: 0 4px;
+    font-size: 14px;
+    line-height: 1;
+    color: var(--ts-text-color-regular);
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    &:hover { color: var(--ts-color-primary); }
+  }
+
+  &__title {
+    flex: 1;
+    font-size: $font-size-base;
+    font-weight: $font-weight-primary;
+    color: var(--ts-text-color-primary);
+    text-align: center;
+
+    &.is-clickable {
+      cursor: pointer;
+
+      &:hover { color: var(--ts-color-primary); }
+    }
+  }
+
+  &__weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    padding: 6px 0;
+    font-size: $font-size-small;
+    color: var(--ts-text-color-placeholder);
+    text-align: center;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+  }
+
+  &__grid--month,
+  &__grid--year {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 10px 4px;
+  }
+
+  &__cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    font-size: $font-size-base;
+    color: var(--ts-text-color-regular);
+    border-radius: $border-radius-base;
+    cursor: pointer;
+
+    &:hover { background-color: var(--ts-color-primary-light-9); }
+
+    &.is-other-month { color: var(--ts-text-color-placeholder); }
+    &.is-today { color: var(--ts-color-primary); font-weight: $font-weight-primary; }
+    &.is-selected,
+    &.is-range-start,
+    &.is-range-end {
+      color: #fff;
+      background-color: var(--ts-color-primary);
+    }
+    &.is-in-range { background-color: var(--ts-color-primary-light-9); }
+    &.is-current { color: var(--ts-color-primary); font-weight: $font-weight-primary; }
+    &.is-disabled {
+      color: var(--ts-text-color-disabled);
+      background: transparent;
+      cursor: not-allowed;
+    }
+  }
+
+  &__cell--month,
+  &__cell--year {
+    height: 40px;
+  }
+
+  &__footer {
+    padding-top: 8px;
+    text-align: right;
+    border-top: 1px solid var(--ts-border-color-lighter);
+  }
+
+  &__today-btn {
+    padding: 0;
+    font-size: $font-size-small;
+    color: var(--ts-color-primary);
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
 }

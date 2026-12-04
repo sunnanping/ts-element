@@ -1,5 +1,5 @@
 import type { App, PropType, ExtractPropTypes } from 'vue'
-import { defineComponent, h, ref, computed, watch, nextTick, onMounted } from 'vue'
+import { defineComponent, h, ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { computePosition, createAutoUpdate, isClient } from '@ts-element-ui/utils'
 
 export interface CascaderOption {
@@ -19,6 +19,11 @@ export interface CascaderPropsConfig {
 }
 
 export type CascaderSize = 'large' | 'default' | 'small'
+
+export type CascaderLazyLoad = (
+  node: CascaderOption,
+  resolve: (children: CascaderOption[]) => void
+) => void
 
 export const cascaderProps = {
   modelValue: {
@@ -48,6 +53,14 @@ export const cascaderProps = {
   filterable: {
     type: Boolean,
     default: false,
+  },
+  lazy: {
+    type: Boolean,
+    default: false,
+  },
+  lazyLoad: {
+    type: Function as PropType<CascaderLazyLoad>,
+    default: undefined,
   },
   checkStrictly: {
     type: Boolean,
@@ -81,6 +94,22 @@ export const cascaderEmits = {
 }
 export type CascaderEmits = typeof cascaderEmits
 
+interface CascaderSearchItem {
+  path: (string | number)[]
+  labels: string[]
+  option: CascaderOption
+  disabled: boolean
+}
+
+/** 以动态 key 读取 option 字段，避免散落的 any */
+function readField<T>(opt: CascaderOption, key: string): T | undefined {
+  return (opt as unknown as Record<string, T | undefined>)[key]
+}
+
+function pathKey(path: (string | number)[]): string {
+  return JSON.stringify(path)
+}
+
 /**
  * TSElement Cascader 组件（简化版三列级联）
  */
@@ -103,8 +132,12 @@ export const Cascader = defineComponent({
     // 鼠标悬停的各级选中
     const hoverPath = ref<(string | number)[]>([])
 
-    // query
+    // 搜索关键词
     const query = ref('')
+
+    // 懒加载：已加载子节点缓存 & 加载中的节点
+    const lazyChildren = ref<Record<string, CascaderOption[]>>({})
+    const loadingKeys = ref<Record<string, boolean>>({})
 
     const labelKey = computed(() => props.props.label || 'label')
     const valueKey = computed(() => props.props.value || 'value')
@@ -131,10 +164,11 @@ export const Cascader = defineComponent({
     /** 根据某个 value 找到完整路径（递归） */
     function findPathByValue(options: CascaderOption[], value: string | number, path: (string | number)[] = []): (string | number)[] {
       for (const opt of options) {
-        const optVal = (opt as any)[valueKey.value]
+        const optVal = readField<string | number>(opt, valueKey.value)
+        if (optVal === undefined) continue
         const curPath = [...path, optVal]
         if (optVal === value) return curPath
-        const children = (opt as any)[childrenKey.value]
+        const children = readField<CascaderOption[]>(opt, childrenKey.value)
         if (children?.length) {
           const found = findPathByValue(children, value, curPath)
           if (found.length > 0) return found
@@ -143,30 +177,39 @@ export const Cascader = defineComponent({
       return []
     }
 
+    /** 读取节点子级：优先懒加载缓存，其次原始数据 */
+    function getChildren(opt: CascaderOption, path: (string | number)[]): CascaderOption[] | undefined {
+      const key = pathKey(path)
+      if (Object.prototype.hasOwnProperty.call(lazyChildren.value, key)) {
+        return lazyChildren.value[key]
+      }
+      return readField<CascaderOption[]>(opt, childrenKey.value)
+    }
+
     /** 根据 value path 收集各级 options */
     function getLevelOptions(path: (string | number)[]): CascaderOption[][] {
-      const levels: CascaderOption[][] = []
+      const levels: CascaderOption[][] = [props.options]
       let currentOptions = props.options
-      levels.push(currentOptions)
-      for (const val of path) {
-        const found = currentOptions.find((o: any) => o[valueKey.value] === val)
+      for (let i = 0; i < path.length; i++) {
+        const val = path[i]
+        const found = currentOptions.find((o) => readField<string | number>(o, valueKey.value) === val)
         if (!found) break
-        const children = (found as any)[childrenKey.value] as CascaderOption[] | undefined
+        const children = getChildren(found, path.slice(0, i + 1))
         if (children?.length) {
           levels.push(children)
+          currentOptions = children
         } else {
           break
         }
-        currentOptions = children
       }
       return levels
     }
 
     /** 检查 option 是否叶子 */
-    function isLeaf(opt: CascaderOption): boolean {
-      const optAny = opt as any
-      if (optAny[isLeafKey.value] !== undefined) return !!optAny[isLeafKey.value]
-      const children = optAny[childrenKey.value]
+    function isLeaf(opt: CascaderOption, path: (string | number)[]): boolean {
+      const declared = readField<boolean>(opt, isLeafKey.value)
+      if (declared !== undefined) return !!declared
+      const children = getChildren(opt, path)
       return !children || children.length === 0
     }
 
@@ -177,9 +220,10 @@ export const Cascader = defineComponent({
       for (let i = 0; i < selectedPath.value.length; i++) {
         const levelOpts = levels[i]
         if (!levelOpts) break
-        const found = levelOpts.find((o: any) => o[valueKey.value] === selectedPath.value[i])
+        const found = levelOpts.find((o) => readField<string | number>(o, valueKey.value) === selectedPath.value[i])
         if (found) {
-          labels.push((found as any)[labelKey.value])
+          const label = readField<string>(found, labelKey.value)
+          if (label !== undefined) labels.push(label)
         }
       }
       if (!props.showAllLevels && labels.length > 0) {
@@ -199,79 +243,158 @@ export const Cascader = defineComponent({
       return merged
     })
 
+    /** 过滤搜索：按 label 递归匹配并扁平化完整路径 */
+    const searchResults = computed<CascaderSearchItem[]>(() => {
+      const keyword = query.value.trim().toLowerCase()
+      if (!props.filterable || !keyword) return []
+      const results: CascaderSearchItem[] = []
+      const walk = (opts: CascaderOption[], path: (string | number)[], labels: string[]) => {
+        for (const opt of opts) {
+          const optVal = readField<string | number>(opt, valueKey.value)
+          if (optVal === undefined) continue
+          const optLabel = readField<string>(opt, labelKey.value) ?? ''
+          const nextPath = [...path, optVal]
+          const nextLabels = [...labels, optLabel]
+          if (optLabel.toLowerCase().includes(keyword)) {
+            results.push({
+              path: nextPath,
+              labels: nextLabels,
+              option: opt,
+              disabled: !!readField<boolean>(opt, disabledKey.value),
+            })
+          }
+          const children = getChildren(opt, nextPath)
+          if (children?.length) walk(children, nextPath, nextLabels)
+        }
+      }
+      walk(props.options, [], [])
+      return results
+    })
+
+    let stopAutoUpdate: (() => void) | null = null
+
+    function stopPositionAutoUpdate() {
+      if (stopAutoUpdate) {
+        stopAutoUpdate()
+        stopAutoUpdate = null
+      }
+    }
+
+    function startPositionAutoUpdate() {
+      if (!wrapperRef.value || !popperRef.value) return
+      stopPositionAutoUpdate()
+      stopAutoUpdate = createAutoUpdate(updatePopperPosition, wrapperRef.value, popperRef.value)
+    }
+
+    function closeDropdown() {
+      if (!visible.value) return
+      visible.value = false
+      query.value = ''
+      stopPositionAutoUpdate()
+      emit('visibleChange', false)
+    }
+
     const toggleDropdown = () => {
       if (props.disabled) return
-      visible.value = !visible.value
-      emit('visibleChange', visible.value)
       if (visible.value) {
-        hoverPath.value = []
-        // 首次打开展开第一级
-        if (selectedPath.value.length === 0) {
-          // no-op
-        }
-        nextTick(updatePopperPosition)
+        closeDropdown()
+        return
       }
+      visible.value = true
+      hoverPath.value = []
+      query.value = ''
+      emit('visibleChange', true)
+      nextTick(() => {
+        updatePopperPosition()
+        startPositionAutoUpdate()
+      })
     }
 
     const updatePopperPosition = () => {
       if (!wrapperRef.value || !popperRef.value) return
       try {
-        computePosition({
+        const { top, left } = computePosition({
           target: popperRef.value,
           reference: wrapperRef.value,
           placement: 'bottom',
           offset: 4,
+          autoFlip: true,
         })
+        popperRef.value.style.position = 'fixed'
+        popperRef.value.style.top = `${top}px`
+        popperRef.value.style.left = `${left}px`
       } catch {
         // 忽略定位错误
       }
     }
 
-    let stopAutoUpdate: (() => void) | null = null
-
     onMounted(() => {
       document.addEventListener('click', handleClickOutside)
     })
 
+    onBeforeUnmount(() => {
+      document.removeEventListener('click', handleClickOutside)
+      stopPositionAutoUpdate()
+    })
+
     function handleClickOutside(e: MouseEvent) {
-      if (wrapperRef.value && !wrapperRef.value.contains(e.target as Node)) {
-        if (popperRef.value && !popperRef.value.contains(e.target as Node)) {
-          visible.value = false
-          emit('visibleChange', false)
+      const target = e.target as Node
+      if (wrapperRef.value && !wrapperRef.value.contains(target)) {
+        if (popperRef.value && !popperRef.value.contains(target)) {
+          closeDropdown()
         }
       }
     }
 
-    const handleOptionClick = (levelIndex: number, opt: CascaderOption) => {
-      if ((opt as any)[disabledKey.value]) return
+    /** 懒加载子节点 */
+    function loadChildren(opt: CascaderOption, path: (string | number)[]) {
+      if (!props.lazy || !props.lazyLoad) return
+      const key = pathKey(path)
+      if (Object.prototype.hasOwnProperty.call(lazyChildren.value, key)) return
+      if (readField<CascaderOption[]>(opt, childrenKey.value)) return
+      if (loadingKeys.value[key]) return
+      loadingKeys.value = { ...loadingKeys.value, [key]: true }
+      props.lazyLoad(opt, (children) => {
+        lazyChildren.value = { ...lazyChildren.value, [key]: children ?? [] }
+        const rest = { ...loadingKeys.value }
+        delete rest[key]
+        loadingKeys.value = rest
+        nextTick(updatePopperPosition)
+      })
+    }
 
-      const optVal = (opt as any)[valueKey.value]
+    /** 提交选中并关闭面板 */
+    function commitSelection(nextPath: (string | number)[]) {
+      selectedPath.value = [...nextPath]
+      hoverPath.value = []
+      const lastVal = nextPath[nextPath.length - 1]
+      const emitValue: unknown = props.emitPath ? [...nextPath] : lastVal
+      emit('update:modelValue', emitValue)
+      emit('change', emitValue)
+      emit('select', lastVal)
+      closeDropdown()
+    }
+
+    const handleOptionClick = (levelIndex: number, opt: CascaderOption) => {
+      if (readField<boolean>(opt, disabledKey.value)) return
+      const optVal = readField<string | number>(opt, valueKey.value)
+      if (optVal === undefined) return
       const nextPath = [...selectedPath.value.slice(0, levelIndex), optVal]
 
-      if (props.checkStrictly || isLeaf(opt)) {
-        // 选中
-        selectedPath.value = nextPath
-        hoverPath.value = []
-        let emitValue: unknown
-        if (props.emitPath) {
-          emitValue = nextPath
-        } else {
-          emitValue = optVal
-        }
-        emit('update:modelValue', emitValue)
-        emit('change', emitValue)
-        emit('select', optVal)
-        visible.value = false
-        emit('visibleChange', false)
+      if (props.checkStrictly || isLeaf(opt, nextPath)) {
+        commitSelection(nextPath)
       } else {
         // 继续下一级
         selectedPath.value = nextPath
         hoverPath.value = []
+        loadChildren(opt, nextPath)
       }
     }
 
     const handleOptionHover = (levelIndex: number, opt: CascaderOption) => {
-      hoverPath.value = [...hoverPath.value.slice(0, levelIndex), (opt as any)[valueKey.value]]
+      const optVal = readField<string | number>(opt, valueKey.value)
+      if (optVal === undefined) return
+      hoverPath.value = [...hoverPath.value.slice(0, levelIndex), optVal]
     }
 
     const handleClear = (e: MouseEvent) => {
@@ -280,6 +403,16 @@ export const Cascader = defineComponent({
       selectedPath.value = []
       emit('update:modelValue', props.emitPath ? [] : null)
       emit('change', props.emitPath ? [] : null)
+    }
+
+    const handleSearchInput = (e: Event) => {
+      query.value = (e.target as HTMLInputElement).value
+      nextTick(updatePopperPosition)
+    }
+
+    const handleSearchItemClick = (item: CascaderSearchItem) => {
+      if (item.disabled) return
+      commitSelection(item.path)
     }
 
     return () => {
@@ -302,22 +435,25 @@ export const Cascader = defineComponent({
             class: 'ts-cascader__menu',
           },
           opts.map((opt) => {
-            const optVal = (opt as any)[valueKey.value]
-            const optLabel = (opt as any)[labelKey.value]
-            const disabled = !!(opt as any)[disabledKey.value]
-            const leaf = isLeaf(opt)
+            const optVal = readField<string | number>(opt, valueKey.value)
+            const optLabel = readField<string>(opt, labelKey.value)
+            const disabled = !!readField<boolean>(opt, disabledKey.value)
+            const optPath = [...selectedPath.value.slice(0, levelIndex), optVal as string | number]
+            const leaf = isLeaf(opt, optPath)
             const active = selectedPath.value[levelIndex] === optVal
             const hasChildren = !leaf
+            const loading = !!loadingKeys.value[pathKey(optPath)]
 
             return h(
               'li',
               {
-                key: optVal,
+                key: String(optVal),
                 class: [
                   'ts-cascader__menu-item',
                   {
                     'is-active': active,
                     'is-disabled': disabled,
+                    'is-loading': loading,
                   },
                 ],
                 onMouseenter: () => handleOptionHover(levelIndex, opt),
@@ -325,14 +461,54 @@ export const Cascader = defineComponent({
               },
               [
                 h('span', null, optLabel),
-                hasChildren
-                  ? h('i', { class: 'ts-cascader__arrow ts-icon-ArrowRight' })
-                  : null,
+                loading
+                  ? h('i', { class: 'ts-cascader__loading ts-icon-Loading' })
+                  : hasChildren
+                    ? h('i', { class: 'ts-cascader__arrow ts-icon-ArrowRight' })
+                    : null,
               ]
             )
           })
         )
       })
+
+      // 搜索层：命中时扁平展示完整路径
+      const searchEnabled = props.filterable
+      const hasQuery = query.value.trim().length > 0
+      const searchPanel = searchEnabled
+        ? [
+            h('div', { class: 'ts-cascader__search' }, [
+              h('input', {
+                class: 'ts-cascader__search-input',
+                value: query.value,
+                placeholder: '请输入关键字',
+                onInput: handleSearchInput,
+              }),
+            ]),
+            hasQuery
+              ? h(
+                  'ul',
+                  { class: 'ts-cascader__search-list' },
+                  searchResults.value.length > 0
+                    ? searchResults.value.map((item) =>
+                        h(
+                          'li',
+                          {
+                            key: pathKey(item.path),
+                            class: [
+                              'ts-cascader__search-item',
+                              { 'is-disabled': item.disabled },
+                            ],
+                            onClick: () => handleSearchItemClick(item),
+                          },
+                          item.labels.join(props.separator)
+                        )
+                      )
+                    : [h('li', { class: 'ts-cascader__search-empty' }, '无匹配结果')]
+                )
+              : null,
+          ]
+        : []
 
       const popper = visible.value
         ? h(
@@ -341,7 +517,7 @@ export const Cascader = defineComponent({
               ref: popperRef,
               class: 'ts-cascader__popper',
             },
-            h('div', { class: 'ts-cascader__menus' }, popperCols)
+            [...searchPanel, hasQuery ? null : h('div', { class: 'ts-cascader__menus' }, popperCols)]
           )
         : null
 

@@ -92,6 +92,33 @@ describe('ColorPicker', () => {
     expect(wrapper.find('.ts-color-picker__popper').exists()).toBe(false)
   })
 
+  it('renders the HSV area, hue slider and alpha slider', async () => {
+    const wrapper = mount(ColorPicker, { props: { modelValue: '#ff0000', showAlpha: true } })
+    await wrapper.find('.ts-color-picker__trigger').trigger('click')
+    expect(wrapper.find('.ts-color-picker__sv').exists()).toBe(true)
+    expect(wrapper.find('.ts-color-picker__slider--hue').exists()).toBe(true)
+    expect(wrapper.find('.ts-color-picker__slider--alpha').exists()).toBe(true)
+  })
+
+  it('keeps HSV cursor in sync with the model value', async () => {
+    const wrapper = mount(ColorPicker, { props: { modelValue: '#00ff00' } })
+    await wrapper.find('.ts-color-picker__trigger').trigger('click')
+    const cursor = wrapper.find('.ts-color-picker__sv-cursor')
+    expect(cursor.attributes('style')).toContain('left: 100%')
+    expect(cursor.attributes('style')).toContain('top: 0%')
+  })
+
+  it('updates hsv state when the hex input changes', async () => {
+    const wrapper = mount(ColorPicker, { props: { modelValue: '#ff0000' } })
+    await wrapper.find('.ts-color-picker__trigger').trigger('click')
+    const hex = wrapper.find('.ts-color-picker__hex-field')
+    await hex.setValue('#0000ff')
+    await hex.trigger('keydown', { key: 'Enter' })
+    expect(wrapper.emitted('update:modelValue')!.at(-1)![0]).toBe('#0000ff')
+    const cursor = wrapper.find('.ts-color-picker__sv-cursor')
+    expect(cursor.attributes('style')).toContain('left: 100%')
+  })
+
   it('supports format output for hsl/rgb', () => {
     const rgb = mount(ColorPicker, { props: { modelValue: '#ff0000', colorFormat: 'rgb' } })
     expect(rgb.find('.ts-color-picker__trigger').exists()).toBe(true)

@@ -2,35 +2,52 @@ import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { DatePicker } from '../src/date-picker/DatePicker'
 
+type Wrapper = ReturnType<typeof mount>
+
+function inputValue(wrapper: Wrapper): string {
+  return (wrapper.find('.ts-date-picker__input').element as HTMLInputElement).value
+}
+
+function inputPlaceholder(wrapper: Wrapper): string {
+  return (wrapper.find('.ts-date-picker__input').element as HTMLInputElement).placeholder
+}
+
+function findDayCell(wrapper: Wrapper, day: string, panelIndex = 0) {
+  const panel = wrapper.findAll('.ts-dp-panel')[panelIndex]
+  return panel
+    .findAll('.ts-dp-panel__cell')
+    .find((cell) => cell.text() === day && !cell.classes().includes('is-other-month'))!
+}
+
 describe('DatePicker', () => {
-  it('renders wrapper text with modelValue', () => {
+  it('renders modelValue in the readonly input', () => {
     const wrapper = mount(DatePicker, { props: { modelValue: '2025-06-15', type: 'date' } })
-    expect(wrapper.text()).toContain('2025-06-15')
+    expect(inputValue(wrapper)).toBe('2025-06-15')
   })
 
   it('shows placeholder when no value', () => {
     const wrapper = mount(DatePicker)
-    expect(wrapper.text()).toContain('请选择日期')
+    expect(inputPlaceholder(wrapper)).toBe('请选择日期')
   })
 
   it('supports custom placeholder', () => {
     const wrapper = mount(DatePicker, { props: { placeholder: '选个日期吧' } })
-    expect(wrapper.text()).toContain('选个日期吧')
+    expect(inputPlaceholder(wrapper)).toBe('选个日期吧')
   })
 
   it('supports month type', () => {
     const wrapper = mount(DatePicker, { props: { modelValue: '2025-06', type: 'month' } })
-    expect(wrapper.text()).toContain('2025-06')
+    expect(inputValue(wrapper)).toBe('2025-06')
   })
 
   it('supports datetime type', () => {
     const wrapper = mount(DatePicker, { props: { modelValue: '2025-06-15 10:30:00', type: 'datetime' } })
-    expect(wrapper.text()).toContain('2025-06-15')
+    expect(inputValue(wrapper)).toBe('2025-06-15 10:30:00')
   })
 
   it('supports year type', () => {
     const wrapper = mount(DatePicker, { props: { modelValue: '2025', type: 'year' } })
-    expect(wrapper.text()).toContain('2025')
+    expect(inputValue(wrapper)).toBe('2025')
   })
 
   it('supports range (daterange) type', () => {
@@ -40,16 +57,14 @@ describe('DatePicker', () => {
         modelValue: ['2025-06-01', '2025-06-30'],
       },
     })
-    expect(wrapper.text()).toContain('2025-06-01')
-    expect(wrapper.text()).toContain('2025-06-30')
+    expect(inputValue(wrapper)).toBe('2025-06-01 ~ 2025-06-30')
   })
 
   it('supports range placeholders', () => {
     const wrapper = mount(DatePicker, {
       props: { type: 'daterange', startPlaceholder: '开始', endPlaceholder: '结束' },
     })
-    expect(wrapper.text()).toContain('开始')
-    expect(wrapper.text()).toContain('结束')
+    expect(inputPlaceholder(wrapper)).toBe('开始 ~ 结束')
   })
 
   it('supports disabled prop', () => {
@@ -66,24 +81,103 @@ describe('DatePicker', () => {
     const wrapper = mount(DatePicker, {
       props: { modelValue: '2025/06/15', valueFormat: 'YYYY/MM/DD' },
     })
-    expect(wrapper.text()).toContain('2025/06/15')
+    expect(inputValue(wrapper)).toBe('2025/06/15')
   })
 
   it('opens popper on click', async () => {
     const wrapper = mount(DatePicker, {
       props: { modelValue: '2025-06-15' },
     })
-    const display = wrapper.find('.ts-date-picker__wrapper')
-    await display.trigger('click')
+    await wrapper.find('.ts-date-picker__wrapper').trigger('click')
     expect(wrapper.emitted('visibleChange')).toBeTruthy()
+    expect(wrapper.find('.ts-date-picker__popper').exists()).toBe(true)
+  })
+
+  it('opens popper on focus', async () => {
+    const wrapper = mount(DatePicker, { props: { modelValue: '2025-06-15' } })
+    await wrapper.find('.ts-date-picker__input').trigger('focus')
     expect(wrapper.find('.ts-date-picker__popper').exists()).toBe(true)
   })
 
   it('does not open popper when disabled', async () => {
     const wrapper = mount(DatePicker, { props: { disabled: true } })
-    const display = wrapper.find('.ts-date-picker__wrapper')
-    await display.trigger('click')
+    await wrapper.find('.ts-date-picker__wrapper').trigger('click')
     expect(wrapper.find('.ts-date-picker__popper').exists()).toBe(false)
+  })
+
+  it('renders a 42-cell calendar panel', async () => {
+    const wrapper = mount(DatePicker, { props: { modelValue: '2025-06-15' } })
+    await wrapper.find('.ts-date-picker__wrapper').trigger('click')
+    expect(wrapper.findAll('.ts-dp-panel')).toHaveLength(1)
+    expect(wrapper.findAll('.ts-dp-panel__cell')).toHaveLength(42)
+  })
+
+  it('emits update:modelValue when clicking a day', async () => {
+    const wrapper = mount(DatePicker, { props: { modelValue: '2025-06-15' } })
+    await wrapper.find('.ts-date-picker__wrapper').trigger('click')
+    await findDayCell(wrapper, '20').trigger('click')
+    const emitted = wrapper.emitted('update:modelValue')?.[0][0] as Date
+    expect(emitted).toBeInstanceOf(Date)
+    expect(emitted.getFullYear()).toBe(2025)
+    expect(emitted.getMonth()).toBe(5)
+    expect(emitted.getDate()).toBe(20)
+    expect(wrapper.emitted('change')).toBeTruthy()
+    expect(wrapper.find('.ts-date-picker__popper').exists()).toBe(false)
+  })
+
+  it('switches to the month view and back to a day panel', async () => {
+    const wrapper = mount(DatePicker, { props: { modelValue: '2025-06-15' } })
+    await wrapper.find('.ts-date-picker__wrapper').trigger('click')
+    await wrapper.find('.ts-dp-panel__title').trigger('click')
+    expect(wrapper.findAll('.ts-dp-panel__cell')).toHaveLength(12)
+    expect(wrapper.find('.ts-dp-panel__title').text()).toBe('2025 年')
+    await wrapper.findAll('.ts-dp-panel__cell')[2].trigger('click')
+    expect(wrapper.findAll('.ts-dp-panel__cell')).toHaveLength(42)
+    expect(wrapper.find('.ts-dp-panel__title').text()).toBe('2025 年 3 月')
+  })
+
+  it('renders two panels and emits a range after two clicks', async () => {
+    const wrapper = mount(DatePicker, {
+      props: { type: 'daterange', modelValue: ['2025-06-10', null] },
+    })
+    await wrapper.find('.ts-date-picker__wrapper').trigger('click')
+    expect(wrapper.findAll('.ts-dp-panel')).toHaveLength(2)
+
+    await findDayCell(wrapper, '12', 0).trigger('click')
+    expect(wrapper.emitted('update:modelValue')).toBeFalsy()
+    expect(wrapper.findAll('.is-range-start')).toHaveLength(1)
+
+    await findDayCell(wrapper, '15', 1).trigger('click')
+    const emitted = wrapper.emitted('update:modelValue')?.[0][0] as Date[]
+    expect(emitted).toHaveLength(2)
+    expect(emitted[0]).toBeInstanceOf(Date)
+    expect(emitted[1]).toBeInstanceOf(Date)
+    expect(emitted[0].getTime()).toBeLessThan(emitted[1].getTime())
+  })
+
+  it('selects today from the footer', async () => {
+    const wrapper = mount(DatePicker, { props: { modelValue: '2025-06-15' } })
+    await wrapper.find('.ts-date-picker__wrapper').trigger('click')
+    await wrapper.find('.ts-date-picker__today').trigger('click')
+    expect(wrapper.emitted('update:modelValue')?.[0][0]).toBeInstanceOf(Date)
+  })
+
+  it('clears a range from the footer', async () => {
+    const wrapper = mount(DatePicker, {
+      props: { type: 'daterange', modelValue: ['2025-06-01', '2025-06-30'] },
+    })
+    await wrapper.find('.ts-date-picker__wrapper').trigger('click')
+    await wrapper.find('.ts-date-picker__footer-clear').trigger('click')
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([[null, null]])
+  })
+
+  it('falls back to the native input when native is set', async () => {
+    const wrapper = mount(DatePicker, {
+      props: { modelValue: '2025-06-15', native: true },
+    })
+    await wrapper.find('.ts-date-picker__wrapper').trigger('click')
+    expect(wrapper.find('.ts-date-picker__native').exists()).toBe(true)
+    expect(wrapper.find('.ts-dp-panel').exists()).toBe(false)
   })
 
   it('supports shortcuts', async () => {
@@ -102,8 +196,8 @@ describe('DatePicker', () => {
     expect(shortcutEls[0].text()).toBe('今天')
   })
 
-  it('emits update:modelValue when picking date via input', async () => {
-    const wrapper = mount(DatePicker, { props: { modelValue: '2025-06-15' } })
+  it('emits update:modelValue when picking date via native input', async () => {
+    const wrapper = mount(DatePicker, { props: { modelValue: '2025-06-15', native: true } })
     const display = wrapper.find('.ts-date-picker__wrapper')
     await display.trigger('click')
     const input = wrapper.find('.ts-date-picker__native')
@@ -161,9 +255,9 @@ describe('DatePicker', () => {
     expect(emitted[1]).toBeInstanceOf(Date)
   })
 
-  it('edits both range inputs', async () => {
+  it('edits both range inputs in native mode', async () => {
     const wrapper = mount(DatePicker, {
-      props: { type: 'daterange', modelValue: ['2025-06-01', '2025-06-30'] },
+      props: { type: 'daterange', modelValue: ['2025-06-01', '2025-06-30'], native: true },
     })
     await wrapper.find('.ts-date-picker__wrapper').trigger('click')
     const inputs = wrapper.findAll('.ts-date-picker__native')
@@ -189,6 +283,14 @@ describe('DatePicker', () => {
     await wrapper.find('.ts-date-picker__wrapper').trigger('click')
     expect(wrapper.find('.ts-date-picker__popper').exists()).toBe(true)
     document.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('.ts-date-picker__popper').exists()).toBe(false)
+  })
+
+  it('closes popper on Escape', async () => {
+    const wrapper = mount(DatePicker, { props: { modelValue: '2025-06-15' } })
+    await wrapper.find('.ts-date-picker__wrapper').trigger('click')
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.ts-date-picker__popper').exists()).toBe(false)
   })

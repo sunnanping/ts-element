@@ -1,6 +1,25 @@
-import type { App, PropType, ExtractPropTypes } from 'vue'
-import { defineComponent, h, ref, computed, watch, onMounted } from 'vue'
-import { createDate, formatDate, isValidDate, isClient } from '@ts-element-ui/utils'
+import type { App, PropType, ExtractPropTypes, VNode } from 'vue'
+import {
+  defineComponent,
+  h,
+  ref,
+  computed,
+  watch,
+  nextTick,
+  onMounted,
+  onBeforeUnmount,
+} from 'vue'
+import {
+  createDate,
+  formatDate,
+  isValidDate,
+  isClient,
+  computePosition,
+  addDate,
+  startOf,
+} from '@ts-element-ui/utils'
+import { DatePickerPanel } from '../date-picker-panel/DatePickerPanel'
+import type { DatePickerPanelView } from '../date-picker-panel/DatePickerPanel'
 
 export type DatePickerType = 'date' | 'datetime' | 'daterange' | 'month' | 'year' | 'week'
 
@@ -54,6 +73,16 @@ export const datePickerProps = {
     type: String as PropType<'large' | 'default' | 'small'>,
     default: 'default',
   },
+  /** 禁用日期 */
+  disabledDate: {
+    type: Function as PropType<(date: Date) => boolean>,
+    default: undefined,
+  },
+  /** 回退到原生 input[type=date]（移动端场景） */
+  native: {
+    type: Boolean,
+    default: false,
+  },
 }
 
 export type DatePickerProps = ExtractPropTypes<typeof datePickerProps>
@@ -86,7 +115,7 @@ function getFormat(type: DatePickerType): string {
     case 'datetime': return 'YYYY-MM-DD HH:mm:ss'
     case 'month': return 'YYYY-MM'
     case 'year': return 'YYYY'
-    case 'week': return 'YYYY-Www' // 简化：用 start of week 的 YYYY-MM-DD
+    case 'week': return 'YYYY-Www'
     default: return 'YYYY-MM-DD'
   }
 }
@@ -107,13 +136,26 @@ function dateToInputValue(type: DatePickerType, d: Date | null): string {
 /** 原生 input value → Date */
 function inputValueToDate(type: DatePickerType, val: string): Date | null {
   if (!val) return null
-  if (type === 'datetime') val = val.replace('T', ' ')
-  return createDate(val)
+  const normalized = type === 'datetime' ? val.replace('T', ' ') : val
+  const date = createDate(normalized)
+  return isValidDate(date) ? date : null
+}
+
+function parseValue(value: string | number | Date | null | undefined): Date | null {
+  if (value === null || value === undefined || value === '') return null
+  const date = createDate(value)
+  return isValidDate(date) ? date : null
+}
+
+function panelViewOf(type: DatePickerType): DatePickerPanelView {
+  if (type === 'month') return 'month'
+  if (type === 'year') return 'year'
+  return 'day'
 }
 
 /**
- * TSElement DatePicker（简化版）
- * 用原生 input[type=date] + createDate/formatDate 做基础替换
+ * TSElement DatePicker
+ * 自绘日期面板 + computePosition 定位，native 模式回退到原生日期控件
  */
 export const DatePicker = defineComponent({
   name: 'TsDatePicker',
@@ -129,9 +171,11 @@ export const DatePicker = defineComponent({
     const wrapperRef = ref<HTMLElement | null>(null)
     const popperRef = ref<HTMLElement | null>(null)
 
-    // 当前选中值（解析后 Date / Date[]）
     const singleDate = ref<Date | null>(null)
     const rangeDates = ref<[Date | null, Date | null]>([null, null])
+    const pendingRange = ref(false)
+    const hoverDate = ref<Date | null>(null)
+    const leftViewDate = ref<Date>(startOf(new Date(), 'month'))
 
     watch(
       () => props.modelValue,
@@ -139,14 +183,19 @@ export const DatePicker = defineComponent({
         if (isRangeType(props.type)) {
           if (Array.isArray(val)) {
             rangeDates.value = [
-              val[0] ? createDate(val[0] as any) : null,
-              val[1] ? createDate(val[1] as any) : null,
+              parseValue(val[0] as string | number | Date | null | undefined),
+              parseValue(val[1] as string | number | Date | null | undefined),
             ]
           } else {
             rangeDates.value = [null, null]
           }
+          const anchor = rangeDates.value[0] || rangeDates.value[1]
+          if (anchor) leftViewDate.value = startOf(anchor, 'month')
         } else {
-          singleDate.value = val ? createDate(val as any) : null
+          singleDate.value = Array.isArray(val)
+            ? null
+            : parseValue(val as string | number | Date | null)
+          if (singleDate.value) leftViewDate.value = startOf(singleDate.value, 'month')
         }
       },
       { immediate: true }
@@ -160,42 +209,109 @@ export const DatePicker = defineComponent({
         const startStr = s ? formatDate(s, fmt) : props.startPlaceholder
         const endStr = e ? formatDate(e, fmt) : props.endPlaceholder
         return `${startStr} ~ ${endStr}`
-      } else {
-        if (!singleDate.value) return ''
-        return formatDate(singleDate.value, fmt)
       }
+      if (!singleDate.value) return ''
+      return formatDate(singleDate.value, fmt)
     })
 
-    const handleClickOutside = (e: MouseEvent) => {
-      if (wrapperRef.value && !wrapperRef.value.contains(e.target as Node)) {
-        if (popperRef.value && !popperRef.value.contains(e.target as Node)) {
-          visible.value = false
-          emit('visibleChange', false)
-        }
+    const inputPlaceholder = computed(() => {
+      if (isRangeType(props.type)) {
+        return `${props.startPlaceholder} ~ ${props.endPlaceholder}`
       }
+      return props.placeholder
+    })
+
+    const rightViewDate = computed(() => addDate(leftViewDate.value, 1, 'month'))
+
+    const panelRangeValue = computed<[Date | null, Date | null]>(() => {
+      const [start, end] = rangeDates.value
+      if (pendingRange.value && start && hoverDate.value) {
+        return hoverDate.value.getTime() < start.getTime()
+          ? [hoverDate.value, start]
+          : [start, hoverDate.value]
+      }
+      return [start, end]
+    })
+
+    const setVisible = (value: boolean) => {
+      if (props.disabled && value) return
+      if (visible.value === value) return
+      visible.value = value
+      emit('visibleChange', value)
+      if (!value) {
+        if (isRangeType(props.type) && pendingRange.value) {
+          const model = props.modelValue
+          rangeDates.value = Array.isArray(model)
+            ? [
+                parseValue(model[0] as string | number | Date | null | undefined),
+                parseValue(model[1] as string | number | Date | null | undefined),
+              ]
+            : [null, null]
+        }
+        pendingRange.value = false
+        hoverDate.value = null
+      }
+    }
+
+    const updatePosition = () => {
+      if (!popperRef.value || !wrapperRef.value) return
+      try {
+        const position = computePosition({
+          target: popperRef.value,
+          reference: wrapperRef.value,
+          placement: 'bottom-start',
+          offset: 4,
+          autoFlip: true,
+        })
+        popperRef.value.style.top = `${position.top}px`
+        popperRef.value.style.left = `${position.left}px`
+      } catch {
+        // jsdom / 非浏览器环境下忽略定位失败
+      }
+    }
+
+    watch(visible, (value) => {
+      if (value) nextTick(updatePosition)
+    })
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (!visible.value) return
+      const target = event.target as Node
+      if (wrapperRef.value && wrapperRef.value.contains(target)) return
+      if (popperRef.value && popperRef.value.contains(target)) return
+      setVisible(false)
+    }
+
+    const handleKeydown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && visible.value) setVisible(false)
     }
 
     onMounted(() => {
       document.addEventListener('click', handleClickOutside)
+      document.addEventListener('keydown', handleKeydown)
     })
 
-    const togglePopper = () => {
-      if (props.disabled) return
-      visible.value = !visible.value
-      emit('visibleChange', visible.value)
+    onBeforeUnmount(() => {
+      document.removeEventListener('click', handleClickOutside)
+      document.removeEventListener('keydown', handleKeydown)
+    })
+
+    const emitValue = (value: Date | [Date | null, Date | null] | null) => {
+      emit('update:modelValue', value)
+      emit('change', value)
     }
 
-    const handleClear = (e: MouseEvent) => {
-      e.stopPropagation()
+    const handleClear = (event: MouseEvent) => {
+      event.stopPropagation()
       if (props.disabled) return
       if (isRangeType(props.type)) {
         rangeDates.value = [null, null]
-        emit('update:modelValue', [null, null])
-        emit('change', [null, null])
+        pendingRange.value = false
+        hoverDate.value = null
+        emitValue([null, null])
       } else {
         singleDate.value = null
-        emit('update:modelValue', null)
-        emit('change', null)
+        emitValue(null)
       }
     }
 
@@ -204,16 +320,231 @@ export const DatePicker = defineComponent({
       if (Array.isArray(val)) {
         const [s, e] = val as Date[]
         rangeDates.value = [s || null, e || null]
-        emit('update:modelValue', [s, e])
-        emit('change', [s, e])
+        emitValue([s, e])
       } else {
         singleDate.value = val as Date
-        emit('update:modelValue', val)
-        emit('change', val)
+        emitValue(val)
       }
-      visible.value = false
-      emit('visibleChange', false)
+      setVisible(false)
     }
+
+    const handleSingleChange = (date: Date) => {
+      singleDate.value = date
+      leftViewDate.value = startOf(date, 'month')
+      emitValue(date)
+      setVisible(false)
+    }
+
+    const handleRangePick = (date: Date) => {
+      if (!pendingRange.value) {
+        rangeDates.value = [date, null]
+        pendingRange.value = true
+        hoverDate.value = date
+        return
+      }
+      const start = rangeDates.value[0] || date
+      const [rangeStart, rangeEnd] =
+        start.getTime() > date.getTime() ? [date, start] : [start, date]
+      rangeDates.value = [rangeStart, rangeEnd]
+      pendingRange.value = false
+      hoverDate.value = null
+      emitValue([rangeStart, rangeEnd])
+      setVisible(false)
+    }
+
+    const handleHover = (date: Date | null) => {
+      if (isRangeType(props.type) && pendingRange.value) hoverDate.value = date
+    }
+
+    const handleLeftViewChange = (date: Date) => {
+      leftViewDate.value = startOf(date, 'month')
+    }
+
+    const handleRightViewChange = (date: Date) => {
+      leftViewDate.value = startOf(addDate(date, -1, 'month'), 'month')
+    }
+
+    const handleToday = () => {
+      const now = new Date()
+      if (isRangeType(props.type)) {
+        rangeDates.value = [now, now]
+        pendingRange.value = false
+        hoverDate.value = null
+        emitValue([now, now])
+      } else {
+        singleDate.value = now
+        leftViewDate.value = startOf(now, 'month')
+        emitValue(now)
+      }
+      setVisible(false)
+    }
+
+    const handleClearRange = () => {
+      rangeDates.value = [null, null]
+      pendingRange.value = false
+      hoverDate.value = null
+      emitValue([null, null])
+    }
+
+    const renderShortcuts = (): VNode | null => {
+      if (props.shortcuts.length === 0) return null
+      return h(
+        'div',
+        { class: 'ts-date-picker__shortcuts' },
+        props.shortcuts.map((shortcut) =>
+          h(
+            'span',
+            {
+              key: shortcut.text,
+              class: 'ts-date-picker__shortcut',
+              onClick: () => handleShortcut(shortcut),
+            },
+            shortcut.text
+          )
+        )
+      )
+    }
+
+    const renderNativeInput = (
+      type: DatePickerType,
+      value: Date | null,
+      onInput: (date: Date | null) => void
+    ) =>
+      h('input', {
+        type: getInputType(type),
+        class: 'ts-date-picker__native',
+        value: dateToInputValue(type, value),
+        onInput: (event: Event) => {
+          onInput(inputValueToDate(type, (event.target as HTMLInputElement).value))
+        },
+      })
+
+    const renderNativeBody = (): VNode[] => {
+      if (isRangeType(props.type)) {
+        return [
+          h('div', { class: 'ts-date-picker__range' }, [
+            h('div', { class: 'ts-date-picker__range-item' }, [
+              h('span', { class: 'ts-date-picker__range-label' }, props.startPlaceholder),
+              renderNativeInput('date', rangeDates.value[0], (date) => {
+                rangeDates.value = [date, rangeDates.value[1]]
+                emitValue([date, rangeDates.value[1]])
+              }),
+            ]),
+            h('span', { class: 'ts-date-picker__separator' }, '至'),
+            h('div', { class: 'ts-date-picker__range-item' }, [
+              h('span', { class: 'ts-date-picker__range-label' }, props.endPlaceholder),
+              renderNativeInput('date', rangeDates.value[1], (date) => {
+                rangeDates.value = [rangeDates.value[0], date]
+                emitValue([rangeDates.value[0], date])
+              }),
+            ]),
+          ]),
+        ]
+      }
+
+      return [
+        renderNativeInput(props.type, singleDate.value, (date) => {
+          singleDate.value = date
+          emitValue(date)
+          setVisible(false)
+        }),
+      ]
+    }
+
+    const renderPanelBody = (): VNode[] => {
+      if (isRangeType(props.type)) {
+        return [
+          h('div', { class: 'ts-date-picker__panels' }, [
+            h(DatePickerPanel, {
+              modelValue: null,
+              mode: 'daterange',
+              view: 'day',
+              viewDate: leftViewDate.value,
+              range: true,
+              rangeValue: panelRangeValue.value,
+              hoverDate: hoverDate.value,
+              disabledDate: props.disabledDate,
+              showFooter: false,
+              onPick: handleRangePick,
+              onHover: handleHover,
+              onViewChange: handleLeftViewChange,
+            }),
+            h(DatePickerPanel, {
+              modelValue: null,
+              mode: 'daterange',
+              view: 'day',
+              viewDate: rightViewDate.value,
+              range: true,
+              rangeValue: panelRangeValue.value,
+              hoverDate: hoverDate.value,
+              disabledDate: props.disabledDate,
+              showFooter: false,
+              onPick: handleRangePick,
+              onHover: handleHover,
+              onViewChange: handleRightViewChange,
+            }),
+          ]),
+        ]
+      }
+
+      return [
+        h(DatePickerPanel, {
+          modelValue: singleDate.value,
+          mode: props.type,
+          view: panelViewOf(props.type),
+          viewDate: leftViewDate.value,
+          disabledDate: props.disabledDate,
+          showFooter: false,
+          onChange: handleSingleChange,
+        }),
+      ]
+    }
+
+    const renderFooter = (): VNode =>
+      h('div', { class: 'ts-date-picker__footer' }, [
+        h(
+          'button',
+          {
+            type: 'button',
+            class: 'ts-date-picker__today',
+            onClick: handleToday,
+          },
+          '今天'
+        ),
+        isRangeType(props.type)
+          ? h(
+              'button',
+              {
+                type: 'button',
+                class: 'ts-date-picker__footer-clear',
+                onClick: handleClearRange,
+              },
+              '清除'
+            )
+          : null,
+      ])
+
+    const renderCalendarIcon = (): VNode =>
+      h('i', { class: 'ts-date-picker__icon' }, [
+        h(
+          'svg',
+          {
+            viewBox: '0 0 16 16',
+            width: '1em',
+            height: '1em',
+            fill: 'none',
+            stroke: 'currentColor',
+            'stroke-width': '1.4',
+            'stroke-linecap': 'round',
+            'stroke-linejoin': 'round',
+            'aria-hidden': 'true',
+          },
+          [
+            h('rect', { x: '2', y: '3', width: '12', height: '11', rx: '1.5' }),
+            h('path', { d: 'M2 6.5h12M5.5 1.5v3M10.5 1.5v3' }),
+          ]
+        ),
+      ])
 
     return () => {
       const classes = [
@@ -222,131 +553,50 @@ export const DatePicker = defineComponent({
         {
           'ts-date-picker--disabled': props.disabled,
           'ts-date-picker--focus': visible.value,
-          'ts-date-picker--clearable': props.clearable && !!displayText.value,
         },
       ]
 
-      // ============ 非 range 模式 ============
-      let popperContent: any = null
+      let popperContent: VNode | null = null
 
       if (visible.value) {
-        const content: any[] = []
-
-        // shortcuts
-        if (props.shortcuts.length > 0) {
-          content.push(
-            h('div', { class: 'ts-date-picker__shortcuts' },
-              props.shortcuts.map((s) =>
-                h(
-                  'span',
-                  {
-                    key: s.text,
-                    class: 'ts-date-picker__shortcut',
-                    onClick: () => handleShortcut(s),
-                  },
-                  s.text
-                )
-              )
-            )
-          )
-        }
-
-        if (isRangeType(props.type)) {
-          // range 模式：两个原生 input
-          content.push(
-            h('div', { class: 'ts-date-picker__range' }, [
-              h('div', { class: 'ts-date-picker__range-item' }, [
-                h('span', { class: 'ts-date-picker__range-label' }, props.startPlaceholder),
-                h('input', {
-                  type: 'date',
-                  class: 'ts-date-picker__native',
-                  value: dateToInputValue('date', rangeDates.value[0]),
-                  onInput: (e: Event) => {
-                    const d = inputValueToDate('date', (e.target as HTMLInputElement).value)
-                    rangeDates.value = [d, rangeDates.value[1]]
-                    emit('update:modelValue', [d, rangeDates.value[1]])
-                    emit('change', [d, rangeDates.value[1]])
-                  },
-                }),
-              ]),
-              h('span', { class: 'ts-date-picker__separator' }, '至'),
-              h('div', { class: 'ts-date-picker__range-item' }, [
-                h('span', { class: 'ts-date-picker__range-label' }, props.endPlaceholder),
-                h('input', {
-                  type: 'date',
-                  class: 'ts-date-picker__native',
-                  value: dateToInputValue('date', rangeDates.value[1]),
-                  onInput: (e: Event) => {
-                    const d = inputValueToDate('date', (e.target as HTMLInputElement).value)
-                    rangeDates.value = [rangeDates.value[0], d]
-                    emit('update:modelValue', [rangeDates.value[0], d])
-                    emit('change', [rangeDates.value[0], d])
-                  },
-                }),
-              ]),
-            ])
-          )
-        } else {
-          // 非 range：单 input
-          content.push(
-            h('input', {
-              type: getInputType(props.type),
-              class: 'ts-date-picker__native',
-              value: dateToInputValue(props.type, singleDate.value),
-              onInput: (e: Event) => {
-                const d = inputValueToDate(props.type, (e.target as HTMLInputElement).value)
-                singleDate.value = d
-                emit('update:modelValue', d)
-                emit('change', d)
-                visible.value = false
-                emit('visibleChange', false)
-              },
-            })
-          )
-        }
-
+        const body = props.native ? renderNativeBody() : renderPanelBody()
         popperContent = h(
           'div',
           {
             ref: popperRef,
             class: ['ts-date-picker__popper', props.popperClass],
           },
-          content
+          [renderShortcuts(), ...body, renderFooter()]
         )
       }
 
-      return h(
-        'div',
-        {
-          ref: wrapperRef,
-          class: classes,
-        },
-        [
-          h(
-            'div',
-            {
-              class: 'ts-date-picker__wrapper',
-              onClick: togglePopper,
-            },
-            [
-              h('span', {
-                class: 'ts-date-picker__selected',
-                style: { color: displayText.value ? '' : 'var(--ts-text-color-placeholder)' },
-              }, displayText.value || (isRangeType(props.type) ? `${props.startPlaceholder} ~ ${props.endPlaceholder}` : props.placeholder)),
-              props.clearable && displayText.value
-                ? h('i', {
-                    class: 'ts-date-picker__clear ts-icon-Close',
-                    onClick: handleClear,
-                  })
-                : null,
-              h('i', {
-                class: ['ts-date-picker__arrow', visible.value ? 'is-reverse' : '', 'ts-icon-ArrowDown'],
-              }),
-            ]
-          ),
-          popperContent,
-        ]
-      )
+      return h('div', { ref: wrapperRef, class: classes }, [
+        h(
+          'div',
+          {
+            class: 'ts-date-picker__wrapper',
+            onClick: () => setVisible(true),
+          },
+          [
+            h('input', {
+              class: ['ts-date-picker__input', 'ts-date-picker__selected'],
+              readonly: true,
+              disabled: props.disabled,
+              value: displayText.value,
+              placeholder: inputPlaceholder.value,
+              onFocus: () => setVisible(true),
+            }),
+            props.clearable && displayText.value
+              ? h('i', {
+                  class: 'ts-date-picker__clear ts-icon-Close',
+                  onClick: handleClear,
+                })
+              : null,
+            renderCalendarIcon(),
+          ]
+        ),
+        popperContent,
+      ])
     }
   },
 })

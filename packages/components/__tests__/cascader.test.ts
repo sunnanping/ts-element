@@ -125,4 +125,70 @@ describe('Cascader', () => {
     await items[0].trigger('click')
     expect(wrapper.emitted('update:modelValue')).toBeFalsy()
   })
+
+  it('filters flattened paths and selects a result', async () => {
+    const options = [
+      {
+        label: '浙江',
+        value: 'zhejiang',
+        children: [
+          {
+            label: '杭州',
+            value: 'hangzhou',
+            children: [
+              { label: '西湖', value: 'xihu' },
+              { label: '余杭', value: 'yuhang' },
+            ],
+          },
+        ],
+      },
+      { label: '江苏', value: 'jiangsu', children: [{ label: '南京', value: 'nanjing' }] },
+    ]
+    const wrapper = mount(Cascader, { props: { options, filterable: true } })
+    await wrapper.find('.ts-cascader__wrapper').trigger('click')
+
+    const input = wrapper.find('.ts-cascader__search-input')
+    expect(input.exists()).toBe(true)
+
+    await input.setValue('杭')
+    expect(wrapper.findAll('.ts-cascader__search-item')).toHaveLength(2)
+
+    await input.setValue('西湖')
+    const results = wrapper.findAll('.ts-cascader__search-item')
+    expect(results).toHaveLength(1)
+    expect(results[0].text()).toBe('浙江 / 杭州 / 西湖')
+
+    await results[0].trigger('click')
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([['zhejiang', 'hangzhou', 'xihu']])
+    expect(wrapper.emitted('select')?.[0]).toEqual(['xihu'])
+    expect(wrapper.find('.ts-cascader__popper').exists()).toBe(false)
+  })
+
+  it('lazy loads children and shows loading state', async () => {
+    let resolveChildren: ((children: { label: string; value: string }[]) => void) | undefined
+    const lazyLoad = vi.fn((_node, resolve: (children: { label: string; value: string }[]) => void) => {
+      resolveChildren = resolve
+    })
+    const options = [{ label: '浙江', value: 'zhejiang', isLeaf: false }]
+    const wrapper = mount(Cascader, {
+      props: { options, lazy: true, lazyLoad },
+    })
+
+    await wrapper.find('.ts-cascader__wrapper').trigger('click')
+    const first = wrapper.findAll('.ts-cascader__menu-item')[0]
+    await first.trigger('click')
+    await nextTick()
+
+    expect(lazyLoad).toHaveBeenCalledTimes(1)
+    expect(wrapper.findAll('.ts-cascader__menu-item')[0].classes()).toContain('is-loading')
+
+    resolveChildren?.([{ label: '杭州', value: 'hangzhou' }])
+    await nextTick()
+
+    const menus = wrapper.findAll('.ts-cascader__menu')
+    expect(menus).toHaveLength(2)
+    const child = menus[1].findAll('.ts-cascader__menu-item')[0]
+    await child.trigger('click')
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([['zhejiang', 'hangzhou']])
+  })
 })

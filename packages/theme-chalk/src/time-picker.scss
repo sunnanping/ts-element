@@ -1,0 +1,161 @@
+/**
+ * TSElement - TimePicker 时间选择器 组件样式
+ */
+@use 'common/var.scss' as *;
+
+.ts-time-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 160px;
+  height: $component-size-base;
+  padding: 0 8px;
+  border: 1px solid var(--ts-border-color);
+  border-radius: $border-radius-base;
+  background-color: var(--ts-bg-color);
+  transition: border-color 0.2s;
+
+  &:hover,
+  &--focused {
+    border-color: var(--ts-color-primary);
+  }
+
+  &--disabled {
+    background-color: var(--ts-fill-color-light);
+    cursor: not-allowed;
+
+    .ts-time-picker__input {
+      cursor: not-allowed;
+      color: var(--ts-text-color-disabled);
+    }
+  }
+
+  &--range {
+    min-width: 280px;
+  }
+
+  &__trigger {
+    display: inline-flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: $font-size-base;
+    color: var(--ts-text-color-regular);
+    cursor: pointer;
+
+    &::placeholder {
+      color: var(--ts-text-color-placeholder);
+    }
+  }
+
+  &__clock {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 6px;
+    color: var(--ts-text-color-placeholder);
+  }
+
+  &__clock-icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  &__separator {
+    margin: 0 6px;
+    color: var(--ts-text-color-placeholder);
+  }
+
+  &__clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin-left: 4px;
+    border-radius: 50%;
+    font-size: 12px;
+    line-height: 1;
+    color: var(--ts-text-color-placeholder);
+    cursor: pointer;
+
+    &:hover {
+      color: #fff;
+      background-color: var(--ts-text-color-placeholder);
+    }
+  }
+
+  &__popper {
+    position: fixed;
+    z-index: 2000;
+    padding: 8px;
+    background-color: var(--ts-bg-color);
+    border: 1px solid var(--ts-border-color-lighter);
+    border-radius: $border-radius-base;
+    box-shadow: var(--ts-box-shadow-light);
+  }
+
+  &__panel {
+    display: flex;
+    gap: 4px;
+    outline: none;
+  }
+
+  &__column {
+    flex: 1;
+    width: 56px;
+    max-height: 210px;
+    overflow-y: auto;
+    border-radius: $border-radius-small;
+
+    & + & {
+      border-left: 1px solid var(--ts-border-color-lighter);
+    }
+
+    &.is-active {
+      background-color: var(--ts-fill-color-light);
+    }
+
+    /* 细滚动条 */
+    scrollbar-width: thin;
+
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: var(--ts-border-color);
+      border-radius: 2px;
+    }
+  }
+
+  &__item {
+    padding: 4px 0;
+    text-align: center;
+    font-size: $font-size-base;
+    line-height: 1.6;
+    color: var(--ts-text-color-regular);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--ts-color-primary);
+    }
+
+    &.is-active {
+      color: var(--ts-color-primary);
+      font-weight: $font-weight-primary;
+      background-color: var(--ts-color-primary-light-1);
+    }
+  }
+}

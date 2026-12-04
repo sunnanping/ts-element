@@ -1,4 +1,4 @@
-import type { App, PropType, ExtractPropTypes } from 'vue'
+import type { App, PropType, ExtractPropTypes, VNode } from 'vue'
 import { defineComponent, computed, h, ref, watch } from 'vue'
 import {
   createDate,
@@ -7,15 +7,16 @@ import {
   dayOfWeek,
   addDate,
   isSame,
-  startOf,
+  isValidDate,
 } from '@ts-element-ui/utils'
 
-export type DatePickerPanelMode = 'month' | 'year' | 'week' | 'date' | 'daterange'
+export type DatePickerPanelMode = 'month' | 'year' | 'week' | 'date' | 'datetime' | 'daterange'
+export type DatePickerPanelView = 'day' | 'month' | 'year'
 
 export const datePickerPanelProps = {
   /** 当前选中值 */
   modelValue: {
-    type: [Date, String] as PropType<Date | string>,
+    type: [Date, String] as PropType<Date | string | null>,
     default: () => formatDate(new Date(), 'YYYY-MM-DD'),
   },
   /** 选择面板模式 */
@@ -33,6 +34,36 @@ export const datePickerPanelProps = {
     type: Number as PropType<0 | 1>,
     default: 0,
   },
+  /** 当前视图 */
+  view: {
+    type: String as PropType<DatePickerPanelView>,
+    default: 'day',
+  },
+  /** 受控的视图所在月份 */
+  viewDate: {
+    type: [Date, String] as PropType<Date | string | null>,
+    default: null,
+  },
+  /** 范围选择模式 */
+  range: {
+    type: Boolean,
+    default: false,
+  },
+  /** 范围值（range 模式下生效） */
+  rangeValue: {
+    type: Array as unknown as PropType<[Date | null, Date | null]>,
+    default: () => [null, null] as [Date | null, Date | null],
+  },
+  /** 范围选择时的 hover 预览日期 */
+  hoverDate: {
+    type: Date as PropType<Date | null>,
+    default: null,
+  },
+  /** 是否展示底部「今天」 */
+  showFooter: {
+    type: Boolean,
+    default: true,
+  },
 }
 
 export type DatePickerPanelProps = ExtractPropTypes<typeof datePickerPanelProps>
@@ -40,6 +71,9 @@ export type DatePickerPanelProps = ExtractPropTypes<typeof datePickerPanelProps>
 export const datePickerPanelEmits = {
   'update:modelValue': (value: Date | string) => true,
   change: (value: Date) => true,
+  pick: (value: Date) => true,
+  hover: (value: Date | null) => true,
+  'view-change': (value: Date) => true,
 }
 
 export type DatePickerPanelEmits = typeof datePickerPanelEmits
@@ -47,9 +81,29 @@ export type DatePickerPanelEmits = typeof datePickerPanelEmits
 const WEEK_DAYS_SUN = ['日', '一', '二', '三', '四', '五', '六']
 const WEEK_DAYS_MON = ['一', '二', '三', '四', '五', '六', '日']
 
+function parseDate(value: Date | string | null | undefined): Date | null {
+  if (!value) return null
+  const date = typeof value === 'string' ? createDate(value) : value
+  return isValidDate(date) ? date : null
+}
+
+function monthStart(date: Date): Date {
+  return new Date(date.getFullYear(), date.getMonth(), 1)
+}
+
+function dayStart(date: Date): Date {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate())
+}
+
+function formatByMode(date: Date, mode: DatePickerPanelMode): string {
+  if (mode === 'month') return formatDate(date, 'YYYY-MM')
+  if (mode === 'year') return formatDate(date, 'YYYY')
+  return formatDate(date, 'YYYY-MM-DD')
+}
+
 /**
  * TSElement DatePickerPanel 组件
- * DatePicker 的内嵌面板（月历/日历视图，不包含 input）
+ * DatePicker 的内嵌面板，支持日 / 月 / 年三视图与范围选择
  */
 export const DatePickerPanel = defineComponent({
   name: 'TsDatePickerPanel',
@@ -57,22 +111,35 @@ export const DatePickerPanel = defineComponent({
   emits: datePickerPanelEmits,
   setup(props, { emit }) {
     const today = new Date()
-    const initial = props.modelValue
-      ? typeof props.modelValue === 'string'
-        ? createDate(props.modelValue)
-        : props.modelValue
-      : new Date()
+    const initial =
+      parseDate(props.modelValue) || parseDate(props.viewDate) || new Date()
 
-    const viewDate = ref(new Date(initial.getFullYear(), initial.getMonth(), 1))
-    const selectedDate = ref(new Date(initial.getFullYear(), initial.getMonth(), initial.getDate()))
+    const innerViewDate = ref(monthStart(initial))
+    const selectedDate = ref<Date | null>(parseDate(props.modelValue))
+    const currentView = ref<DatePickerPanelView>(props.view)
 
     watch(
       () => props.modelValue,
-      (v) => {
-        if (!v) return
-        const d = typeof v === 'string' ? createDate(v) : v
-        viewDate.value = new Date(d.getFullYear(), d.getMonth(), 1)
-        selectedDate.value = new Date(d.getFullYear(), d.getMonth(), d.getDate())
+      (value) => {
+        const date = parseDate(value)
+        if (!date) return
+        innerViewDate.value = monthStart(date)
+        selectedDate.value = dayStart(date)
+      }
+    )
+
+    watch(
+      () => props.viewDate,
+      (value) => {
+        const date = parseDate(value)
+        if (date) innerViewDate.value = monthStart(date)
+      }
+    )
+
+    watch(
+      () => props.view,
+      (value) => {
+        currentView.value = value
       }
     )
 
@@ -81,8 +148,8 @@ export const DatePickerPanel = defineComponent({
     )
 
     const calendarCells = computed(() => {
-      const year = viewDate.value.getFullYear()
-      const month = viewDate.value.getMonth()
+      const year = innerViewDate.value.getFullYear()
+      const month = innerViewDate.value.getMonth()
       const firstDay = new Date(year, month, 1)
       const firstWeekday = dayOfWeek(firstDay)
       const offset =
@@ -97,114 +164,155 @@ export const DatePickerPanel = defineComponent({
       return cells
     })
 
-    const prevMonth = () => {
-      viewDate.value = addDate(viewDate.value, -1, 'month')
-    }
-    const nextMonth = () => {
-      viewDate.value = addDate(viewDate.value, 1, 'month')
+    const rangeStart = computed(() => {
+      const value = props.rangeValue && props.rangeValue[0]
+      return value ? dayStart(value) : null
+    })
+
+    const rangeEnd = computed(() => {
+      const value = props.rangeValue && props.rangeValue[1]
+      return value ? dayStart(value) : null
+    })
+
+    const shiftView = (amount: number, unit: 'month' | 'year') => {
+      innerViewDate.value = monthStart(addDate(innerViewDate.value, amount, unit))
+      emit('view-change', innerViewDate.value)
     }
 
-    const selectDate = (d: Date) => {
-      if (props.disabledDate && props.disabledDate(d)) return
-      selectedDate.value = d
-      const formatted = formatDate(d, 'YYYY-MM-DD')
-      emit('update:modelValue', formatted)
-      emit('change', d)
+    const selectDate = (date: Date) => {
+      if (props.disabledDate && props.disabledDate(date)) return
+      selectedDate.value = dayStart(date)
+      if (props.range) {
+        emit('pick', date)
+        return
+      }
+      emit('update:modelValue', formatByMode(date, props.mode))
+      emit('change', date)
+    }
+
+    const selectMonth = (month: number) => {
+      const date = new Date(innerViewDate.value.getFullYear(), month, 1)
+      if (props.disabledDate && props.disabledDate(date)) return
+      innerViewDate.value = date
+      emit('view-change', date)
+      if (props.mode === 'month') {
+        selectDate(date)
+      }
+      currentView.value = 'day'
+    }
+
+    const selectYear = (year: number) => {
+      const date = new Date(year, 0, 1)
+      if (props.disabledDate && props.disabledDate(date)) return
+      innerViewDate.value = date
+      emit('view-change', date)
+      if (props.mode === 'year') {
+        selectDate(date)
+      }
+      currentView.value = 'month'
     }
 
     const goToday = () => selectDate(new Date())
 
-    return () => {
-      // 头部导航
-      const header = h(
-        'div',
+    const isRangeStart = (date: Date) =>
+      props.range && rangeStart.value ? isSame(date, rangeStart.value, 'day') : false
+
+    const isRangeEnd = (date: Date) =>
+      props.range && rangeEnd.value ? isSame(date, rangeEnd.value, 'day') : false
+
+    const isInRange = (date: Date) => {
+      if (!props.range || !rangeStart.value || !rangeEnd.value) return false
+      const time = dayStart(date).getTime()
+      return time > rangeStart.value.getTime() && time < rangeEnd.value.getTime()
+    }
+
+    const renderNavButton = (className: string, text: string, onClick: () => void) =>
+      h(
+        'button',
         {
-          class: 'ts-dp-panel__header',
-          style: {
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '8px 12px',
-            borderBottom: '1px solid #ebeef5',
-          },
+          type: 'button',
+          class: ['ts-dp-panel__nav', className],
+          onClick,
         },
-        [
-          h('button', {
-            class: 'ts-dp-panel__prev',
-            onClick: prevMonth,
-            style: {
-              border: 'none',
-              background: 'transparent',
-              cursor: 'pointer',
-              fontSize: '16px',
-            },
-          }, '‹'),
-          h(
-            'span',
-            {
-              class: 'ts-dp-panel__title',
-              style: { fontWeight: 600, fontSize: '14px' },
-            },
-            `${viewDate.value.getFullYear()} 年 ${viewDate.value.getMonth() + 1} 月`
-          ),
-          h('button', {
-            class: 'ts-dp-panel__next',
-            onClick: nextMonth,
-            style: {
-              border: 'none',
-              background: 'transparent',
-              cursor: 'pointer',
-              fontSize: '16px',
-            },
-          }, '›'),
-        ]
+        text
       )
 
-      // 星期头
-      const weekHeaderRow = h(
-        'div',
-        {
-          class: 'ts-dp-panel__weekdays',
-          style: {
-            display: 'grid',
-            gridTemplateColumns: 'repeat(7, 1fr)',
-            gap: '0',
-            padding: '4px 0',
-          },
-        },
-        weekHeaders.value.map((w) =>
-          h(
-            'span',
-            {
-              class: 'ts-dp-panel__weekday',
-              style: {
-                textAlign: 'center',
-                fontSize: '12px',
-                color: '#909399',
-                padding: '4px 0',
-              },
+    const renderHeader = () => {
+      const year = innerViewDate.value.getFullYear()
+      const month = innerViewDate.value.getMonth()
+      const decadeStart = Math.floor(year / 10) * 10
+
+      let title = `${year} 年 ${month + 1} 月`
+      if (currentView.value === 'month') title = `${year} 年`
+      if (currentView.value === 'year') title = `${decadeStart} 年 - ${decadeStart + 11} 年`
+
+      const prevYear = () => shiftView(-1, 'year')
+      const nextYear = () => shiftView(1, 'year')
+      const prevMonth = () => shiftView(-1, 'month')
+      const nextMonth = () => shiftView(1, 'month')
+      const prevDecade = () => shiftView(-10, 'year')
+      const nextDecade = () => shiftView(10, 'year')
+
+      return h('div', { class: 'ts-dp-panel__header' }, [
+        renderNavButton(
+          'ts-dp-panel__prev-year',
+          '«',
+          currentView.value === 'day' ? prevYear : prevDecade
+        ),
+        renderNavButton(
+          'ts-dp-panel__prev',
+          '‹',
+          currentView.value === 'day' ? prevMonth : prevYear
+        ),
+        h(
+          'span',
+          {
+            class: ['ts-dp-panel__title', { 'is-clickable': currentView.value !== 'year' }],
+            onClick: () => {
+              if (currentView.value === 'day') currentView.value = 'month'
+              else if (currentView.value === 'month') currentView.value = 'year'
             },
-            w
-          )
+          },
+          title
+        ),
+        renderNavButton(
+          'ts-dp-panel__next',
+          '›',
+          currentView.value === 'day' ? nextMonth : nextYear
+        ),
+        renderNavButton(
+          'ts-dp-panel__next-year',
+          '»',
+          currentView.value === 'day' ? nextYear : nextDecade
+        ),
+      ])
+    }
+
+    const renderWeekdays = () =>
+      h(
+        'div',
+        { class: 'ts-dp-panel__weekdays' },
+        weekHeaders.value.map((weekday) =>
+          h('span', { class: 'ts-dp-panel__weekday' }, weekday)
         )
       )
 
-      // 日期格子
-      const dayGrid = h(
+    const renderDayGrid = () =>
+      h(
         'div',
         {
           class: 'ts-dp-panel__grid',
-          style: {
-            display: 'grid',
-            gridTemplateColumns: 'repeat(7, 1fr)',
-            gap: '0',
-          },
+          onMouseleave: () => emit('hover', null),
         },
-        calendarCells.value.map((d) => {
-          const isCurrentMonth = d.getMonth() === viewDate.value.getMonth()
-          const isToday = isSame(d, today, 'day')
-          const isSelected = isSame(d, selectedDate.value, 'day')
-          const isDisabled = props.disabledDate ? props.disabledDate(d) : false
+        calendarCells.value.map((date) => {
+          const isCurrentMonth = date.getMonth() === innerViewDate.value.getMonth()
+          const isToday = isSame(date, today, 'day')
+          const isSelected = selectedDate.value
+            ? isSame(date, selectedDate.value, 'day')
+            : false
+          const isDisabled = props.disabledDate ? props.disabledDate(date) : false
+          const rangeStartCell = isRangeStart(date)
+          const rangeEndCell = isRangeEnd(date)
 
           return h(
             'div',
@@ -214,61 +322,106 @@ export const DatePickerPanel = defineComponent({
                 {
                   'is-other-month': !isCurrentMonth,
                   'is-today': isToday,
-                  'is-selected': isSelected,
+                  'is-selected': props.range ? rangeStartCell || rangeEndCell : isSelected,
                   'is-disabled': isDisabled,
+                  'is-range-start': rangeStartCell,
+                  'is-range-end': rangeEndCell,
+                  'is-in-range': isInRange(date),
                 },
               ],
-              style: {
-                textAlign: 'center',
-                padding: '6px 0',
-                fontSize: '13px',
-                cursor: isDisabled ? 'not-allowed' : 'pointer',
-                color: !isCurrentMonth ? '#c0c4cc' : isSelected ? '#409eff' : '#606266',
-                background: isSelected ? '#ecf5ff' : 'transparent',
-                borderRadius: '4px',
-                fontWeight: isToday ? 600 : 400,
+              onClick: () => selectDate(date),
+              onMouseenter: () => {
+                if (!isDisabled) emit('hover', date)
               },
-              onClick: () => selectDate(d),
             },
-            d.getDate().toString()
+            date.getDate().toString()
           )
         })
       )
 
-      // 底部
-      const footer = h(
+    const renderMonthGrid = () => {
+      const year = innerViewDate.value.getFullYear()
+      return h(
         'div',
-        {
-          class: 'ts-dp-panel__footer',
-          style: {
-            borderTop: '1px solid #ebeef5',
-            padding: '6px 12px',
-            textAlign: 'right',
-          },
-        },
+        { class: 'ts-dp-panel__grid ts-dp-panel__grid--month' },
+        Array.from({ length: 12 }, (_, month) => {
+          const date = new Date(year, month, 1)
+          const isDisabled = props.disabledDate ? props.disabledDate(date) : false
+          return h(
+            'div',
+            {
+              class: [
+                'ts-dp-panel__cell',
+                'ts-dp-panel__cell--month',
+                {
+                  'is-current': month === innerViewDate.value.getMonth(),
+                  'is-disabled': isDisabled,
+                },
+              ],
+              onClick: () => selectMonth(month),
+            },
+            `${month + 1} 月`
+          )
+        })
+      )
+    }
+
+    const renderYearGrid = () => {
+      const decadeStart = Math.floor(innerViewDate.value.getFullYear() / 10) * 10
+      return h(
+        'div',
+        { class: 'ts-dp-panel__grid ts-dp-panel__grid--year' },
+        Array.from({ length: 12 }, (_, index) => {
+          const year = decadeStart + index
+          const date = new Date(year, 0, 1)
+          const isDisabled = props.disabledDate ? props.disabledDate(date) : false
+          return h(
+            'div',
+            {
+              class: [
+                'ts-dp-panel__cell',
+                'ts-dp-panel__cell--year',
+                {
+                  'is-current': year === innerViewDate.value.getFullYear(),
+                  'is-disabled': isDisabled,
+                },
+              ],
+              onClick: () => selectYear(year),
+            },
+            `${year}`
+          )
+        })
+      )
+    }
+
+    const renderFooter = () =>
+      h('div', { class: 'ts-dp-panel__footer' }, [
         h(
           'button',
           {
+            type: 'button',
             class: 'ts-dp-panel__today-btn',
             onClick: goToday,
-            style: {
-              border: 'none',
-              background: 'transparent',
-              color: '#409eff',
-              cursor: 'pointer',
-              fontSize: '12px',
-            },
           },
           '今天'
-        )
-      )
-
-      return h('div', { class: 'ts-dp-panel', style: { width: '260px' } }, [
-        header,
-        weekHeaderRow,
-        dayGrid,
-        footer,
+        ),
       ])
+
+    return () => {
+      const body: VNode[] = []
+      if (currentView.value === 'day') {
+        body.push(renderWeekdays(), renderDayGrid())
+      } else if (currentView.value === 'month') {
+        body.push(renderMonthGrid())
+      } else {
+        body.push(renderYearGrid())
+      }
+
+      return h(
+        'div',
+        { class: ['ts-dp-panel', `ts-dp-panel--${currentView.value}`] },
+        [renderHeader(), ...body, props.showFooter ? renderFooter() : null]
+      )
     }
   },
 })

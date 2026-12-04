@@ -37,6 +37,61 @@ describe('Mention', () => {
     installMention(app)
     expect(app._context.components.TsMention).toBeTruthy()
   })
+
+  it('filters candidates by query after trigger', async () => {
+    const options = [
+      { label: 'Alice', value: 'alice' },
+      { label: 'Bob', value: 'bob' },
+      { label: 'Alina', value: 'alina' },
+    ]
+    const wrapper = mount(Mention, { props: { options } })
+    const ta = wrapper.find('textarea')
+
+    await ta.setValue('hi @al')
+    const items = wrapper.findAll('.ts-mention-panel__item')
+    expect(items).toHaveLength(2)
+    expect(items[0].text()).toBe('Alice')
+    expect(items[1].text()).toBe('Alina')
+  })
+
+  it('moves highlight with arrow keys and inserts tag on Enter', async () => {
+    const options = [
+      { label: 'Alice', value: 'alice' },
+      { label: 'Alina', value: 'alina' },
+    ]
+    const wrapper = mount(Mention, { props: { options } })
+    const ta = wrapper.find('textarea')
+
+    await ta.setValue('hi @al')
+    expect(wrapper.findAll('.ts-mention-panel__item')[0].classes()).toContain('is-active')
+
+    await ta.trigger('keydown', { key: 'ArrowDown' })
+    const items = wrapper.findAll('.ts-mention-panel__item')
+    expect(items[0].classes()).not.toContain('is-active')
+    expect(items[1].classes()).toContain('is-active')
+
+    await ta.trigger('keydown', { key: 'ArrowUp' })
+    expect(wrapper.findAll('.ts-mention-panel__item')[0].classes()).toContain('is-active')
+
+    await ta.trigger('keydown', { key: 'ArrowDown' })
+    await ta.trigger('keydown', { key: 'Enter' })
+
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual(['hi @Alina '])
+    expect(wrapper.emitted('select')?.at(-1)).toEqual([options[1]])
+    expect(wrapper.find('.ts-mention-panel').exists()).toBe(false)
+  })
+
+  it('closes panel on Escape', async () => {
+    const options = [{ label: 'Alice', value: 'alice' }]
+    const wrapper = mount(Mention, { props: { options } })
+    const ta = wrapper.find('textarea')
+
+    await ta.setValue('@a')
+    expect(wrapper.find('.ts-mention-panel').exists()).toBe(true)
+
+    await ta.trigger('keydown', { key: 'Escape' })
+    expect(wrapper.find('.ts-mention-panel').exists()).toBe(false)
+  })
 })
 
 describe('MentionPanel', () => {
